@@ -2,123 +2,58 @@
 id: overview
 title: 0G Compute Overview
 sidebar_position: 1
-description: "Overview of the 0G Compute Network — a decentralized GPU marketplace for affordable AI inference, fine-tuning, and verifiable computation."
+description: "Overview of 0G Compute: the 0G Private API (one OpenAI-compatible endpoint, 100+ models, TEE-backed trust modes) and the Direct SDK path to individual providers."
 ---
 
 # 0G Compute Overview
 
-Access affordable GPU computing power for AI workloads through a decentralized marketplace.
+0G Compute gives you private, verifiable AI inference. Most developers use it through the **0G Private API**: one API key, one endpoint, 100+ models.
 
-## AI Computing Costs Are Crushing Innovation
+## Two ways to use it
 
-Running AI models today means choosing between:
-- **Cloud Providers**: $5,000-50,000/month for dedicated GPUs
-- **API Services**: $0.03+ per request, adding up to thousands monthly
-- **Building Infrastructure**: Millions in hardware investment
+| | **[0G Private API (Router)](./router/overview)** | **[Direct](./direct)** |
+|---|---|---|
+| What it is | One OpenAI-compatible endpoint in front of every model and provider | SDK calls to individual providers, signed by your wallet |
+| Setup | Get an API key at [pc.0g.ai](https://pc.0g.ai) | Install `@0gfoundation/0g-compute-ts-sdk`, manage wallet keys |
+| Billing | One balance for every model, paid in USD or 0G tokens | Per-provider sub-accounts funded in 0G tokens |
+| Providers | Automatic routing and failover | You choose and fund each provider |
+| Best for | Server-side apps, agents, prototypes, coding tools | Browser dApps with wallet signing, per-provider control |
 
-**Result**: Only well-funded companies can afford AI at scale.
+Pick the Private API unless you need wallet-signed requests or per-provider control. A fuller comparison is in [Router vs Direct](./router/comparison).
 
-## Decentralized GPU Marketplace
+## 0G Private API
 
-0G Compute Network connects idle GPU owners with AI developers, creating a marketplace that's:
-- **90% Cheaper**: Pay only for compute used, no monthly minimums
-- **Instantly Available**: Access 1000s of GPUs globally
-- **Verifiable**: Cryptographic proofs ensure computation integrity
+- **One API, 100+ models.** Claude, GPT and open-weight models, plus 0G's own 0GM family, behind `https://router-api.0g.ai/v1`. The live catalog is at [pc.0g.ai](https://pc.0g.ai) and on the [Models](./router/models) page.
+- **Works with the tools you have.** The API is OpenAI-compatible, and [Claude Code, the 0gpc CLI and agent skills](./router/clients/claude-code) connect with configuration only.
+- **Trust modes.** Choose per API key or per request how strictly a request is routed, from the full catalog down to providers that run the model inside a Trusted Execution Environment (TEE). See [Trust modes](./router/routing#trust-modes).
+- **Zero data retention.** The Router keeps billing metadata only. Prompts and completions are never written to storage. See [Data Privacy](./router/privacy).
 
-Think of it as "Uber for GPUs" - matching supply with demand efficiently.
+Start with the [Router quickstart](./router/quickstart).
 
-## Architecture Overview
+## How verification works
 
-![0G Compute Network Architecture](./architecture.png)
+Verification comes from hardware, not from trusting the operator:
 
-The network consists of:
-1. **Smart Contracts**: Handle payments and verification
-2. **Provider Network**: GPU owners running compute services
-3. **Client SDKs**: Easy integration for developers
-4. **Verification Layer**: Ensures computation integrity
+- **TeeML**: the model itself runs inside a TEE. The prompt enters the enclave encrypted and the response is signed inside it, so the provider cannot read the request.
+- **TeeTLS**: 0G's broker runs inside a TEE and relays the request over attested TLS, proving the response came from the real model.
+- **Signed responses**: provider responses are signed by the TEE's key, so you can check which model ran. See [Verifiable Execution](./router/features/verifiable-execution).
 
-## Key Components
+## Direct
 
-### 🤖 Supported Services
+The Direct path connects your wallet to individual providers with no intermediary:
 
-| Service Type | What It Does | Status |
-|--------------|--------------|--------|
-| **Inference** | Run pre-trained models (LLMs) | ✅ Live |
-| **Fine-tuning** | Fine-tune models with your data | ✅ Live |
-| **Training** | Train models from scratch | 🔜 Coming |
+1. [Install the SDK](./inference) and pick a provider.
+2. [Fund your account](./account-management) and the provider's sub-account.
+3. Run [inference](./inference).
 
-### 🔐 Trust & Verification
+Router balances and Direct sub-accounts are separate. Funds in one do not pay for calls in the other.
 
-**Verifiable Computation**: Proof that work was done correctly
-- TEE (Trusted Execution Environment) for secure processing
-- Cryptographic signatures on all results
-- Can't fake or manipulate outputs
+## For providers
 
-<details>
-<summary><b>What makes it trustworthy?</b></summary>
+If you operate GPUs, you can serve inference to the network. See [Inference Provider](./inference-provider) for the hardware requirements and setup.
 
-**Smart Contract Escrow**: Funds held until service delivered
-- Like eBay's payment protection
-- Automatic settlement on completion
-- No payment disputes
-</details>
+## How Direct settlement works
 
-## Quick Start Paths
+On the Direct path, providers register their services in a smart contract, you pre-deposit a balance, and each signed request is settled on-chain:
 
-### 👨‍💻 "I want to use AI services"
-
-Two integration paths — pick one:
-
-**[Compute Router](./router/overview)** *(recommended for most apps)* — a single OpenAI-compatible endpoint with one unified balance, automatic provider failover, and an API key. Ideal for server-side apps, agents, and prototypes.
-1. Get an API key at [pc.0g.ai](https://pc.0g.ai)
-2. Deposit 0G tokens
-3. Point your OpenAI SDK at `https://router-api.0g.ai/v1`
-
-**[Direct](./direct)** — connect to individual providers via the `@0gfoundation/0g-compute-ts-sdk` SDK, manage per-provider sub-accounts, sign requests with your wallet. Use this for browser dApps with wallet signing, on-chain control, or when you need **fine-tuning** (Router is inference-only).
-1. [Install SDK](./inference) and pick a provider
-2. [Fund your account](./account-management) — shared across inference and fine-tuning
-3. Run [Inference](./inference) or [Fine-tuning](./fine-tuning)
-
-Deeper comparison: [Router vs Direct](./router/comparison).
-
-### 🖥️ "I have GPUs to monetize"
-Turn idle hardware into revenue:
-1. Check [hardware requirements](./inference-provider#prerequisites)
-2. [Set up provider software](./inference-provider#launch-provider-broker)
-
-### 🎯 "I need to fine-tune AI models"
-Fine-tune models with your data:
-1. [Install CLI tools](./fine-tuning#install-cli)
-2. [Prepare your dataset](./fine-tuning#prepare-your-data)
-3. [Start fine-tuning](./fine-tuning#create-task)
-
-
-
-## Frequently Asked Questions
-
-<details>
-<summary><b>How much can I save compared to OpenAI?</b></summary>
-
-Typically 90%+ savings:
-- OpenAI GPT-4: ~$0.03 per 1K tokens
-- 0G Compute: ~$0.003 per 1K tokens
-- Bulk usage: Even greater discounts
-</details>
-
-<details>
-<summary><b>Is my data secure?</b></summary>
-
-- Every provider runs inside a TEE (Trusted Execution Environment) that isolates the serving process from external access to your inference traffic.
-- Provider responses are cryptographically signed by the TEE's private key, so you can verify the exact model that ran.
-- The Router stores only billing metadata (token counts, model, provider, timestamp) — not request or response bodies.
-</details>
-
-<details>
-<summary><b>How fast is it compared to centralized services?</b></summary>
-
-Observed latency varies by model, provider load, and your distance to the provider. For chatbot workloads it is typically in the same range as centralized API services; check the provider list at [pc.0g.ai](https://pc.0g.ai) for live health and latency data per provider.
-</details>
-
----
-
-*0G Compute Network: Democratizing AI computing for everyone.*
+![Direct path: on-chain registration, deposit and settlement between a user and a provider](./architecture.png)

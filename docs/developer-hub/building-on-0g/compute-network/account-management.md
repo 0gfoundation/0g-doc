@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 # Account
 
-Both **[Direct Inference](./inference)** and **[Fine-tuning](./fine-tuning)** use the same per-provider account system: you deposit to a main account, transfer funds to each provider's sub-account, and the provider deducts from there as you use the service. This page is the shared reference for all operations — Web UI, CLI, and SDK.
+**[Direct Inference](./inference)** uses a per-provider account system: you deposit to a main account, transfer funds to each provider's sub-account, and the provider deducts from there as you use the service. This page is the shared reference for all operations — Web UI, CLI, and SDK.
 
 :::note Using the Router instead?
 The [Router](./router/overview) has its own unified billing and does **not** use per-provider sub-accounts. Router deposits, balance, API keys, and usage live elsewhere — see [Router → Deposits & Billing](./router/account/deposits) and [Router → Authentication](./router/authentication).
@@ -254,6 +254,7 @@ console.log(`Sub-account balance: ${ethers.formatEther(subAccount.balance)} 0G`)
 
 ```typescript
 await broker.ledger.retrieveFund("inference");
+// Fine-tuning is discontinued; this only recovers funds left in a fine-tuning sub-account.
 await broker.ledger.retrieveFund("fine-tuning");
 ```
 
@@ -276,12 +277,6 @@ await broker.ledger.refund(5); // Withdraw 5 0G
 2. Transfer funds to providers you plan to use frequently
 3. Keep some balance in sub-accounts for better response times
 4. Monitor usage regularly
-
-### For Fine-tuning Services
-
-1. Calculate dataset size before transferring funds
-2. Transfer enough to cover the entire training job
-3. Request refunds for unused funds after job completion
 
 ## Troubleshooting
 
@@ -338,4 +333,3 @@ Common causes:
 ## Related Documentation
 
 - [Inference Services](./inference) - Using AI inference with your funded accounts
-- [Fine-tuning Services](./fine-tuning) - Training custom models with your funded accounts

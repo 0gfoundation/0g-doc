@@ -14,7 +14,7 @@ import React from 'react';
 Build and run production workloads on the 0G Mainnet.
 
 :::tip Mainnet Explorer
-🔍 **[Explore Mainnet Activity](https://explorer.0g.ai/mainnet/home)**
+🔍 **[Explore Mainnet Activity](https://chainscan.0g.ai)**
 :::
 
 ## Network Details

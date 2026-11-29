@@ -1,8 +1,8 @@
 ---
 id: audio
-title: Audio Transcription
+title: Audio
 sidebar_position: 4
-description: "Speech-to-text via the OpenAI-compatible /v1/audio/transcriptions endpoint."
+description: "Speech-to-text via /v1/audio/transcriptions and text-to-speech via /v1/audio/speech, both OpenAI-compatible."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -91,6 +91,32 @@ curl https://router-api.0g.ai/v1/audio/transcriptions \
 ```
 
 See [Provider Routing](../routing) for the full header reference.
+
+## Text-to-Speech
+
+Text-to-speech is served by the OpenAI-compatible `POST /v1/audio/speech` endpoint. The catalog includes MiniMax speech models and ElevenLabs models.
+
+```bash
+curl https://router-api.0g.ai/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-YOUR_API_KEY" \
+  -d '{
+    "model": "eleven_v4",
+    "input": "Private, verifiable AI through one API.",
+    "voice": "21m00Tcm4TlvDq8ikWAM"
+  }' \
+  --output speech.mp3
+```
+
+`voice` must be a voice ID that the chosen model lists; the example uses the ElevenLabs voice "Rachel". List the text-to-speech models with:
+
+```bash
+curl -s https://router-api.0g.ai/v1/models | jq '.data[] | select(.type == "text-to-speech") | .id'
+```
+
+Each text-to-speech entry carries a `speech_capabilities` object with the voices it offers, the output formats (for example `mp3` and `wav`), the allowed speed range and the maximum input size. These models are billed per input character.
+
+You can try every voice without code in the [speech playground](https://pc.0g.ai/playground/speech).
 
 ## Related
 

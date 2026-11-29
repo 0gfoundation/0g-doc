@@ -49,7 +49,6 @@ The most straightforward way to acquire $0G is through centralized exchanges. Af
 | **[LBank](https://www.lbank.com/trade/0g_usdt)** | 0G/USDT, 0G/USDC |
 | **[Upbit](https://upbit.com/exchange?code=CRIX.UPBIT.KRW-0G)** | 0G/KRW, 0G/BTC, 0G/USDT |
 | **[Kraken](https://www.kraken.com/prices/0g)** | 0G/USD, 0G/EUR |
-| **[Bithumb](https://www.bithumb.com/react/trade/order/0G-KRW)** | 0G/KRW |
 
 ## Buy on Fomo
 
@@ -80,6 +79,10 @@ Buy the [official bridged $0G](#official-token-contracts) directly on [Fomo](htt
 - **URL**: [https://hub.0g.ai/bridge](https://hub.0g.ai/bridge)
 - **Networks**: Ethereum, Arbitrum, Base, BNB Chain, Solana and Robinhood Chain to 0G
 - **How it works**: The Hub quotes every route it can reach across Chainlink CCIP, LI.FI and Khalani (plus a Wormhole Portal route for SOL) and ranks the cheapest first. Some routes deliver w0G first and unwrap it to native $0G in a second step, which needs a little 0G for gas.
+
+### a0G and iAI
+
+The Hub also lists a0G, the receipt for 0G staked through [Ascend](https://ascend.finance), and iAI, which is minted by locking a0G. See [iAI](/products/iai) for how they work.
 
 ### More Bridges & Aggregators
 

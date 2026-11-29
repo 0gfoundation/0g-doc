@@ -12,13 +12,15 @@ import TabItem from '@theme/TabItem';
 
 Four steps. Five minutes.
 
-## 1. Connect Your Wallet
+## 1. Sign In
 
-Visit **[pc.0g.ai](https://pc.0g.ai)** and connect a wallet. MetaMask and WalletConnect work directly; you can also sign in with Google, X/Twitter, Discord, or TikTok via Privy, which provisions an embedded wallet for you.
+Visit **[pc.0g.ai](https://pc.0g.ai)** and sign in. You do not need a crypto wallet: sign in with Google, X/Twitter, Discord, or TikTok. If you prefer to pay with 0G tokens, connect MetaMask or WalletConnect instead.
 
-## 2. Deposit Funds
+## 2. Add Funds
 
-Deposit 0G tokens to the Router's on-chain payment contract. Your balance lives on-chain and is debited per request.
+New accounts bill in USD by default. Binding an email address grants a **$1 welcome credit**, enough to send your first requests. To add more, top up by card (USD Mode, processed by Stripe).
+
+You can instead deposit 0G tokens to the Router's on-chain payment contract. That balance lives on-chain and is debited per request.
 
 See [Deposits & Billing](./account/deposits) for how costs are calculated and how to check your balance.
 

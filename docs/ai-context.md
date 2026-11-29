@@ -12,7 +12,7 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 ## Network Configurations
 
 ### Testnet (Galileo)
-**Explorer**: [https://explorer.0g.ai/testnet/home](https://explorer.0g.ai/testnet/home)
+**Explorer**: [https://chainscan-galileo.0g.ai](https://chainscan-galileo.0g.ai)
 
 | Parameter | Value |
 |-----------|-------|
@@ -26,7 +26,6 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 | **Faucet (Google Cloud)** | https://cloud.google.com/application/web3/faucet/0g/galileo |
 | **Storage Indexer** | https://indexer-storage-testnet-turbo.0g.ai (API base URL; root `/` may return 404) |
 | **Storage Start Block** | 1 |
-| **DA Start Block** | 940000 |
 
 **Documentation**: [https://docs.0g.ai/developer-hub/testnet/testnet-overview](https://docs.0g.ai/developer-hub/testnet/testnet-overview)
 
@@ -38,7 +37,7 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 - dRPC NodeCloud: https://drpc.org/chainlist/0g-galileo-testnet-rpc
 
 ### Mainnet (Aristotle)
-**Explorer**: [https://explorer.0g.ai/mainnet/home](https://explorer.0g.ai/mainnet/home)
+**Explorer**: [https://chainscan.0g.ai](https://chainscan.0g.ai)
 
 | Parameter | Value |
 |-----------|-------|
@@ -67,14 +66,10 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 | **Flow** | `0x22E03a6A89B950F1c82ec5e74F8eCa321a105296` | Storage data flow management |
 | **Mine** | `0x00A9E9604b0538e06b268Fb297Df333337f9593b` | Storage mining rewards |
 | **Reward** | `0xA97B57b4BdFEA2D0a25e535bd849ad4e6C440A69` | Reward distribution |
-| **DAEntrance** | not published; ask the DA team | DA blob submission. The previously documented testnet addresses have no code on Galileo, so none is listed here |
 | **DASigners** | `0x0000000000000000000000000000000000001000` | DA signer management (precompile) |
 | **WrappedOGBase** | `0x0000000000000000000000000000000000001002` | Wrapped native token (precompile) |
 | **Compute Ledger** | `0xE70830508dAc0A97e6c087c75f402f9Be669E406` | Compute network payment ledger |
 | **Compute Inference** | `0xa79F4c8311FF93C06b8CfB403690cc987c93F91E` | Compute inference service |
-| **Compute FineTuning** | `0xC6C075D8039763C8f1EbE580be5ADdf2fd6941bA` | Compute fine-tuning service (`fine-tuning-v1.1`) |
-
-The previous testnet fine-tuning contract (`0xaC66eBd174435c04F1449BBa08157a707B6fa7b1`, registered as `fine-tuning-v1.0`) is still deployed and still registered on the Ledger, but it runs an older ABI. Use `fine-tuning-v1.1` for new integrations; historical indexers covering data before 2026-02-12 still need the old address.
 
 ### Mainnet Contracts
 
@@ -87,7 +82,6 @@ The previous testnet fine-tuning contract (`0xaC66eBd174435c04F1449BBa08157a707B
 | **WrappedOGBase** | `0x0000000000000000000000000000000000001002` | Wrapped native token (precompile) |
 | **Compute Ledger** | `0x2dE54c845Cd948B72D2e32e39586fe89607074E3` | Compute network payment ledger |
 | **Compute Inference** | `0x47340d900bdFec2BD393c626E12ea0656F938d84` | Compute inference service |
-| **Compute FineTuning** | `0x4e3474095518883744ddf135b7E0A23301c7F9c0` | Compute fine-tuning service |
 
 ### $0G Token Contracts
 
@@ -98,26 +92,40 @@ $0G is the **native gas token** on 0G Mainnet (no contract address). Official to
 | 0G Mainnet (16661) | W0G — Wrapped 0G | `0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c` |
 | Ethereum (1) | 0G — official bridged token | `0x4B948d64dE1F71fCd12fB586f4c776421a35b3eE` |
 | BNB Chain (56) | 0G — official bridged token | `0x4B948d64dE1F71fCd12fB586f4c776421a35b3eE` |
+| BNB Chain (56) | W0G — Wrapped 0G, Chainlink CCIP | `0x2C2d4d99F95643C8EC2EbD1d73a6Fd0273068B1e` |
+| 0G Mainnet (16661) | a0G — Ascend Staked 0G (liquid staking receipt) | `0x4B3c2f55fa67679b382c979A082Df1B32079B4cB` |
+| 0G Mainnet (16661) | iAI — Infinite AI, issued by Upsteak | `0xc77FBd3824cc68e612b26114D176879aDdc29463` |
 | Ethereum (1) | W0G — Wrapped 0G, Chainlink CCIP | `0x4C1Dab3Be86347977F3DfC4b9688224ef2272939` |
 | Base (8453) | W0G — Wrapped 0G, Chainlink CCIP | `0x23cd099eB438CcA50349EE2BC809196b1ae00861` |
 | Solana (mainnet-beta) | W0G — Wrapped 0G, SPL mint, 9 decimals | `gNyJyS9pQt33o4y4L3gdWZAF2XHgPrCBRQuaiCZStMe` |
 | Robinhood Chain (4663) | W0G — Wrapped 0G, Chainlink CCIP | `0x32003CC8357938bCF615c1222a349c58f2B30698` |
 
-All EVM tokens use 18 decimals; the Solana mint uses 9. The bridged 0G token shares the same address on Ethereum and BNB Chain (LayerZero OFT, bridged via Stargate); W0G on Ethereum, Base, Solana and Robinhood Chain is bridged with Chainlink CCIP. Any other contract claiming to be $0G is not official.
+All EVM tokens use 18 decimals; the Solana mint uses 9. The bridged 0G token shares the same address on Ethereum and BNB Chain (LayerZero OFT, bridged via Stargate); W0G on Ethereum, Base, BNB Chain, Solana and Robinhood Chain is bridged with Chainlink CCIP. Any other contract claiming to be $0G is not official.
+
+## Products
+
+| Product | What it is | Where |
+|---------|-----------|-------|
+| **0G Private API** (0G PC, the Router) | One API for 100+ models with Standard, Verified and Private trust modes | https://pc.0g.ai · API `https://router-api.0g.ai/v1` · Docs https://docs.0g.ai/developer-hub/building-on-0g/compute-network/router/overview |
+| **0G App** | Private chat, a no-code app builder (Zero Studio) and a prompt enhancer | https://app.0g.ai · Docs https://docs.0g.ai/products/0g-app |
+| **0GM** | 0G's own model family | Docs https://docs.0g.ai/products/0gm |
+| **iAI** | Token issued by Upsteak; staked iAI unlocks daily compute credits for the Private API and the App | https://iai.finance · Docs https://docs.0g.ai/products/iai |
+| **Ecosystem** | 0G Hub, Ascend (a0G), Comfy, Apollo Accelerator | https://hub.0g.ai · Docs https://docs.0g.ai/products/ecosystem |
+
+**Retired, do not present as live**: the AI Alignment Node sale (closed January 2025), the fine-tuning service (discontinued November 2026), and 0G DA as a builder product. Their pages are under https://docs.0g.ai/archive.
 
 ## 0G Services Overview
 
 ### 0G Chain
 **Documentation**: [https://docs.0g.ai/concepts/chain](https://docs.0g.ai/concepts/chain)
 
-AI-native EVM L1 chain with 11,000 TPS per Shard, sub-second finality, and full EVM compatibility.
+EVM chain secured by validators and staking, with full EVM compatibility.
 
 **Key Features**:
 - **Full EVM compatibility** - Use existing Ethereum tools (Hardhat, Foundry, Remix)
-- **11,000 TPS per Shard** with sub-second finality
 - **Same as Ethereum development** - just different RPC endpoint
 - Optimized CometBFT consensus
-- Native precompiled contracts for DA and wrapped tokens
+- Native precompiled contract for wrapped tokens (WrappedOGBase)
 
 **Deploy Smart Contracts**:
 
@@ -164,18 +172,6 @@ Using Remix:
 
 **Precompiled Contracts**:
 
-DASigners (0x0000000000000000000000000000000000001000):
-```solidity
-// Query DA signers, quorums and epochs
-function epochNumber() external view returns (uint);
-function quorumCount(uint _epoch) external view returns (uint);
-function isSigner(address _account) external view returns (bool);
-function getSigner(address[] memory _account) external view returns (SignerDetail[] memory);
-function getQuorum(uint _epoch, uint _quorumId) external view returns (address[] memory);
-function getQuorumRow(uint _epoch, uint _quorumId, uint32 _rowIndex) external view returns (address);
-function registeredEpoch(address _account, uint _epoch) external view returns (bool);
-```
-
 WrappedOGBase (0x0000000000000000000000000000000000001002):
 ```solidity
 // Quota-based wrapper for native 0G; not a WETH-style deposit/withdraw interface.
@@ -190,11 +186,6 @@ function minterSupply(address minter) external view returns (Supply memory);
 function mint(address minter, uint256 amount) external;   // only callable by the WA0GI contract
 function burn(address minter, uint256 amount) external;   // only callable by the WA0GI contract
 ```
-
-**Verification & Indexing**:
-- **Goldsky**: GraphQL indexing and real-time data streaming
-  - Docs: https://docs.goldsky.com/chains/0g
-  - Guide: [https://docs.0g.ai/developer-hub/building-on-0g/indexing/goldsky](https://docs.0g.ai/developer-hub/building-on-0g/indexing/goldsky)
 
 **Documentation Links**:
 - Deploy Contracts: [https://docs.0g.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts](https://docs.0g.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
@@ -337,20 +328,29 @@ health endpoint and can return `404`; use an API route such as
 ### 0G Compute
 **Documentation**: [https://docs.0g.ai/concepts/compute](https://docs.0g.ai/concepts/compute)
 
-Decentralized GPU marketplace offering 90% cheaper AI workloads with OpenAI SDK compatibility.
+Private, verifiable AI inference. Most developers use it through the **0G Private API** (also called 0G PC or the Router).
 
-**Key Features**:
-- 90% cost reduction vs traditional cloud (e.g., $0.003 vs $0.03 per 1K tokens)
-- Pay-per-use pricing (no subscriptions or monthly minimums)
-- OpenAI SDK compatible - drop-in replacement
-- Smart contract escrow for trustless payments
-- TEE (Trusted Execution Environment) for secure processing
-- 50-100ms inference latency
-- Supports: Chatbot (LLM), Text-to-Image, Speech-to-Text
+**Key Facts**:
+- One API for 100+ models: Claude, GPT, open-weight models and 0G's own 0GM family. The live catalog is `GET https://router-api.0g.ai/v1/models` (no auth). Never hardcode the model list or prices; read them from this endpoint.
+- OpenAI-compatible (`/v1/chat/completions`). Anthropic Messages API (`/v1/messages`) for models whose `supported_formats` includes `anthropic`.
+- Pay per request, no subscriptions. Pay in USD by card (USD Mode, Stripe; no crypto wallet needed; $1 welcome credit on email binding) or with 0G tokens on-chain.
+- Zero data retention: prompts and completions are never stored. Only billing metadata is kept.
+- Rate limits: paid tier 500 requests/min with no daily cap; free tier (credit-only accounts) 10 requests/min and 50 requests/day.
+- Service types in the catalog: chatbot, text-to-image, image-editing, video-generation, text-to-speech, speech-to-text, embedding.
 
-**DePIN Partners**:
-- **io.net**: 300,000+ GPUs across 139 countries
-- **Aethir**: 43,000+ enterprise-grade GPUs, 3,000+ H100s/H200s
+**Trust Modes** (set per API key, or per request with the `X-0G-Provider-Trust-Mode` header):
+
+| Mode | Routes to | Guarantee |
+|------|-----------|-----------|
+| `private` | TeeML providers only | The model runs inside an enclave. The provider cannot read the prompt. End-to-end encryption available. |
+| `verified` | TeeML and TeeTLS providers | An attested gateway proves which provider answered and that the reply was not modified. |
+| `standard` | All providers | Full catalog, no attestation. |
+
+- Only part of the catalog is TEE-attested. Filter with `.data[] | select(.tee_attested == true)`. Do not claim TEE privacy for a model unless its entry says so.
+- End-to-end encrypted inference is served on the main endpoint `https://router-api.0g.ai`. The older `router-api-tee.0g.ai` endpoint is retired; do not use it.
+- "Onchain mode" is the 0G-token payment mode in the 0G App. It is not a trust mode.
+
+**0GM (0G's own models)**: `0gm-1.0-35b-a3b` (agentic coding and tool use, text and image input, OpenAI and Anthropic formats) and `0gm-1.0-35b-a3b-sia` (adds a value model that scores outputs). Both are TeeML and TEE-attested. Docs: https://docs.0g.ai/products/0gm
 
 **Two Integration Paths**:
 1. **Router (recommended)** — a single OpenAI-compatible API endpoint (`https://router-api.0g.ai/v1`) with one unified balance, automatic provider failover, and an API key. Best for server-side apps, agents, prototypes. Web UI: [pc.0g.ai](https://pc.0g.ai).
@@ -361,7 +361,7 @@ The two balance pools are independent — a Router deposit does not fund Direct 
 **Quick Start — Router (Recommended)**:
 
 ```bash
-# 1. Visit https://pc.0g.ai, connect wallet, deposit 0G tokens
+# 1. Visit https://pc.0g.ai and sign in (no wallet needed). Top up in USD by card, or deposit 0G tokens
 # 2. Dashboard → API Keys → create a key with 'inference' permission (starts with sk-)
 # 3. Send a request — any OpenAI-compatible client works:
 
@@ -417,20 +417,7 @@ client = OpenAI(
 )
 ```
 
-**Fine-tuning Models** (uses the Direct account system; not available via Router):
-```bash
-# Prepare dataset (JSONL format, one {"prompt": "...", "completion": "..."} per line)
-0g-compute-cli fine-tuning upload-data --file dataset.jsonl
-
-# Create fine-tuning task (fund the fine-tuning sub-account first: transfer-fund --service fine-tuning)
-0g-compute-cli fine-tuning create-task \
-  --model Qwen2.5-0.5B-Instruct \
-  --dataset <DATASET_ID> \
-  --provider <PROVIDER_ADDRESS>
-
-# Monitor progress
-0g-compute-cli fine-tuning get-task --task-id <TASK_ID>
-```
+**Fine-tuning** was discontinued in November 2026. Do not generate fine-tuning code. To recover funds left in a fine-tuning sub-account, see https://docs.0g.ai/developer-hub/building-on-0g/compute-network/account-management
 
 **Documentation Links**:
 - Overview: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/overview](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/overview)
@@ -446,25 +433,7 @@ client = OpenAI(
 - Direct (SDK):
   - Inference: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference)
   - Account: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/account-management](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/account-management)
-- Fine-tuning: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/fine-tuning](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/fine-tuning)
 - Provider Setup: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference-provider](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference-provider)
-
-### 0G DA (Data Availability)
-**Documentation**: [https://docs.0g.ai/concepts/da](https://docs.0g.ai/concepts/da)
-
-Scalable data availability layer for rollups with 50 Gbps throughput.
-
-**Key Features**:
-- 50 Gbps demonstrated throughput
-- VRF-based node selection
-- Inherits Ethereum security
-
-**For Rollup Developers**:
-- OP Stack Integration: [https://docs.0g.ai/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da](https://docs.0g.ai/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da)
-  - Repo: https://github.com/0gfoundation/0g-da-op-plasma
-- Arbitrum Nitro: [https://docs.0g.ai/developer-hub/building-on-0g/rollups-and-appchains/arbitrum-nitro-on-0g-da](https://docs.0g.ai/developer-hub/building-on-0g/rollups-and-appchains/arbitrum-nitro-on-0g-da)
-  - Repo: https://github.com/0gfoundation/nitro
-- Integration Guide: [https://docs.0g.ai/developer-hub/building-on-0g/da-integration](https://docs.0g.ai/developer-hub/building-on-0g/da-integration)
 
 ### Agentic ID (formerly INFT)
 **Documentation**: [https://docs.0g.ai/concepts/agentic-id](https://docs.0g.ai/concepts/agentic-id)
@@ -550,20 +519,6 @@ enum OracleType { TEE, ZKP }
 
 ## Developer Tools
 
-### Indexing with Goldsky
-
-**Website**: https://docs.goldsky.com/chains/0g
-
-**Products**:
-- **Subgraphs**: GraphQL indexing for smart contracts
-- **Mirror**: Real-time data streaming to databases
-
-**Documentation**: [https://docs.0g.ai/developer-hub/building-on-0g/indexing/goldsky](https://docs.0g.ai/developer-hub/building-on-0g/indexing/goldsky)
-
-### Rollup-as-a-Service
-
-**Caldera on 0G DA**: [https://docs.0g.ai/developer-hub/building-on-0g/rollup-as-a-service/caldera-on-0g-da](https://docs.0g.ai/developer-hub/building-on-0g/rollup-as-a-service/caldera-on-0g-da)
-
 ### Smart Contract Development
 
 **Deploy with Hardhat**:
@@ -600,28 +555,6 @@ forge create --rpc-url https://evmrpc.0g.ai \
 
 **Documentation**: [https://docs.0g.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts](https://docs.0g.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
 
-
-## Key Concepts
-
-### AI Alignment
-**Documentation**: [https://docs.0g.ai/concepts/ai-alignment](https://docs.0g.ai/concepts/ai-alignment)
-
-Monitor AI systems for proper behavior, safety, and alignment with human values.
-
-**Functions**:
-- Track model drift
-- Verify outputs
-- Monitor performance
-- Flag anomalies
-
-### DePIN (Decentralized Physical Infrastructure)
-**Documentation**: [https://docs.0g.ai/concepts/depin](https://docs.0g.ai/concepts/depin)
-
-Physical GPU infrastructure provided by decentralized partners.
-
-**Partners**:
-- **io.net**: 300,000+ verified GPUs, 139 countries, 90% cost savings
-- **Aethir**: 43,000+ enterprise GPUs, 3,000+ H100s/H200s, 99.99% uptime
 
 ## Starter Kits & Examples
 
@@ -827,15 +760,9 @@ await window.ethereum.request({
 
 ## Vision & Mission
 
-**Mission**: Make AI a Public Good
+**Mission**: Make AI a public good
 
-**Vision**: Democratized, transparent, fair, and secure AI infrastructure
-
-**Approach**:
-- Open infrastructure
-- Community ownership
-- Economic alignment
-- Technical excellence
+**Positioning**: 0G is the frontier super-intelligence lab solving AI privacy, safety, verifiability, and sovereignty.
 
 **Documentation**: [https://docs.0g.ai/introduction/vision-mission](https://docs.0g.ai/introduction/vision-mission)
 
@@ -854,4 +781,4 @@ await window.ethereum.request({
 
 ---
 
-*Last verified: 2026-09-02 (see the ai-context-review workflow for automated drift checks). This context page gives AI coding assistants comprehensive information about 0G infrastructure. All information is sourced from official documentation at https://docs.0g.ai.*
+*Last verified: 2026-11-28 (see the ai-context-review workflow for automated drift checks). This context page gives AI coding assistants comprehensive information about 0G infrastructure. All information is sourced from official documentation at https://docs.0g.ai.*

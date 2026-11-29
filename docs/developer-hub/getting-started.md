@@ -1,7 +1,7 @@
 ---
 id: getting-started
 title: Getting Started
-description: "Get started building on 0G — quickstart guides for storage, compute, data availability, and deploying smart contracts on the 0G Chain."
+description: "Get started building on 0G — quickstart guides for storage, compute, and deploying smart contracts on the 0G Chain."
 sidebar_position: 1
 ---
 
@@ -13,7 +13,6 @@ Your AI application needs:
 
 - **Massive storage** for training data (TBs of datasets)
 - **GPU compute** for model inference ($10K+/month on centralized providers)
-- **Fast data availability** for real-time responses
 - **Decentralization** without sacrificing performance
 
 :::success Modular Infrastructure
@@ -46,14 +45,6 @@ High-performance storage for massive datasets
 - [SDK Integration](/developer-hub/building-on-0g/storage/sdk)
 - [CLI Commands](/developer-hub/building-on-0g/storage/storage-cli)
 - [Architecture Details](/concepts/storage)
-
-### 0G DA
-
-Scalable data availability for any chain
-
-- [Technical Deep Dive](/developer-hub/building-on-0g/da-deep-dive)
-- [Integration Guide](/developer-hub/building-on-0g/da-integration)
-- [Rollup Integrations](/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da)
 
 ## Community Projects
 

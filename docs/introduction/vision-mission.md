@@ -1,44 +1,38 @@
 ---
 id: vision-mission
 title: Vision & Mission
-description: "0G's mission is to make AI a public good through decentralized infrastructure — enabling open, censorship-resistant, and user-owned AI development."
+description: "0G's mission is to make AI a public good: private by default, verifiable by anyone, and open to everyone who wants to build with it."
 sidebar_position: 3
 ---
 
 # Vision & Mission
 
-## Our Mission: Make AI a Public Good
+## Our mission: make AI a public good
 
-At 0G, our mission is clear: **To Make AI a Public Good**.
+At 0G, our mission is **to make AI a public good**.
 
-We believe that AI technology should be accessible, transparent, and beneficial to everyone, not just a select few. By building the trust layer for AI, we're creating the infrastructure that will enable this vision.
+AI should be something people can use without giving up their data and without taking the provider's word for what happened. As the frontier super-intelligence lab, 0G works on four problems that stand in the way: privacy, safety, verifiability, and sovereignty.
 
-## Our Vision
+## Our vision
 
-We envision a world where:
+We are building toward a world where:
 
-- **AI is democratized**: Anyone can access and contribute to AI development without gatekeepers
-- **AI is transparent**: The models, data, and processes are open and verifiable
-- **AI is fair**: Resources and benefits are distributed equitably across the network
-- **AI is secure**: Decentralization ensures no single point of failure or control
+- **AI is private**: your prompts and data are yours. In Private mode the provider running the model cannot read them.
+- **AI is verifiable**: you can check which model answered and how the request was handled.
+- **AI is safe**: the work of models and agents can be reviewed and audited.
+- **AI is sovereign**: people and organizations choose their models and keep control of their data.
 
-## How We Achieve This
+## How we get there
 
-Every component of our ecosystem contributes toward this goal:
+1. **Privacy by default.** Inference runs in secure hardware, prompts can be encrypted end to end, and nothing is retained.
+2. **Proof instead of promises.** Requests can carry cryptographic proof of which model answered, checkable by anyone.
+3. **One open door.** The 0G Private API puts frontier models, open-weight models and 0G's own 0GM models behind one endpoint, so protection is a setting, not a migration.
+4. **Open infrastructure.** The chain and storage network underneath are run by independent validators and node operators.
 
-1. **Open Infrastructure**: By providing decentralized storage, compute, and data availability, we remove the barriers to AI development
-2. **Community Ownership**: Through our node network and governance model, the community owns and operates the infrastructure
-3. **Economic Alignment**: Our tokenomics ensure that contributors are fairly rewarded for their participation
-4. **Technical Excellence**: We build the fastest, most efficient infrastructure to make decentralized AI competitive with centralized alternatives
+## Join us
 
-## Join Our Mission
-
-We invite you to join us in building the foundation for a decentralized AI future. Whether you're a developer, node operator, or community member, there's a place for you in the 0G ecosystem.
-
-Together, we're not just building technology – we're shaping the future of AI for the benefit of all humanity.
-
-## Join the 0G Community
+Whether you call the API, build in the 0G App, deploy contracts or run a node, there is a place for you.
 
 - [Discord](https://discord.gg/0gLabs)
-- [X(Twitter)](https://x.com/0g_Labs)
+- [X (Twitter)](https://x.com/0g_Labs)
 - [GitHub](https://github.com/0gfoundation/0g-doc)

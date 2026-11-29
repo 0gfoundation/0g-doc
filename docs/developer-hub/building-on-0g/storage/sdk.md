@@ -185,7 +185,7 @@ if err != nil {
 Install the SDK and its peer dependency:
 
 ```bash
-npm install @0gfoundation/0g-storage-ts-sdk ethers
+npm install @0gfoundation/0g-storage-ts-sdk ethers@6.13.1
 ```
 
 :::note
@@ -305,12 +305,17 @@ async function uploadToKV(streamId, key, value) {
 
 // Download data from 0G-KV
 async function downloadFromKV(streamId, key) {
-  const kvClient = new KvClient("http://3.101.147.150:6789");
+  // KV_NODE_URL is the RPC URL of your 0G KV node, for example "http://localhost:6789".
+  const kvClient = new KvClient(KV_NODE_URL);
   const keyBytes = Uint8Array.from(Buffer.from(key, 'utf-8'));
   const value = await kvClient.getValue(streamId, ethers.encodeBase64(keyBytes));
   return value;
 }
 ```
+
+:::note Where is the KV node?
+There is no public HTTPS KV endpoint. The intended path is to run your own KV node from [0g-storage-kv](https://github.com/0gfoundation/0g-storage-kv): copy `config_example.toml`, and the node listens on port `6789`. A public **testnet** node is reachable at `http://34.31.1.26:6789`. It is plain HTTP, so a page served over HTTPS cannot read from it in the browser; use it from a server or script.
+:::
 
 ### Browser Support
 

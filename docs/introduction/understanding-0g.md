@@ -1,7 +1,7 @@
 ---
 id: understanding-0g
 title: Understanding 0G
-description: "Learn what 0G (Zero Gravity) is — an AI infrastructure stack with modular storage, compute, data availability, and the native 0G token."
+description: "What 0G is today: the frontier super-intelligence lab behind the 0G Private API, the 0G App, the 0GM models and iAI, built on private compute, encrypted storage and an EVM chain."
 sidebar_position: 1
 ---
 
@@ -9,128 +9,88 @@ sidebar_position: 1
 
 import LottieAnimation from '@site/src/components/lottieAnimation';
 
-## Why 0G Exists
-
-AI (Artificial Intelligence) is rapidly advancing, but its powerful capabilities are largely confined to centralized systems & limited to a few large companies. Bringing AI onto the blockchain unlocks transformative potential: truly verifiable AI, user-owned data powering AI applications, and open, censorship-resistant AI development.
-
-However, a fundamental challenge has held back this vision:
-- **AI's Data Hunger:** AI models and datasets are massive. Existing blockchains make storing and accessing this data impossibly expensive and slow.
-- **Intense Compute Demands:** AI requires significant processing power, far beyond what traditional blockchains can offer efficiently.
-- **Need for Speed:** Real-time AI applications demand high throughput and low latency
-
-Without overcoming these hurdles, the dream of decentralized AI remains out of reach.
-
-**0G is built to break these barriers.** We provide the foundational infrastructure like high-performance storage, scalable compute, and a fast, modular blockchain—designed from the ground up to power the future of on-chain AI.
-
 ## What is 0G?
 
-0G (Zero Gravity) is an AI infrastructure stack that orchestrates hardware resources (storage, compute) and software assets (data, models) to handle AI workloads at scale. It bridges the gap between Web2 AI capabilities and Web3 decentralization.
+0G is the frontier super-intelligence lab solving AI privacy, safety, verifiability, and sovereignty. It gives you private, verifiable AI: prompts that stay sealed, and proof of which model answered.
 
-:::info 0G is building the global foundation for a better, fairer, and more open AI ecosystem, where power is distributed and innovation thrives
-:::
+You can use 0G in three ways: call models through one API, build an app in your browser without writing code, or build directly on the chain and storage network underneath.
 
-**How it works**: 0G provides four independent services that solve different pieces of the AI + blockchain puzzle:
-- **Storage** → Where to keep massive AI datasets
-- **Compute** → How to run AI models economically  
-- **Chain** → Where to execute AI transactions quickly
-- **Data Availability** → How to ensure data is always accessible
+## Why 0G exists
 
+Using AI today usually means sending your data to a provider and trusting what comes back. You cannot check who read the prompt, and you cannot check which model produced the answer.
 
+0G removes that trust:
 
-<div style={{textAlign: 'center'}}>
-  <img src="/img/0g-architecture.png" alt="0G Architecture" style={{maxWidth: '100%'}} />
-</div>
-<br />
+- **Privacy.** Prompts can be encrypted end to end and opened only inside secure hardware. The Router keeps billing metadata only; prompts and completions are never written to storage.
+- **Verifiability.** A request can carry proof of which model answered, checkable against the hardware vendor's root of trust.
+- **Choice.** You decide how much protection each request needs, and pay in USD or 0G tokens.
 
-## Modular Architecture
+## The products
 
-:::tip Key Benefit of Modular Architecture: You DON'T need to use all of 0G!
-**Pick only what you need:**
-- **Already on Ethereum, Polygon, or any EVM chain?** Use 0G Storage and Compute directly from your existing smart contracts, no need to migrate.
-- **Building on Solana or other non-EVM chains?** Our SDKs support cross-chain integration
-- **Just need one service?** Use only 0G Storage or only 0G Compute
-:::
+| Product | What it is | Where |
+|---|---|---|
+| **0G Private API** | One API for 100+ models: Claude, GPT, open-weight models and 0G's own. OpenAI-compatible, with a trust mode per key or per request. | [pc.0g.ai](https://pc.0g.ai) · [Docs](/developer-hub/building-on-0g/compute-network/router/overview) |
+| **0G App** | Private chat, a no-code app builder (Zero Studio) and a prompt enhancer. | [app.0g.ai](https://app.0g.ai) |
+| **0GM** | 0G's own model family, including 0GM-1.0-35B-A3B. | [Models](/developer-hub/building-on-0g/compute-network/router/models) |
+| **iAI** | A token that earns daily credits for the Private API and the 0G App when staked. Issued by Upsteak. | [iai.finance](https://iai.finance) |
 
+## How private inference works
 
-## The 4 Components of 0G
+Every request to the Private API is routed by a **trust mode**:
 
-| Component             | Works Independently?                                   | Key Features & Use Cases                                                          | Cost Highlight                        |
-|-----------------------|--------------------------------------------------------|-----------------------------------------------------------------------------------|---------------------------------------|
-| **0G Chain**        | ✅ Yes (Optional for other services)             | AI-native EVM L1 for AI agents, DeFi with AI logic             | Low gas fees in 0G token              |
-| **0G Storage**     | ✅ Yes (Any app/chain can access)                       | Store AI models (GBs-TBs), training datasets, user files, game assets            | 10-100x cheaper than alternatives     |
-| **0G Compute**     | ✅ Yes (Any app/chain can access)                     | Run AI inference, model training, verifiable compute, ML pipelines               | Pay-only-for-what-you-use             |
-| **0G DA**          | ✅ Yes (Works with any rollup/L1/L2)                  | Power gaming chains, AI rollups, high-frequency trading chains                   | Economical for high-volume DA         |
+- **Private**: the model runs inside a Trusted Execution Environment (TEE). The prompt enters the enclave encrypted and the response is signed inside it, so the provider cannot read it.
+- **Verified**: an attested gateway proves which provider answered and that the reply was not modified.
+- **Standard**: the full model catalog, including third-party providers, with no attestation.
 
-*\*0G Storage can be used completely standalone without any blockchain integration - perfect for traditional apps needing decentralized storage.*
+The details are in [Trust modes](/developer-hub/building-on-0g/compute-network/router/routing#trust-modes) and [Data Privacy](/developer-hub/building-on-0g/compute-network/router/privacy).
 
-## Key Concepts Explained Simply
+## The infrastructure underneath
+
+| Component | What it does | Start here |
+|---|---|---|
+| **0G Chain** | An EVM chain secured by validators and staking. Deploy Solidity contracts with the tools you already use. | [Chain](/concepts/chain) |
+| **0G Storage** | High-throughput storage for AI datasets, model weights and application data, with Go and TypeScript SDKs. | [Storage](/concepts/storage) |
+| **0G Compute** | The provider network behind the Private API, also reachable directly by SDK. | [Compute](/concepts/compute) |
+
+Each one works on its own. You can use 0G Storage or the Private API without deploying anything to 0G Chain.
+
+## Key concepts
+
+<details>
+<summary>**What is a Trusted Execution Environment (TEE)?**</summary>
+
+A TEE is a sealed area of a processor. Code and data inside it cannot be read or changed by the machine's operator, and the hardware can produce a signed statement, called an attestation, of exactly what is running inside.
+
+**Why it matters**: it lets you send a prompt to a machine you do not control and still know that its operator cannot read it.
+</details>
+
+<details>
+<summary>**What does "verifiable" mean here?**</summary>
+
+A verifiable response comes with cryptographic proof of which model produced it. You can check the proof yourself instead of trusting the provider's word.
+
+**Why it matters**: without it, a provider could quietly serve a cheaper model than the one you paid for.
+</details>
 
 <details>
 <summary>**What is decentralized storage?**</summary>
 
-Instead of storing your files on one company's computer (like Google Drive), they're split and stored across hundreds of computers worldwide.
+Instead of sitting on one company's servers, files are stored by many independent operators, and each upload is committed on-chain so any copy can be verified.
 
-**Why it matters**: If Google's servers crash, you lose access. With decentralized storage, even if 50 computers fail, your data is still safe and accessible.
+**Why it matters**: no single operator can lose, alter or withhold your data.
 </details>
 
-<details>
-<summary>**What is data availability?**</summary>
+## Where to go next
 
-It's a guarantee that your data can always be accessed when needed, like having multiple backup generators for your house.
+**To call models** → [Router quickstart](/developer-hub/building-on-0g/compute-network/router/quickstart)
+**To learn the concepts** → [Concepts](/concepts/chain)
+**To build on the chain or storage** → [Build on 0G](/developer-hub/getting-started)
+**To operate infrastructure** → [Run a Node](/run-a-node/overview)
 
-**Why it matters**: In blockchain, if data isn't available, the whole system can freeze. 0G ensures this never happens.
-</details>
+## Join the 0G community
 
-<details>
-<summary>**What is an AI compute network?**</summary>
-
-It's like Uber for computing power - connect to available GPUs when you need to run AI models, pay only for what you use.
-
-**Why it matters**: Instead of buying expensive GPUs or relying on big tech companies, access computing power on-demand from a global network.
-</details>
-
-<details>
-<summary>**What is a modular blockchain?**</summary>
-
-Like LEGO blocks, each part of the blockchain (storing data, processing transactions, reaching agreement) is separate and can be upgraded independently.
-
-**Why it matters**: Traditional blockchains are like old phones where you can't upgrade just the camera. Modular blockchains let you improve each part without rebuilding everything.
-</details>
-
-## Why "Zero Gravity"?
-
-"0G" represents "Zero Gravity" - the state where everything flows effortlessly. Just as astronauts move freely in zero gravity, data and AI computations flow seamlessly through our network without the heavy "gravity" of:
-- High costs
-- Slow speeds  
-- Technical barriers
-- Platform lock-in
-
-## What Can You Build?
-
-With 0G's technology, previously impossible use cases are now within reach:
-
-- **On-chain AI agents** that learn and evolve
-- **Decentralized ChatGPT** alternatives
-- **AI-powered DeFi** trading systems
-- **Medical AI** with patient-owned data
-- **Large-scale ML training** without AWS bills
-
-And this is just the beginning.
-
-## Where to Go Next
-
-Now that you understand what 0G is and why it exists, here's how to dive deeper:
-
-**For Learners** → Read more about [Concepts](/concepts/chain) to understand how each component works  
-**For Builders** → Jump into the [Developer Hub](/developer-hub/getting-started) to start building  
-**For Operators** → Learn how to [Run a Node](/run-a-node/overview) and earn rewards
-
-## Join the 0G Community
-
-- [Discord](https://discord.gg/0gLabs) - Get help and chat with builders
-- [X(Twitter)](https://x.com/0g_Labs) - Latest updates and announcements
-- [GitHub](https://github.com/0gfoundation/0g-doc) - Contribute to the project
-
-We're excited to have you on board as we build the future of Web3 × AI together!
+- [Discord](https://discord.gg/0gLabs): get help and talk to builders
+- [X (Twitter)](https://x.com/0g_Labs): updates and announcements
+- [GitHub](https://github.com/0gfoundation/0g-doc): contribute to these docs
 
 <LottieAnimation />

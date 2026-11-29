@@ -89,7 +89,7 @@ const config: Config = {
           lastmod: 'date' as const,
           changefreq: null,
           priority: null,
-          ignorePatterns: ['/search', '/search/**'],
+          ignorePatterns: ['/search', '/search/**', '/archive', '/archive/**'],
         },
       } satisfies Preset.Options,
     ],
@@ -143,7 +143,8 @@ const config: Config = {
           generateMarkdownFiles: true,
           addMdExtension: true,
           docsDir: 'docs',
-          ignoreFiles: ['src/**'],
+          // archive/**: retired offerings stay out of llms-full.txt and the .md twins.
+          ignoreFiles: ['src/**', 'archive/**'],
           title: '0G Documentation',
           description: SITE_ONE_LINER,
           fullRootContent:
@@ -182,7 +183,6 @@ const config: Config = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: '0G Labs',
-        alternateName: 'Zero Gravity',
         url: 'https://0g.ai',
         logo: 'https://docs.0g.ai/img/0G-Logo-Light.svg',
         sameAs: [
@@ -191,8 +191,7 @@ const config: Config = {
           'https://discord.gg/0glabs',
           'https://t.me/zgcommunity',
         ],
-        description:
-          '0G is the trust layer for AI. It combines private compute, encrypted storage, and an AI-native EVM L1 chain in one stack where AI work, from inference to agent actions, is verified and audited. The native token ticker is 0G.',
+        description: `${SITE_ONE_LINER} The native token ticker is 0G.`,
       }),
     },
     {
@@ -232,6 +231,18 @@ const config: Config = {
           position: 'right',
         },
         {
+          href: 'https://pc.0g.ai',
+          label: 'Private API',
+          position: 'right',
+          className: 'header-pc-link',
+        },
+        {
+          href: 'https://app.0g.ai',
+          label: '0G App',
+          position: 'right',
+          className: 'header-app-link',
+        },
+        {
           href: 'https://build.0g.ai',
           position: 'right',
           className: 'header-hubs-link',
@@ -259,18 +270,21 @@ const config: Config = {
           title: 'Docs',
           items: [
             { label: 'Introduction', to: '/' },
-            { label: 'Developer Hub', to: '/developer-hub/getting-started' },
+            { label: 'Build on 0G', to: '/developer-hub/getting-started' },
             { label: 'Run a Node', to: '/run-a-node/overview' },
           ],
         },
         {
           title: 'Products',
           items: [
-            { label: '0G Website', href: 'https://0g.ai' },
+            { label: '0G Private API', href: 'https://pc.0g.ai' },
+            { label: '0G App', href: 'https://app.0g.ai' },
+            { label: 'iAI', href: 'https://iai.finance' },
+            { label: '0G Hub', href: 'https://hub.0g.ai' },
             { label: 'ChainScan (Mainnet Explorer)', href: 'https://chainscan.0g.ai' },
             { label: 'StorageScan (Storage Explorer)', href: 'https://storagescan.0g.ai' },
             { label: 'Builder Hub', href: 'https://build.0g.ai' },
-            { label: 'Ecosystem Explorer', href: 'https://explorer.0g.ai' },
+            { label: '0G Website', href: 'https://0g.ai' },
           ],
         },
         {

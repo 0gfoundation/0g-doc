@@ -23,22 +23,62 @@ curl https://router-api.0g.ai/v1/models
   "object": "list",
   "data": [
     {
-      "id": "glm-5.2",
+      "id": "0gm-1.0-35b-a3b",
       "object": "model",
       "owned_by": "0G Foundation",
-      "name": "GLM-5.2",
-      "context_length": 1048576,
+      "name": "0GM-1.0-35B-A3B",
+      "type": "chatbot",
+      "context_length": 262144,
+      "max_completion_tokens": 32768,
+      "supported_parameters": ["temperature", "top_p", "max_tokens", "tools", "reasoning_effort", "stream"],
+      "supported_formats": ["openai", "anthropic"],
       "pricing": {
-        "prompt": "4830000000000",
-        "completion": "16120000000000"
+        "prompt": "780000000000",
+        "completion": "4680000000000"
       },
-      "provider_count": 3
+      "pricing_usd": {
+        "prompt": "0.00000008",
+        "completion": "0.00000048"
+      },
+      "verifiability": "TeeML",
+      "tee_attested": true,
+      "provider_count": 1
     }
   ]
 }
 ```
 
-Prices are in **neuron per token** (1e18 neuron = 1 0G). Multiply by `input_tokens` / `output_tokens` to estimate cost.
+The example is shortened; the live response carries more fields and its values change over time.
+
+`pricing` is in **neuron per token** (1e18 neuron = 1 0G) and `pricing_usd` is in USD per token. Multiply by `input_tokens` / `output_tokens` to estimate cost.
+
+## Fields worth knowing
+
+| Field | What it tells you |
+|---|---|
+| `id` | The canonical model ID to send as `model`. |
+| `type` | The service type, such as `chatbot`, `text-to-image`, `video-generation`, `text-to-speech`, `speech-to-text` or `embedding`. |
+| `supported_parameters` | The request parameters the model accepts, for example `tools` or `reasoning_effort`. |
+| `supported_formats` | The API formats the model can be called through: `openai` (`/v1/chat/completions`), `anthropic` (`/v1/messages`) and `responses`. |
+| `pricing_usd` | Price in USD per token. |
+| `verifiability` | `TeeML` or `TeeTLS` when the model is served from a TEE. Absent otherwise. |
+| `tee_attested` | `true` when the model carries a TEE attestation. |
+
+### API formats
+
+Every model supports the `openai` format. `/v1/messages` works **only** for models whose `supported_formats` includes `anthropic`; calling it with an OpenAI-only model is rejected with a message pointing you to `POST /v1/chat/completions`.
+
+### TEE attestation
+
+Only part of the catalog is TEE-attested. To list the models that are:
+
+```bash
+curl -s https://router-api.0g.ai/v1/models | jq '.data[] | select(.tee_attested == true) | .id'
+```
+
+### Legacy model IDs
+
+Model IDs were previously provider-style names. `GET /v1/models?legacy=true` returns the catalog with those older IDs, for clients that still use them. Use the canonical IDs for new work.
 
 ## Capability Flags
 
