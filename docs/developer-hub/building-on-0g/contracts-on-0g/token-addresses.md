@@ -27,7 +27,7 @@ W0G is also issued on the chains below and moves between them with [Chainlink CC
 | Base | 8453 | W0G (Wrapped 0G) | [`0x23cd099eB438CcA50349EE2BC809196b1ae00861`](https://basescan.org/token/0x23cd099eB438CcA50349EE2BC809196b1ae00861) | 18 |
 | BNB Chain | 56 | W0G (Wrapped 0G) | [`0x2C2d4d99F95643C8EC2EbD1d73a6Fd0273068B1e`](https://bscscan.com/token/0x2C2d4d99F95643C8EC2EbD1d73a6Fd0273068B1e) | 18 |
 | Solana | mainnet-beta | W0G (Wrapped 0G), SPL mint | [`gNyJyS9pQt33o4y4L3gdWZAF2XHgPrCBRQuaiCZStMe`](https://solscan.io/token/gNyJyS9pQt33o4y4L3gdWZAF2XHgPrCBRQuaiCZStMe) | 9 |
-| Robinhood Chain | 4663 | W0G (Wrapped 0G) | [`0x32003CC8357938bCF615c1222a349c58f2B30698`](https://robinscan.io/address/0x32003CC8357938bCF615c1222a349c58f2B30698) | 18 |
+| Robinhood Chain | 4663 | W0G (Wrapped 0G) | [`0x32003CC8357938bCF615c1222a349c58f2B30698`](https://robinhoodchain.blockscout.com/token/0x32003CC8357938bCF615c1222a349c58f2B30698) | 18 |
 
 :::caution Solana uses 9 decimals
 The Solana mint has 9 decimals; every EVM deployment has 18. Convert amounts when moving between them.
