@@ -73,8 +73,7 @@ client sends. See [Privacy & ZDR](../privacy#enabling-privacy-mode).
 - **WebFetch** works with every model. Claude Code fetches the page on your machine and
   passes its text to the model.
 - **WebSearch** works only with the `claude-*` models. Claude Code sends Anthropic's
-  `web_search` server tool, and the Router forwards it to the provider unchanged (see
-  [Web Search](../features/web-search)). The `claude-*` models run the search, billed per
+  `web_search` server tool, and the Router forwards it to the provider unchanged. The `claude-*` models run the search, billed per
   search. Other models, including `glm-5.3` and `0gm-1.0-35b-a3b`, ignore the tool
   **without an error** and answer without searching.
 

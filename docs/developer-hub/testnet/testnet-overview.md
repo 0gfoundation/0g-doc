@@ -14,7 +14,7 @@ import MetaMaskButton from '@site/src/components/MetaMaskButton';
 Test your applications on 0G's infrastructure without real costs or risks.
 
 :::tip Testnet Explorer
-🔍 **[Explore Testnet Activity](https://explorer.0g.ai/testnet/home)**
+🔍 **[Explore Testnet Activity](https://chainscan-galileo.0g.ai)**
 :::
 
 ## Network Details
@@ -110,7 +110,6 @@ Choose your integration:
 - [Deploy Smart Contracts](/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
 - [Use Storage SDK](/developer-hub/building-on-0g/storage/sdk)
 - [Access Compute Network](/developer-hub/building-on-0g/compute-network/router/overview)
-- [Integrate DA Layer](/developer-hub/building-on-0g/da-integration)
 
 
 ### Contract Addresses
@@ -123,9 +122,6 @@ Addresses may change during testnet.
 - Flow: `0x22E03a6A89B950F1c82ec5e74F8eCa321a105296`
 - Mine: `0x00A9E9604b0538e06b268Fb297Df333337f9593b`
 - Reward: `0xA97B57b4BdFEA2D0a25e535bd849ad4e6C440A69`
-
-**0G DA**
-- DAEntrance: `0xE75A073dA5bb7b0eC622170Fd268f35E675a957B`
 
 <!-- **Deployment Block**: `326165` -->
 

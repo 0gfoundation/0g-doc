@@ -539,6 +539,12 @@ html[data-theme='dark'] .header-hubs-link:hover {
   font-weight: 800;
 }
 
+/* A bundled CSS reset sets `svg { display: block }`, which pushes Docusaurus's
+   external-link arrow onto its own line in the navbar and footer. Keep it inline. */
+svg[class*='iconExternalLink'] {
+  display: inline-block;
+}
+
 /* Hide 0G Hub button on mobile */
 @media screen and (max-width: 996px) {
   .header-hubs-link {

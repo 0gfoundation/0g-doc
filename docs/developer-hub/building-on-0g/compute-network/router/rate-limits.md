@@ -7,7 +7,16 @@ description: "How the Router throttles requests, what headers you'll see, and ho
 
 # Rate Limits
 
-The Router applies per-account request limits to keep the network responsive. The exact thresholds depend on your account state and may evolve as we tune them — this page documents how to **observe and react to** the limit, not the specific numbers.
+The Router applies per-account request limits to keep the network responsive.
+
+## Limits
+
+| Tier | Requests per minute | Requests per day | Who is on it |
+|---|---|---|---|
+| **Paid** | 500 | No daily cap | Accounts with a deposit balance above zero |
+| **Free** | 10 | 50 | Accounts that hold credit only, such as the welcome credit |
+
+The limits may change as they are tuned. The response headers below always report the limit that applies to your account.
 
 ## Response headers
 
@@ -46,6 +55,3 @@ Content-Type: application/json
 - [**Errors**](./errors)
 - [**Deposits & Billing**](./account/deposits)
 
-:::info Coming soon
-Per-API-key throughput controls — explicit **RPM** (requests per minute) and **TPM** (tokens per minute) budgets settable in the dashboard — are on the roadmap.
-:::

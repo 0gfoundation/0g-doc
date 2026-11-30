@@ -58,7 +58,10 @@ module.exports = function llmsTxtPlugin(context, options = {}) {
         const desc = (doc.description || '').replace(/\s+/g, ' ').trim();
         return `- [${doc.title}](${url})${desc ? `: ${desc}` : ''}`;
       };
-      const usable = (doc) => doc && !doc.unlisted && !doc.draft;
+      // Archived pages describe retired offerings. They stay on the site for
+      // historical reference but are kept out of every AI-facing output.
+      const archived = (doc) => /^\/archive(\/|$)/.test(doc.permalink);
+      const usable = (doc) => doc && !doc.unlisted && !doc.draft && !archived(doc);
 
       // Walk the sidebar; each category becomes one "## Parent / Child" section
       // containing the docs directly under it. Nested categories follow in order.

@@ -37,7 +37,7 @@ Before setting up your storage node:
 
 - Understand that 0G Storage interacts with on-chain contracts for blob root confirmation and PoRA mining.
 - Choose your network: [Testnet](../developer-hub/testnet/testnet-overview.md) or [Mainnet](../developer-hub/mainnet/mainnet-overview.md)
-- Check the respective network overview pages for deployed contract addresses and RPC endpoints.
+- Contract addresses come preset in the config files under [`run/`](https://github.com/0gfoundation/0g-storage-node/tree/main/run) in the storage node repository. That directory is the canonical source.
 - **For mainnet deployment**: Ensure you have real 0G tokens for transaction fees and mining rewards.
 
 
@@ -229,12 +229,14 @@ cd run
 cp config-testnet-turbo.toml config.toml
 ```
 
-2. Update the following fields in `config.toml`:
+The repository also ships `config-testnet-standard.toml` for the Standard pricing network, which uses different contract addresses. The values below are for Turbo.
+
+2. Check the following fields in `config.toml`. The contract addresses are already set in the file shipped with the repository, which is the canonical source if they ever change:
 
 ```toml
 # Contract addresses for testnet
-log_contract_address = "FLOW_CONTRACT_ADDRESS"
-mine_contract_address = "MINE_CONTRACT_ADDRESS"
+log_contract_address = "0x22E03a6A89B950F1c82ec5e74F8eCa321a105296"
+mine_contract_address = "0x00A9E9604b0538e06b268Fb297Df333337f9593b"
 
 # Testnet RPC endpoint
 blockchain_rpc_endpoint = "https://evmrpc-testnet.0g.ai"
@@ -243,7 +245,7 @@ blockchain_rpc_endpoint = "https://evmrpc-testnet.0g.ai"
 log_sync_start_block_number = 1
 
 # Reward contract for testnet
-reward_contract_address = "REWARD_CONTRACT_ADDRESS"
+reward_contract_address = "0xA97B57b4BdFEA2D0a25e535bd849ad4e6C440A69"
 
 # Your private key for mining (64 chars, no '0x' prefix)
 miner_key = "YOUR_PRIVATE_KEY"
@@ -357,9 +359,9 @@ cp config-mainnet-turbo.toml config.toml
 
 ```toml
 # Contract addresses for mainnet
-log_contract_address = "FLOW_CONTRACT_ADDRESS"
-mine_contract_address = "MINE_CONTRACT_ADDRESS"
-reward_contract_address = "REWARD_CONTRACT_ADDRESS"
+log_contract_address = "0x62D4144dB0F0a6fBBaeb6296c785C71B3D57C526"
+mine_contract_address = "0xCd01c5Cd953971CE4C2c9bFb95610236a7F414fe"
+reward_contract_address = "0x457aC76B58ffcDc118AABD6DbC63ff9072880870"
 
 # Mainnet RPC endpoint
 blockchain_rpc_endpoint = "https://evmrpc.0g.ai"

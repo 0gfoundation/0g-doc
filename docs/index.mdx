@@ -1,122 +1,184 @@
 ---
 id: index
 title: 0G Documentation
-description: "Developer documentation for 0G (Zero Gravity), the trust layer for AI: private compute, encrypted storage, data availability, and an AI-native L1."
+description: "Developer documentation for 0G, the Frontier Super-Intelligence Lab: the 0G Private API (100+ models, with Standard, Verified and Private trust modes), the 0G App, iAI, 0GM models, and the chain and storage infrastructure underneath."
 hide_title: true
 hide_table_of_contents: true
 className: landing-page-custom
 ---
 
 import Link from '@docusaurus/Link';
-import SocialProofSection from '@site/src/components/SocialProofSection';
 
 <div className="hide-title-wrapper">
 <div className="landing-hero">
   <div className="hero-content">
-    <h1 className="hero-title">Build the Future of <span className="text-purple">Decentralized AI</span></h1>
+    <h1 className="hero-title">The Frontier <span className="text-purple">Super-Intelligence Lab</span></h1>
+    <p className="hero-subtitle">Private, verifiable AI. 100+ models through one API.</p>
     <div className="hero-buttons">
-      <Link className="button button--primary button--lg hero-primary-btn" to="/developer-hub/getting-started">
-        Quick Start
+      <Link className="button button--primary button--lg hero-primary-btn" href="https://pc.0g.ai">
+        Get an API Key
       </Link>
-      <Link className="button button--outline button--primary button--lg hero-secondary-btn" to="/concepts/chain">
-        Learn Concepts
+      <Link className="button button--outline button--primary button--lg hero-secondary-btn" to="/introduction/understanding-0g">
+        Explore the Stack
       </Link>
     </div>
   </div>
 </div>
 
 <div className="landing-section developer-section">
+  <h2 className="section-title">Products</h2>
+  <p className="section-subtitle">Private, verifiable AI you can use today.</p>
   <div className="resource-grid">
-    
-    <Link to="/developer-hub/testnet/testnet-overview" className="resource-card">
+
+    <Link to="/developer-hub/building-on-0g/compute-network/router/overview" className="resource-card">
       <div className="card-glow"></div>
       <div className="card-content">
         <div className="card-header">
-          <h3>Join Testnet</h3>
+          <h3>0G Private API</h3>
         </div>
-        <p>Connect to Galileo testnet and start building your first dApp on 0G</p>
+        <p>One API for 100+ models: Claude, GPT and open weights. Pay in USD or with 0G tokens.</p>
         <div className="card-footer">
-          <span className="card-link">Connect to Testnet →</span>
+          <span className="card-link">Read the Docs →</span>
         </div>
       </div>
     </Link>
 
-    <Link to="/node-sale/ai-alignment-node-user-guide" className="resource-card">
+    <Link to="/developer-hub/building-on-0g/compute-network/router/privacy" className="resource-card">
       <div className="card-glow"></div>
       <div className="card-content">
         <div className="card-header">
-          <h3>AI Alignment Node</h3>
+          <h3>Privacy and Trust Modes</h3>
         </div>
-        <p>Learn more about the AI Alignment Node operation</p>
+        <p>Standard, Verified, Private. End-to-end encrypted inference on router-api.0g.ai.</p>
         <div className="card-footer">
-          <span className="card-link">Learn More →</span>
+          <span className="card-link">How Privacy Works →</span>
         </div>
       </div>
     </Link>
-    
-    <Link to="/developer-hub/building-on-0g/compute-network/inference" className="resource-card">
+
+    <Link to="/products/0gm" className="resource-card">
       <div className="card-glow"></div>
       <div className="card-content">
         <div className="card-header">
-          <h3>Inference</h3>
+          <h3>0GM Models</h3>
         </div>
-        <p>Integrate AI inference into your applications with SDKs</p>
+        <p>0G's own model family: 0GM-1.0-35B-A3B and the SIA variant that scores its own output. Both TEE-attested.</p>
         <div className="card-footer">
-          <span className="card-link">View Docs →</span>
+          <span className="card-link">Read the Docs →</span>
         </div>
       </div>
     </Link>
-    
-    <Link to="/developer-hub/building-on-0g/storage/sdk" className="resource-card">
+
+    <Link to="/products/0g-app" className="resource-card">
       <div className="card-glow"></div>
       <div className="card-content">
         <div className="card-header">
-          <h3>Storage SDK</h3>
+          <h3>0G App</h3>
         </div>
-        <p>Store and retrieve massive datasets with Go and TypeScript client libraries</p>
+        <p>Private chat, a no-code app builder and a prompt enhancer, in your browser.</p>
         <div className="card-footer">
-          <span className="card-link">View Docs →</span>
+          <span className="card-link">Read the Docs →</span>
         </div>
       </div>
     </Link>
-    
-    <Link to="/developer-hub/building-on-0g/compute-network/fine-tuning" className="resource-card">
+
+    <Link to="/products/iai" className="resource-card">
       <div className="card-glow"></div>
       <div className="card-content">
         <div className="card-header">
-          <h3>Fine-tuning</h3>
+          <h3>iAI</h3>
         </div>
-        <p>Customize AI models for your specific use case with our command-line tools</p>
+        <p>Lock a0G to mint iAI, then stake iAI for daily compute credits on the Private API and the 0G App. Issued by Upsteak.</p>
         <div className="card-footer">
-          <span className="card-link">View Docs →</span>
+          <span className="card-link">Read the Docs →</span>
         </div>
       </div>
     </Link>
-    
-    <Link to="/run-a-node/validator-node" className="resource-card">
+
+    <Link to="/developer-hub/building-on-0g/compute-network/router/clients/claude-code" className="resource-card">
       <div className="card-glow"></div>
       <div className="card-content">
         <div className="card-header">
-          <h3>Run a Validator</h3>
+          <h3>Clients and Dev Tools</h3>
         </div>
-        <p>Secure the network and earn rewards by running a validator node</p>
+        <p>Point Claude Code, the 0gpc CLI or an agent skill at the Private API with configuration only.</p>
         <div className="card-footer">
-          <span className="card-link">Setup Guide →</span>
+          <span className="card-link">Set Up a Client →</span>
         </div>
       </div>
     </Link>
   </div>
 </div>
 
-<SocialProofSection />
+<div className="landing-section developer-section">
+  <h2 className="section-title">Build on the Stack</h2>
+  <p className="section-subtitle">The chain, storage and node infrastructure underneath.</p>
+  <div className="resource-grid">
+
+    <Link to="/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts" className="resource-card">
+      <div className="card-glow"></div>
+      <div className="card-content">
+        <div className="card-header">
+          <h3>0G Chain</h3>
+        </div>
+        <p>Deploy Solidity contracts to the EVM chain with the tools you already use.</p>
+        <div className="card-footer">
+          <span className="card-link">Deploy Contracts →</span>
+        </div>
+      </div>
+    </Link>
+
+    <Link to="/developer-hub/testnet/testnet-overview" className="resource-card">
+      <div className="card-glow"></div>
+      <div className="card-content">
+        <div className="card-header">
+          <h3>Galileo Testnet</h3>
+        </div>
+        <p>Connect to the Galileo testnet, get test tokens and start building.</p>
+        <div className="card-footer">
+          <span className="card-link">Connect to Testnet →</span>
+        </div>
+      </div>
+    </Link>
+
+    <Link to="/developer-hub/building-on-0g/storage/sdk" className="resource-card">
+      <div className="card-glow"></div>
+      <div className="card-content">
+        <div className="card-header">
+          <h3>Storage SDKs</h3>
+        </div>
+        <p>Store and retrieve large datasets with the Go and TypeScript client libraries.</p>
+        <div className="card-footer">
+          <span className="card-link">View Docs →</span>
+        </div>
+      </div>
+    </Link>
+
+    <Link to="/run-a-node/overview" className="resource-card">
+      <div className="card-glow"></div>
+      <div className="card-content">
+        <div className="card-header">
+          <h3>Run a Node</h3>
+        </div>
+        <p>Operate a validator, storage or archival node and help secure the network.</p>
+        <div className="card-footer">
+          <span className="card-link">Node Guides →</span>
+        </div>
+      </div>
+    </Link>
+  </div>
+</div>
 
 <div className="landing-cta">
   <div className="cta-glow"></div>
-  <h2>Ready to Build?</h2>
-  <p>Join thousands of developers building the future of decentralized AI</p>
+  <h2>Start Building</h2>
+  <p>Get an API key at pc.0g.ai, then send your first request with the Router quickstart.</p>
   <div className="cta-buttons">
-    <Link className="button button--primary button--lg cta-primary-btn" to="/developer-hub/getting-started">
-      View Full Documentation
+    <Link className="button button--primary button--lg cta-primary-btn" to="/developer-hub/building-on-0g/compute-network/router/quickstart">
+      Router Quickstart
+    </Link>
+    <Link className="button button--outline button--primary button--lg cta-secondary-btn" to="/developer-hub/getting-started">
+      Build on 0G
     </Link>
   </div>
 </div>

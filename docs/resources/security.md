@@ -2,12 +2,24 @@
 id: security
 title: Security Policy
 sidebar_position: 4
-description: "0G security overview including completed audit reports, bug bounty program details, reward tiers, and responsible disclosure guidelines."
+description: "0G security overview: the security model for private inference, and completed audit reports."
 ---
 
 # Security Policy
 
-At 0G, we prioritize the security and integrity of our platform. Our commitment to security is reflected in our rigorous audit processes and our active bug bounty program.
+At 0G, we prioritize the security and integrity of our platform. Our commitment to security is reflected in our security model and our audits.
+
+## Security model for private inference
+
+Private inference on 0G rests on hardware isolation, not on trusting an operator:
+
+- **Enclaves.** In Private mode the model runs inside a Trusted Execution Environment (TEE). The prompt is opened only inside the enclave, so the provider operating the hardware cannot read it.
+- **Attestation.** The enclave publishes a hardware attestation of what is running inside it. Anyone can check it against the hardware vendor's root of trust.
+- **Attested routing.** In Verified mode an attested gateway proves which provider answered and that the reply was not modified.
+- **End-to-end encryption.** For models that run in Private mode, the prompt is encrypted on the client and opened only inside the enclave. This is served on the main endpoint, `router-api.0g.ai`.
+- **Zero data retention.** The Router never writes prompts or completions to storage. Only billing metadata is kept.
+
+Only part of the model catalog is TEE-attested. The catalog shows which models are, and a Private trust mode guarantees that a request reaches only those. Details: [Data Privacy](/developer-hub/building-on-0g/compute-network/router/privacy) and [Verifiable Execution](/developer-hub/building-on-0g/compute-network/router/features/verifiable-execution).
 
 ## Audits
 
@@ -22,92 +34,3 @@ We regularly conduct thorough security audits of our smart contracts, protocols,
 | Aug 2025 | Octane | 0G Chain | [Report](https://drive.google.com/file/d/1SgL-PDL_8jzDTUMQ9pO28OQVCP2IeqHR/view) |
 
 For a complete list of our audits and their detailed reports, please visit our [GitHub repository](https://github.com/0gfoundation/0g-doc/tree/main/audit).
-
-## [0G Labs Bug Bounty Program with Hackenproof](https://hackenproof.com/programs/0g-labs-smart-contracts)
-
-At 0G, we believe in the power of **community-driven security**. Our bug bounty program invites security researchers and developers to help us identify and resolve potential vulnerabilities, ensuring the robustness of our systems. 
-
-### Scope of the Bug Bounty Program
-Our bug bounty program covers:
-- Smart Contracts
-- Infrastructure
-- Protocol
-  
-## Focus Area
-
-### In-Scope Vulnerabilities: 
-We are interested in vulnerabilities that result in incorrect behavior of the smart contract and could lead to unintended functionality, including:
-
-- Stealing or loss of funds
-- Unauthorized transactions
-- Transaction manipulation
-- Attacks on logic (behavior that deviates from the intended business logic)
-- Reentrancy attacks
-- Reordering transactions
-- Overflows and underflows
-
-### Out-of-Scope Vulnerabilities: 
-The following are out of scope for the bug bounty program:
-
-- Theoretical vulnerabilities without proof or demonstration
-- Old compiler versions
-- Unlocked compiler version
-- Vulnerabilities in imported contracts
-- Code style guide violations
-- Redundant code
-- Gas optimizations
-- Best practice issues
-- Vulnerabilities exploitable through front-run attacks only
-
-Additionally, the following contracts are out of scope for 0g-storage-contract:
-- `cashier`
-- `token`
-- `reward/OnePoolReward`
-- `reward/ChunkDecayReward`
-- `uploadMarket`
-- `utils/Exponent.sol`
-
-### Rewards
-
-Rewards are based on the severity of the discovered vulnerability:
-
-| Severity | Reward Range |
-|----------|--------------|
-| Critical | $35,000 |
-| High     | $8000 |
-| Medium   | $2000 |
-| Low      | $500 |
-
-### Program Rules
-
-- Avoid using web application scanners for automatic vulnerability searching which generates massive traffic
-- Make every effort not to damage or restrict the availability of products, services, or infrastructure
-- Avoid compromising any personal data, interruption, or degradation of any service
-- Don’t access or modify other user data, localize all tests to your accounts
-- Perform testing only within the scope
-- Don’t exploit any DoS/DDoS vulnerabilities, social engineering attacks, or spam
-- Don’t spam forms or account creation flows using automated scanners
-- In case you find chain vulnerabilities we’ll pay only for vulnerability with the highest severity.
-- Don’t break any law and stay in the defined scope
-- Any details of found vulnerabilities must not be communicated to anyone who is not a HackenProof Team or an authorized employee of this Company without appropriate permission
-
-### Disclosure Guidelines
-:::important
-- Do not discuss this program or any vulnerabilities (even resolved ones) outside of the program without express consent from the organization
-- No vulnerability disclosure, including partial is allowed for the moment.
-- Please do NOT publish/discuss bugs
-:::
-
-### Eligibility and Coordinated Disclosure
-
-We are happy to thank everyone who submits valid reports which help us improve the security. However, only those that meet the following eligibility requirements may receive a monetary reward:
-
-- You must be the first reporter of a vulnerability.
-- The vulnerability must be a qualifying vulnerability
-- Any vulnerability found must be reported no later than 24 hours after discovery and exclusively through hackenproof.com
-- You must send a clear textual description of the report along with steps to reproduce the issue, include attachments such as screenshots or proof of concept code as necessary.
-- You must not be a former or current employee of us or one of its contractors.
-- ONLY USE the EMAIL under which you registered your HackenProof account (in case of violation, no bounty can be awarded)
-- Provide detailed but to-the point reproduction steps
-
-We look forward to working with the community to enhance 0G's security! 

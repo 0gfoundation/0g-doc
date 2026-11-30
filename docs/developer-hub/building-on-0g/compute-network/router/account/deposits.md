@@ -2,12 +2,26 @@
 id: deposits
 title: Deposits & Billing
 sidebar_position: 2
-description: "Deposit 0G tokens to the shared 0G Payment Layer, check your balance, and see how per-request cost is calculated."
+description: "Top up in USD by card or deposit 0G tokens, check your balance, and see how per-request cost is calculated."
 ---
 
 # Deposits & Billing
 
-The Router charges on-chain, per token, from a single balance that covers every model, every provider, every service type. You deposit once; you're done until the balance runs out.
+The Router charges per token from a single balance that covers every model, every provider, every service type. You can fund that balance in two ways: in USD by card, or with 0G tokens on-chain.
+
+## USD Mode
+
+USD Mode lets you pay by card, with payments processed by Stripe. No crypto wallet is needed at any point. New accounts bill in USD by default.
+
+- **Top-up**: adding funds to your account by card.
+- **Credit**: your spendable balance.
+- **Welcome credit**: binding an email address to your account grants a $1 credit.
+
+Top up from the dashboard at [pc.0g.ai](https://pc.0g.ai).
+
+## Paying with 0G Tokens
+
+The rest of this page covers the on-chain path.
 
 :::note Separate from Direct sub-accounts
 The balance you use with the Router is distinct from the per-provider sub-accounts used by the [Direct](../../direct) flow / [compute-marketplace.0g.ai](https://compute-marketplace.0g.ai). Funds in one do not back calls in the other. See [Router vs Advanced Mode](../comparison#pc0gai-router-vs-advanced-mode) if you've been using the old flow.

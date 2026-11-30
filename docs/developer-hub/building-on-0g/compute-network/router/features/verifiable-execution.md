@@ -11,7 +11,9 @@ import TabItem from '@theme/TabItem';
 
 # Verifiable Execution
 
-Every 0G Compute provider runs inside a **Trusted Execution Environment (TEE)** and cryptographically signs its responses. The Router can verify that signature synchronously on your behalf and report the result back in the response metadata.
+Models served in **Private** mode run inside a **Trusted Execution Environment (TEE)**: the model executes in a sealed enclave, the provider cannot read the prompt, and the response is cryptographically signed. The Router can verify that signature synchronously on your behalf and report the result back in the response metadata.
+
+Only part of the catalog is TEE-attested. Check a model's `tee_attested` field in [`/v1/models`](../models) before relying on verification for it.
 
 ## Opt in with `verify_tee`
 

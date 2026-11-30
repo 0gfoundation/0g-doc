@@ -236,7 +236,7 @@ The Router is at `https://router-api.0g.ai/v1` and is OpenAI-compatible. See the
 
 ## 5. Compute Direct
 
-**Use it when** you want wallet-signed calls, the broker SDK, per-provider sub-accounts, Advanced mode on pc.0g.ai, or fine-tuning. This is a separate path with its own skills, not this one: see the Compute skills in [0g-agent-skills](https://github.com/0gfoundation/0g-agent-skills/tree/main/skills/compute).
+**Use it when** you want wallet-signed calls, the broker SDK, per-provider sub-accounts, or Advanced mode on pc.0g.ai. This is a separate path with its own skills, not this one: see the Compute skills in [0g-agent-skills](https://github.com/0gfoundation/0g-agent-skills/tree/main/skills/compute).
 
 Your Router balance (the default mode on pc.0g.ai) and Direct sub-accounts (Advanced mode, compute-marketplace.0g.ai) are separate. Funds in one do not pay for calls in the other.
 

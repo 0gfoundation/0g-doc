@@ -17,19 +17,19 @@ See [Router vs Advanced Mode](./comparison#pc0gai-router-vs-advanced-mode) for a
 
 ## Do I need a wallet to use the Router?
 
-Yes. The Router bills on-chain, so you need a wallet to deposit 0G tokens and create API keys. [pc.0g.ai](https://pc.0g.ai) supports MetaMask and WalletConnect for direct wallet connect, plus social sign-in via Privy (Google, X/Twitter, Discord, TikTok) which provisions an embedded wallet for you.
+No. Privacy should not require a crypto wallet. With USD Mode you sign in at [pc.0g.ai](https://pc.0g.ai) with a social account (Google, X/Twitter, Discord, TikTok), top up by card, and create API keys, without a wallet at any point.
 
-Once you have an API key, your application code doesn't touch the wallet again — it just sends `Authorization: Bearer sk-…`.
+If you prefer to pay with 0G tokens, connect MetaMask or WalletConnect and deposit on-chain. Either way, your application code only sends `Authorization: Bearer sk-…`.
 
 ## What is TEE and why does it matter?
 
-A **Trusted Execution Environment** is a hardware-isolated region where code runs with cryptographic attestation of exactly what was executed. Every provider on the 0G Compute Network runs inside a TEE and attests to the model they serve.
+A **Trusted Execution Environment** is a hardware-isolated region where code runs with cryptographic attestation of exactly what was executed. Models that run in Private or Verified mode are served from a TEE and carry an attestation. Not every model in the catalog is TEE-attested; the [catalog](./models) shows which ones are.
 
 This is what makes "decentralized inference" meaningful: you can verify, out-of-band, that the model you asked for is the model that ran — not a silently-swapped cheaper model.
 
-## What token do I pay in?
+## How do I pay?
 
-**0G tokens**, native to the 0G chain. Deposit once to the Router payment contract; the Router handles conversions and provider payouts.
+USD or 0G tokens. New accounts bill in USD by default: top up by card (USD Mode, processed by Stripe), and binding an email address grants a $1 welcome credit. You can instead deposit 0G tokens to the Router payment contract. See [Deposits & Billing](./account/deposits).
 
 ## Is the Router really OpenAI-compatible?
 
@@ -40,6 +40,16 @@ Yes. Any OpenAI client library — `openai-python`, `openai-node`, LangChain, Ll
 Each provider declares prices per model (input tokens, output tokens). The Router publishes these in `/v1/models`. When you route with `sort: "price"`, the cheapest provider wins; otherwise failover picks a healthy provider regardless of price.
 
 There is no Router markup on top of provider prices — what you see in the catalog is what you pay.
+
+## What are trust modes, and is my prompt encrypted?
+
+A trust mode controls which providers a request can reach:
+
+- **Private**: the model runs inside an enclave (TeeML). Requests can be end-to-end encrypted, and the provider cannot read the prompt.
+- **Verified**: an attested gateway (TeeTLS) proves which provider answered and that the reply was not modified.
+- **Standard**: the full catalog, with no attestation.
+
+End-to-end encryption is served on the main endpoint, `router-api.0g.ai`, for models that run in Private mode. Set a trust mode per API key or per request. See [Data Privacy](./privacy) and [Trust modes](./routing#trust-modes).
 
 ## What happens if no providers are available?
 

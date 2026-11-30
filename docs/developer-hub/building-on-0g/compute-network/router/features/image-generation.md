@@ -35,7 +35,7 @@ curl https://router-api.0g.ai/v1/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer sk-YOUR_API_KEY" \
   -d '{
-    "model": "z-image",
+    "model": "z-image-turbo",
     "prompt": "A serene mountain landscape at sunset",
     "n": 1,
     "size": "1024x1024",
@@ -55,7 +55,7 @@ client = OpenAI(
 )
 
 result = client.images.generate(
-    model="z-image",
+    model="z-image-turbo",
     prompt="A serene mountain landscape at sunset",
     n=1,
     size="1024x1024",
@@ -93,7 +93,7 @@ curl https://router-api.0g.ai/v1/async/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer sk-YOUR_API_KEY" \
   -d '{
-    "model": "z-image",
+    "model": "z-image-turbo",
     "prompt": "A serene mountain landscape at sunset",
     "n": 1,
     "size": "1024x1024",

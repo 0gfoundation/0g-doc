@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 # Inference
 
-Run inference by connecting to individual 0G Compute providers via the `@0gfoundation/0g-compute-ts-sdk` SDK. You manage per-provider sub-accounts and sign every request with your wallet. For fine-tuning via the same SDK see [Fine-tuning](./fine-tuning); for funding and sub-account management see [Account](./account-management).
+Run inference by connecting to individual 0G Compute providers via the `@0gfoundation/0g-compute-ts-sdk` SDK. You manage per-provider sub-accounts and sign every request with your wallet. For funding and sub-account management see [Account](./account-management).
 
 :::tip Not sure which path to use?
 0G Compute offers **two ways** to run inference:
@@ -1024,7 +1024,6 @@ pnpm add @0gfoundation/0g-compute-ts-sdk -g
 ## Next Steps
 
 - **Manage Accounts** → [Account](./account-management)
-- **Fine-tune Models** → [Fine-tuning Guide](./fine-tuning)
 - **Become a Provider** → [Provider Setup](./inference-provider)
 - **View Examples** → [GitHub](https://github.com/0glabs/0g-compute-ts-starter-kit)
 

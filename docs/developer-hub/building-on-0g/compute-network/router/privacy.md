@@ -35,7 +35,7 @@ None of these fields contain request content.
 
 ## Privacy mode
 
-In privacy mode, requests route **only to TeeML providers**: the model itself runs inside a Trusted Execution Environment (Intel TDX with TEE-enabled GPUs). The prompt enters the enclave encrypted, the response is signed inside the enclave, and the host machine sees only encrypted traffic. Neither 0G nor the provider operating the hardware can see the inference data or process. Every enclave publishes a hardware attestation verifiable with [dstack](https://github.com/Dstack-TEE/dstack).
+In privacy mode, requests route **only to TeeML providers**: the model itself runs inside a Trusted Execution Environment (Intel TDX with TEE-enabled GPUs). The prompt enters the enclave encrypted, the response is signed inside the enclave, and the host machine sees only encrypted traffic. The provider operating the hardware cannot see the inference data or process. Every enclave publishes a hardware attestation verifiable with [dstack](https://github.com/Dstack-TEE/dstack).
 
 This is the `private` tier of [trust-mode routing](./routing.md#trust-modes):
 
@@ -52,6 +52,10 @@ A request that does not set a trust mode can be served by **any** provider of th
 :::
 
 For workloads that must not touch the Router at all, [Advanced mode](https://pc.0g.ai/sdk) connects your wallet directly to a provider: funding and inference happen entirely inside the decentralized network, with no intermediary in the path.
+
+## End-to-end encryption
+
+End-to-end encrypted inference is served on the main endpoint, `https://router-api.0g.ai`. There is no separate endpoint to configure. For models that run in Private mode, the prompt is encrypted on the client and opened only inside the enclave that runs the model.
 
 ## Enabling privacy mode
 

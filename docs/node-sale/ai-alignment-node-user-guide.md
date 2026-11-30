@@ -6,6 +6,11 @@ description: "User guide for running a 0G AI Alignment Node or delegating to a N
 ---
 
 # 0G AI Alignment Node - Guide
+
+:::warning Program closed
+The AI Alignment Node sale took place in late 2024 and closed in January 2025. Licenses can no longer be purchased. This guide stays live for existing license holders who run a node or delegate one. The sale documentation is in the [Archive](/archive).
+:::
+
 ---
 
 ::::info **Who this is for & what you'll learn**
@@ -153,7 +158,7 @@ Before setting up your node, ensure your system meets these minimum specificatio
 Download the latest 0G alignment node binary from the official repository:
 
 ```bash
-# Download the binary (replace with actual URL)
+# Download the binary
 wget https://github.com/0gfoundation/alignment-node-release/releases/download/v1.0.0/alignment-node.tar.gz
 
 tar -xzf alignment-node.tar.gz

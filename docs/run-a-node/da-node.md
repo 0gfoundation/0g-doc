@@ -6,9 +6,13 @@ description: "Step-by-step guide to setting up a 0G Data Availability node, incl
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+:::info For node operators
+0G no longer offers data availability as a product for builders, and the integration guides are in the [Archive](/archive). The chain still runs its DA layer, so this guide stays live for operators who run DA nodes.
+:::
+
 While there are various approaches to running a DA (Data Availability) node, this guide outlines our recommended method and the necessary hardware specifications. DA Nodes perform the core functions of verifying, signing, and storing encoded blob data. 
 
-To operate effectively, your DA signer needs to run a DA node to verify encoded blob data, sign it, and store it for future farming and rewards. Currently, to run a DA Node on Testnet, users must stake 10 OG tokens. These can be obtained through our [faucet](https://faucet.0g.ai/) or via rewards from running Storage Nodes or Validator Nodes. You can also reach out to our technical moderators on [Discord](https://discord.com/invite/0glabs).
+To operate effectively, your DA signer needs to run a DA node to verify encoded blob data, sign it, and store it for future farming and rewards. Currently, to run a DA Node on Testnet, users must stake 10 0G tokens. These can be obtained through our [faucet](https://faucet.0g.ai/) or via rewards from running Storage Nodes or Validator Nodes. You can also reach out to our technical moderators on [Discord](https://discord.com/invite/0glabs).
 
 ## Hardware Requirements
 
@@ -241,7 +245,7 @@ The DASigners contract is an interface through which Solidity contracts can inte
 
 To become a DA signer, you must meet the following requirements:
 
-1. Delegation Requirement: To become a signer, an address must receive enough delegations, equivalent to at least the TokensPerVote amount of OG tokens (30 tokens per vote in the testnet), registered in the DASigners module.
+1. Delegation Requirement: To become a signer, an address must receive enough delegations, equivalent to at least the TokensPerVote amount of 0G tokens (30 tokens per vote in the testnet), registered in the DASigners module.
 
 2. Node Operation: Each signer needs to run a DA (Data Availability) node that verifies blob encoding and generates BLS signatures for signed blobs.
 
@@ -301,7 +305,7 @@ Find the Solidity interface in the [0g-da-contract repo](https://github.com/0gfo
 
 ## ABI
 
-Find the ABI on the [DASigners precompile page](/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-dasigners#abi).
+Find the ABI on the [DASigners precompile page](/archive/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-dasigners#abi).
 
 ## Transactions
 

@@ -15,13 +15,12 @@ Deploy smart contracts on 0G Chain - an EVM-compatible blockchain with built-in 
 
 ### ⚡ Performance Benefits
 
-- **11,000 TPS per Shard**: Higher throughput than Ethereum
-- **Low Fees**: Fraction of mainnet costs
-- **Sub-second Finality**: Near-instant transaction confirmation
+- **High Throughput**: Built for AI workloads
+- **Low Fees**: Gas is paid in 0G
 
 ### 🔧 Latest EVM Compatibility
 
-- **Pectra & Cancun-Deneb Support**: Leverage newest Ethereum capabilities
+- **Cancun Support**: Compile with `--evm-version cancun`
 - **Future-Ready**: Architecture designed for quick integration of upcoming EVM upgrades
 - **Familiar Tools**: Use Hardhat, Foundry, Remix
 - **No Learning Curve**: Deploy like any EVM chain
@@ -321,7 +320,6 @@ You should get a success message like this:
 
 | Precompile                                               | Address     | Purpose                      |
 | -------------------------------------------------------- | ----------- | ---------------------------- |
-| [DASigners](./precompiles/precompiles-dasigners)         | `0x...1000` | Data availability signatures |
 | [Wrapped0GBase](./precompiles/precompiles-wrappedogbase) | `0x...1002` | Wrapped 0G token operations  |
 
 ## Troubleshooting
@@ -348,7 +346,7 @@ Try alternative endpoints:
 
 - **Learn Precompiles**: [Precompiles Overview](./precompiles/precompiles-overview)
 - **Storage Integration**: [0G Storage SDK](/developer-hub/building-on-0g/storage/sdk)
-- **Compute Integration**: [0G Compute Guide](/developer-hub/building-on-0g/compute-network/overview)
+- **AI Inference**: [0G Private API](/developer-hub/building-on-0g/compute-network/router/overview)
 
 ---
 

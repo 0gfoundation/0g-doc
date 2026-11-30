@@ -61,4 +61,4 @@ If you want to consolidate onto the Router, withdraw from the per-provider sub-a
 ## See Also
 
 - **[Router Overview](./overview)**
-- **[Direct](../direct)** — SDK-based path (inference, fine-tuning, and account management)
+- **[Direct](../direct)** — SDK-based path (inference and account management)
