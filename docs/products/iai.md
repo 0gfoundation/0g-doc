@@ -7,7 +7,7 @@ keywords: [iAI, Infinite AI, a0G, Ascend, compute credits, Upsteak]
 
 # iAI
 
-iAI (Infinite AI) is a token on 0G Mainnet. Staking it unlocks daily compute credits that you can spend on the [0G Private API](/developer-hub/building-on-0g/compute-network/router/overview) and in the [0G App](./0g-app). iAI is issued by Upsteak, and the application is at **[iai.finance](https://iai.finance)**.
+iAI (Infinite AI) is a token on 0G Mainnet. Staking it unlocks daily compute credits that you can spend on the [0G Private API](https://docs.0g.ai/api/overview) and in the [0G App](https://docs.0g.ai/products/0g-app). iAI is issued by Upsteak, and the application is at **[iai.finance](https://iai.finance)**.
 
 :::note
 This page describes how iAI works. It is not financial advice, and nothing here is a recommendation to acquire any token.

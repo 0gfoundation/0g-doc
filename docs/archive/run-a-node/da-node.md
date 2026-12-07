@@ -6,8 +6,12 @@ description: "Step-by-step guide to setting up a 0G Data Availability node, incl
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-:::info For node operators
-0G no longer offers data availability as a product for builders, and the integration guides are in the [Archive](/archive). The chain still runs its DA layer, so this guide stays live for operators who run DA nodes.
+<head>
+  <meta name="robots" content="noindex" />
+</head>
+
+:::warning Archived
+0G's data availability network is no longer offered as a product. This testnet guide for DA node operators is archived for historical reference and is not maintained. See the [Archive](/archive) for everything that has been retired.
 :::
 
 While there are various approaches to running a DA (Data Availability) node, this guide outlines our recommended method and the necessary hardware specifications. DA Nodes perform the core functions of verifying, signing, and storing encoded blob data. 

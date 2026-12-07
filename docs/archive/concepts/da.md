@@ -122,7 +122,7 @@ Web3 data markets can benefit from 0G DA by storing datasets on-chain. The decen
 
 Ready to integrate 0G DA into your project?
 
-- **Run a DA Node**: [Node operator guide](/run-a-node/da-node)
+- **Run a DA Node**: [Node operator guide](/archive/run-a-node/da-node)
 - **Integration Guide**: [Developer documentation](/archive/developer-hub/building-on-0g/da-integration)
 - **Technical Deep Dive**: [DA architecture details](/archive/developer-hub/building-on-0g/da-deep-dive)
 

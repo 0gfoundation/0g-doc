@@ -38,13 +38,14 @@ The sale took place in late 2024 and closed in January 2025.
 
 ## 0G DA
 
-0G's data availability network is no longer offered as a product. The chain still runs its DA layer, so the operator guide for [DA nodes](/run-a-node/da-node) stays live.
+0G's data availability network is no longer offered as a product.
 
 | Page | Why it is archived |
 |---|---|
 | [0G DA (concept)](/archive/concepts/da) | Explains a layer that is no longer offered. |
 | [DA Integration](/archive/developer-hub/building-on-0g/da-integration) | Integration guide for 0G DA. |
 | [DA Deep Dive](/archive/developer-hub/building-on-0g/da-deep-dive) | Technical design of 0G DA. |
+| [Data Availability Node](/archive/run-a-node/da-node) | Testnet operator guide for DA nodes. |
 | [DASigners Precompile](/archive/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-dasigners) | Precompile used only by DA signers. |
 | [OP Stack on 0G DA](/archive/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da) | Rollup integration built on 0G DA. |
 | [Arbitrum Nitro on 0G DA](/archive/developer-hub/building-on-0g/rollups-and-appchains/arbitrum-nitro-on-0g-da) | Rollup integration built on 0G DA. |

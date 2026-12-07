@@ -226,28 +226,14 @@ const config: Config = {
         srcDark: 'img/0G-Logo-Dark.svg',
       },
       items: [
+        // Second-row tabs. Each one opens its own sidebar (see sidebars.ts).
+        { type: 'docSidebar', sidebarId: 'build', label: 'Build', position: 'left', className: 'nav-tab' },
+        { type: 'docSidebar', sidebarId: 'chain', label: '0G Chain', position: 'left', className: 'nav-tab' },
+        { type: 'docSidebar', sidebarId: 'nodes', label: 'Run a Node', position: 'left', className: 'nav-tab' },
+        { type: 'docSidebar', sidebarId: 'resources', label: 'Resources', position: 'left', className: 'nav-tab' },
         {
           type: 'search',
           position: 'right',
-        },
-        {
-          href: 'https://pc.0g.ai',
-          label: 'Private API',
-          position: 'right',
-          className: 'header-pc-link',
-        },
-        {
-          href: 'https://app.0g.ai',
-          label: '0G App',
-          position: 'right',
-          className: 'header-app-link',
-        },
-        {
-          href: 'https://build.0g.ai',
-          position: 'right',
-          className: 'header-hubs-link',
-          'aria-label': 'Builder Hub',
-          html: '<span class="header-hubs-link-text"><i class="fas fa-globe"></i> Builder Hub</span>',
         },
         {
           href: 'https://github.com/0gfoundation',
@@ -261,6 +247,12 @@ const config: Config = {
           className: 'header-twitter-link',
           'aria-label': 'Twitter profile',
         },
+        {
+          href: 'https://build.0g.ai',
+          label: 'Builder Hub',
+          position: 'right',
+          className: 'header-cta-link',
+        },
       ],
     },
     footer: {
@@ -269,22 +261,17 @@ const config: Config = {
         {
           title: 'Docs',
           items: [
-            { label: 'Introduction', to: '/' },
-            { label: 'Build on 0G', to: '/developer-hub/getting-started' },
+            { label: 'Build on 0G', to: '/developer-hub/building-on-0g/introduction' },
+            { label: '0G Chain', to: '/developer-hub/mainnet/mainnet-overview' },
             { label: 'Run a Node', to: '/run-a-node/overview' },
           ],
         },
         {
-          title: 'Products',
+          title: 'Network',
           items: [
-            { label: '0G Private API', href: 'https://pc.0g.ai' },
-            { label: '0G App', href: 'https://app.0g.ai' },
-            { label: 'iAI', href: 'https://iai.finance' },
-            { label: '0G Hub', href: 'https://hub.0g.ai' },
-            { label: 'ChainScan (Mainnet Explorer)', href: 'https://chainscan.0g.ai' },
-            { label: 'StorageScan (Storage Explorer)', href: 'https://storagescan.0g.ai' },
+            { label: 'ChainScan', href: 'https://chainscan.0g.ai' },
+            { label: 'StorageScan', href: 'https://storagescan.0g.ai' },
             { label: 'Builder Hub', href: 'https://build.0g.ai' },
-            { label: '0G Website', href: 'https://0g.ai' },
           ],
         },
         {
@@ -293,14 +280,15 @@ const config: Config = {
             { label: 'Discord', href: 'https://discord.gg/0glabs' },
             { label: 'Telegram', href: 'https://t.me/zgcommunity' },
             { label: 'X (Twitter)', href: 'https://x.com/0g_labs' },
+            { label: 'GitHub', href: 'https://github.com/0gfoundation' },
           ],
         },
         {
           title: 'More',
           items: [
-            { label: 'Blog', href: 'https://0g.ai/blog' },
-            { label: 'GitHub', href: 'https://github.com/0gfoundation' },
             { label: '0G Foundation', href: 'https://0gfoundation.ai' },
+            { label: '0G Labs', href: 'https://0g.ai' },
+            { label: 'Blog', href: 'https://0g.ai/blog' },
           ],
         },
       ],

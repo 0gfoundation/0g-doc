@@ -11,7 +11,7 @@ description: "Overview of 0G Compute: the 0G Private API (one OpenAI-compatible 
 
 ## Two ways to use it
 
-| | **[0G Private API (Router)](./router/overview)** | **[Direct](./direct)** |
+| | **[0G Private API (Router)](https://docs.0g.ai/api/overview)** | **[Direct](./direct)** |
 |---|---|---|
 | What it is | One OpenAI-compatible endpoint in front of every model and provider | SDK calls to individual providers, signed by your wallet |
 | Setup | Get an API key at [pc.0g.ai](https://pc.0g.ai) | Install `@0gfoundation/0g-compute-ts-sdk`, manage wallet keys |
@@ -23,12 +23,12 @@ Pick the Private API unless you need wallet-signed requests or per-provider cont
 
 ## 0G Private API
 
-- **One API, 100+ models.** Claude, GPT and open-weight models, plus 0G's own 0GM family, behind `https://router-api.0g.ai/v1`. The live catalog is at [pc.0g.ai](https://pc.0g.ai) and on the [Models](./router/models) page.
-- **Works with the tools you have.** The API is OpenAI-compatible, and [Claude Code, the 0gpc CLI and agent skills](./router/clients/claude-code) connect with configuration only.
-- **Trust modes.** Choose per API key or per request how strictly a request is routed, from the full catalog down to providers that run the model inside a Trusted Execution Environment (TEE). See [Trust modes](./router/routing#trust-modes).
-- **Zero data retention.** The Router keeps billing metadata only. Prompts and completions are never written to storage. See [Data Privacy](./router/privacy).
+- **One API, 100+ models.** Claude, GPT and open-weight models, plus 0G's own 0GM family, behind `https://router-api.0g.ai/v1`. The live catalog is at [pc.0g.ai](https://pc.0g.ai) and on the [Models](https://docs.0g.ai/api/models) page.
+- **Works with the tools you have.** The API is OpenAI-compatible, and [Claude Code, the 0gpc CLI and agent skills](https://docs.0g.ai/tools/claude-code) connect with configuration only.
+- **Trust modes.** Choose per API key or per request how strictly a request is routed, from the full catalog down to providers that run the model inside a Trusted Execution Environment (TEE). See [Trust modes](https://docs.0g.ai/api/routing#trust-modes).
+- **Zero data retention.** The Router keeps billing metadata only. Prompts and completions are never written to storage. See [Data Privacy](https://docs.0g.ai/api/privacy).
 
-Start with the [Router quickstart](./router/quickstart).
+Start with the [Router quickstart](https://docs.0g.ai/quickstart).
 
 ## How verification works
 
@@ -36,7 +36,7 @@ Verification comes from hardware, not from trusting the operator:
 
 - **TeeML**: the model itself runs inside a TEE. The prompt enters the enclave encrypted and the response is signed inside it, so the provider cannot read the request.
 - **TeeTLS**: 0G's broker runs inside a TEE and relays the request over attested TLS, proving the response came from the real model.
-- **Signed responses**: provider responses are signed by the TEE's key, so you can check which model ran. See [Verifiable Execution](./router/features/verifiable-execution).
+- **Signed responses**: provider responses are signed by the TEE's key, so you can check which model ran. See [Verifiable Execution](https://docs.0g.ai/api/verifiable-execution).
 
 ## Direct
 

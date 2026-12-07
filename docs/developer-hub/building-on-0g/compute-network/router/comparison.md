@@ -60,5 +60,5 @@ If you want to consolidate onto the Router, withdraw from the per-provider sub-a
 
 ## See Also
 
-- **[Router Overview](./overview)**
+- **[Router Overview](https://docs.0g.ai/api/overview)**
 - **[Direct](../direct)** — SDK-based path (inference and account management)

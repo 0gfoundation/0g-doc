@@ -389,36 +389,46 @@ pre[class*="language-"] {
 .token.italic { font-style: italic; }
 .token.entity { cursor: help; }
 
-/* Footer Styles */
+/* Footer Styles: compact, four columns and a single bottom row */
 .footer {
   background-color: #0a0a0a;
   color: #ffffff;
-  padding: 3rem 0;
+  padding: 2rem 0 1.25rem;
+}
+
+.footer > .container {
+  max-width: 1200px;
 }
 
 .footer__links {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .footer__col {
   flex: 1;
   margin-right: 1rem;
+  margin-bottom: 0;
 }
 
 .footer__title {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8a99;
+  margin-bottom: 0.6rem;
 }
 
 .footer__item {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .footer__link-item {
-  color: #a0a0a0;
+  color: #c4c4cf;
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -429,21 +439,28 @@ pre[class*="language-"] {
 }
 
 .footer__logo {
-  max-width: 160px;
-  margin-bottom: 1rem;
+  max-width: none;
+  height: 32px;
+  width: auto;
+  margin: 0;
+  display: block;
 }
 
 .footer__bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid #333;
+  border-top: 1px solid #26262c;
   padding-top: 1rem;
 }
 
+.footer__bottom > .margin-bottom--sm {
+  margin-bottom: 0 !important;
+}
+
 .footer__copyright {
-  font-size: 0.9rem;
-  color: #a0a0a0;
+  font-size: 0.8rem;
+  color: #8a8a99;
 }
 
 /* Social Icons */
@@ -470,17 +487,12 @@ pre[class*="language-"] {
 /* Responsive Footer */
 @media screen and (max-width: 996px) {
   .footer__links {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
   }
   .footer__col {
-    margin-bottom: 2rem;
-  }
-  .footer__bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .footer__copyright {
-    margin-top: 1rem;
+    margin-right: 0;
   }
 }
 
@@ -677,4 +689,193 @@ svg[class*='iconExternalLink'] {
     display: none !important;
     visibility: hidden !important;
   }
+}
+
+/* ------------------------------------------------------------------
+   Two-level navigation.
+   Row 1: logo, search, utility links. Row 2: section tabs (.nav-tab),
+   each bound to its own sidebar in sidebars.ts. Desktop only; on mobile
+   the tabs live in the drawer menu as usual.
+   ------------------------------------------------------------------ */
+@media (min-width: 997px) {
+  :root {
+    --nav-row-1: 3.5rem;
+    --nav-row-2: 2.75rem;
+    --ifm-navbar-height: calc(var(--nav-row-1) + var(--nav-row-2));
+  }
+
+  .navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+    box-shadow: none;
+    border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  }
+
+  .navbar__inner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: flex-start;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  /* Flatten the left group so the brand and the tabs can sit on different rows. */
+  .navbar__inner > .navbar__items:not(.navbar__items--right) {
+    display: contents;
+  }
+
+  .navbar__brand {
+    order: 1;
+    height: var(--nav-row-1);
+    margin-right: auto;
+  }
+
+  .navbar__inner > .navbar__items--right {
+    order: 2;
+    flex: 0 0 auto;
+    height: var(--nav-row-1);
+    gap: 0.25rem;
+  }
+
+  /* Line break between the two rows. */
+  .navbar__inner::after {
+    content: '';
+    order: 3;
+    flex-basis: 100%;
+    height: 0;
+    border-top: 1px solid var(--ifm-color-emphasis-200);
+  }
+
+  .navbar__item.nav-tab {
+    order: 4;
+    display: flex;
+    align-items: center;
+    height: var(--nav-row-2);
+    padding: 0 0.125rem;
+    flex: 0 0 auto;
+    margin-right: 1.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ifm-color-emphasis-700);
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+  }
+
+  .navbar__item.nav-tab:hover {
+    color: var(--ifm-color-emphasis-900);
+    background: none;
+  }
+
+  .navbar__item.nav-tab.navbar__link--active {
+    color: var(--ifm-color-primary);
+    border-bottom-color: var(--ifm-color-primary);
+    font-weight: 600;
+  }
+}
+
+/* Utility links on row 1 */
+.header-app-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.header-cta-link {
+  margin-left: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  background: var(--ifm-color-primary);
+  color: #fff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.header-cta-link:hover {
+  background: var(--ifm-color-primary-darker);
+  color: #fff;
+  text-decoration: none;
+}
+
+.header-cta-link svg {
+  display: none;
+}
+
+@media (max-width: 1150px) and (min-width: 997px) {
+  .header-app-link {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Sidebar: plain section headings with quiet links underneath.
+   ------------------------------------------------------------------ */
+.theme-doc-sidebar-menu {
+  padding: 1rem 0.75rem 2rem !important;
+}
+
+/* Undo the old "first item is a monospace title with a book icon" rule. */
+.theme-doc-sidebar-menu > li:first-child > a {
+  font-family: inherit;
+  font-weight: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  padding-left: var(--ifm-menu-link-padding-horizontal);
+  background-image: none;
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-radius: 6px;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.theme-doc-sidebar-menu .menu__link:hover {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-900);
+}
+
+.theme-doc-sidebar-menu .menu__link--active:not(.menu__link--sublist) {
+  background: var(--ifm-menu-color-background-active);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.sidebar-section {
+  margin-top: 1.25rem !important;
+}
+
+.theme-doc-sidebar-menu > .sidebar-section:first-child {
+  margin-top: 0 !important;
+}
+
+.sidebar-section > .menu__list-item-collapsible {
+  background: none !important;
+}
+
+.sidebar-section > .menu__list-item-collapsible > .menu__link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-900);
+  background: none !important;
+  padding-bottom: 0.3rem;
+  cursor: default;
+}
+
+.sidebar-section > .menu__list-item-collapsible > a[href].menu__link {
+  cursor: pointer;
+}
+
+.sidebar-section > .menu__list {
+  padding-left: 0 !important;
+  margin-left: 0;
+}
+
+/* The retired material sits apart at the bottom of the Resources tab. */
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-category:not(.sidebar-section) {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
 }

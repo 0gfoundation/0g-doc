@@ -30,9 +30,17 @@ Build and run production workloads on the 0G Mainnet.
 
 #### ✅ 3rd Party RPCs (Recommended for production)
 - [QuickNode](https://www.quicknode.com/chains/0g)
-- [ThirdWeb](https://thirdweb.com/0g-aristotle)
-- [Ankr](https://www.ankr.com/rpc/0g/)
+- [Ankr](https://www.ankr.com/rpc/0g/) (API key required)
 - [dRPC](https://drpc.org/chainlist/0g-mainnet-rpc)
+
+#### Community RPCs
+
+Public endpoints run by community providers. They are not operated by 0G.
+
+| Provider | RPC URL |
+|---|---|
+| [PublicNode](https://publicnode.com) | `https://0g-rpc.publicnode.com` |
+| [dRPC](https://drpc.org/chainlist/0g-mainnet-rpc) | `https://0g.drpc.org` |
 
 ### Add Network to Wallet
 

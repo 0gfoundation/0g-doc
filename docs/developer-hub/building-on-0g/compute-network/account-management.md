@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 **[Direct Inference](./inference)** uses a per-provider account system: you deposit to a main account, transfer funds to each provider's sub-account, and the provider deducts from there as you use the service. This page is the shared reference for all operations — Web UI, CLI, and SDK.
 
 :::note Using the Router instead?
-The [Router](./router/overview) has its own unified billing and does **not** use per-provider sub-accounts. Router deposits, balance, API keys, and usage live elsewhere — see [Router → Deposits & Billing](./router/account/deposits) and [Router → Authentication](./router/authentication).
+The [Router](https://docs.0g.ai/api/overview) has its own unified billing and does **not** use per-provider sub-accounts. Router deposits, balance, API keys, and usage live elsewhere — see [Router → Deposits & Billing](https://docs.0g.ai/api/billing) and [Router → Authentication](https://docs.0g.ai/api/authentication).
 :::
 
 ## Overview

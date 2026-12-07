@@ -103,7 +103,7 @@ The integration of 0G with DePIN infrastructure creates a comprehensive Web3 com
 Ready to build with decentralized infrastructure? Explore these resources:
 
 - [0G Compute Network](/developer-hub/building-on-0g/compute-network/overview) - Learn about 0G's compute layer
-- [Build with Compute Router](/developer-hub/building-on-0g/compute-network/router/overview) - Recommended API gateway for building with 0G Compute
+- [Build with Compute Router](https://docs.0g.ai/api/overview) - Recommended API gateway for building with 0G Compute
 - [Developer Hub](/developer-hub/getting-started) - Get started building on 0G
 
 ---

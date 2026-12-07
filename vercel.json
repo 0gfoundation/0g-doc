@@ -5,119 +5,558 @@
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "staging.docs.0g.ai" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "has": [
+        {
+          "type": "host",
+          "value": "staging.docs.0g.ai"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/archive/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        },
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://www.clarity.ms https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://github.com; font-src 'self' data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://build.0g.ai https://0g.ai; frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
         },
-          { "key": "Link", "value": "</llms.txt>; rel=\"describedby\"" }
+        {
+          "key": "Link",
+          "value": "</llms.txt>; rel=\"describedby\""
+        }
       ]
     },
     {
       "source": "/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, OPTIONS"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     },
     {
       "source": "/llms-full.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, OPTIONS"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     },
     {
       "source": "/(.*).md",
       "headers": [
-        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, OPTIONS"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     },
     {
       "source": "/(.*).mdx",
       "headers": [
-        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET, OPTIONS" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, OPTIONS"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/node-sale/intro/intro", "destination": "/archive/node-sale/intro", "permanent": true },
-    { "source": "/node-sale/faq/faq", "destination": "/archive/node-sale/faq", "permanent": true },
-    { "source": "/0g-storage", "destination": "/concepts/storage", "permanent": true },
-    { "source": "/concepts/inft", "destination": "/concepts/agentic-id", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/inft", "destination": "/developer-hub/building-on-0g/agentic-id/overview", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/inft/inft-overview", "destination": "/developer-hub/building-on-0g/agentic-id/overview", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/inft/integration", "destination": "/developer-hub/building-on-0g/agentic-id/integration", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/inft/erc7857", "destination": "/developer-hub/building-on-0g/agentic-id/erc7857", "permanent": true },
-    { "source": "/build-with-0g/da-integration", "destination": "/archive/developer-hub/building-on-0g/da-integration", "permanent": true },
-    { "source": "/build-with-0g/faucet", "destination": "/developer-hub/testnet/testnet-overview", "permanent": true },
-    { "source": "/build-with-0g/storage-sdk", "destination": "/developer-hub/building-on-0g/storage/sdk", "permanent": true },
-    { "source": "/build-with-0g/contracts", "destination": "/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts", "permanent": true },
-    { "source": "/build-with-0g/contracts-on-0g/deploy-contracts", "destination": "/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts", "permanent": true },
-    { "source": "/build-with-0g/compute-network", "destination": "/developer-hub/building-on-0g/compute-network/overview", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/contracts-on-0g/precompiles/overview", "destination": "/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-overview", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/0g-da/da-client-nodes", "destination": "/archive/developer-hub/building-on-0g/da-deep-dive", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/compute-network/cli", "destination": "/developer-hub/building-on-0g/compute-network/overview", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/compute-network/sdk", "destination": "/developer-hub/building-on-0g/compute-network/overview", "permanent": true },
-    { "source": "/0g-chain", "destination": "/concepts/chain", "permanent": true },
-    { "source": "/intro", "destination": "/introduction/understanding-0g", "permanent": true },
-    { "source": "/run-a-node/testnet-information", "destination": "/developer-hub/testnet/testnet-overview", "permanent": true },
-    { "source": "/concepts/ai-alignment", "destination": "/archive/concepts/ai-alignment", "permanent": true },
-    { "source": "/concepts/da", "destination": "/archive/concepts/da", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/avs/babylon-avs-on-0g-da", "destination": "/archive/developer-hub/building-on-0g/avs/babylon-avs-on-0g-da", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/avs/eigenlayer-avs-on-0g-da", "destination": "/archive/developer-hub/building-on-0g/avs/eigenlayer-avs-on-0g-da", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/compute-network/fine-tuning", "destination": "/archive/developer-hub/building-on-0g/compute-network/fine-tuning", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/compute-network/fine-tuning-provider", "destination": "/archive/developer-hub/building-on-0g/compute-network/fine-tuning-provider", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-dasigners", "destination": "/archive/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-dasigners", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/da-deep-dive", "destination": "/archive/developer-hub/building-on-0g/da-deep-dive", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/da-integration", "destination": "/archive/developer-hub/building-on-0g/da-integration", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/rollup-as-a-service/caldera-on-0g-da", "destination": "/archive/developer-hub/building-on-0g/rollup-as-a-service/caldera-on-0g-da", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/rollups-and-appchains/arbitrum-nitro-on-0g-da", "destination": "/archive/developer-hub/building-on-0g/rollups-and-appchains/arbitrum-nitro-on-0g-da", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da", "destination": "/archive/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da", "permanent": true },
-    { "source": "/node-sale/details/compliance-and-regulatory", "destination": "/archive/node-sale/details/compliance-and-regulatory", "permanent": true },
-    { "source": "/node-sale/details/incentives-and-rewards", "destination": "/archive/node-sale/details/incentives-and-rewards", "permanent": true },
-    { "source": "/node-sale/details/kyc-verification", "destination": "/archive/node-sale/details/kyc-verification", "permanent": true },
-    { "source": "/node-sale/details/purchasing-nodes", "destination": "/archive/node-sale/details/purchasing-nodes", "permanent": true },
-    { "source": "/node-sale/disclaimer", "destination": "/archive/node-sale/disclaimer", "permanent": true },
-    { "source": "/node-sale/faq", "destination": "/archive/node-sale/faq", "permanent": true },
-    { "source": "/node-sale/intro", "destination": "/archive/node-sale/intro", "permanent": true },
-    { "source": "/node-sale/intro/eligibility", "destination": "/archive/node-sale/intro/eligibility", "permanent": true },
-    { "source": "/node-sale/intro/node-holder-benefits", "destination": "/archive/node-sale/intro/node-holder-benefits", "permanent": true },
-    { "source": "/node-sale/intro/sale-structure", "destination": "/archive/node-sale/intro/sale-structure", "permanent": true },
-    { "source": "/node-sale/node-sale-index", "destination": "/archive/node-sale/node-sale-index", "permanent": true },
-    { "source": "/node-sale", "destination": "/archive/node-sale/node-sale-index", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/indexing/goldsky", "destination": "/archive/developer-hub/building-on-0g/indexing/goldsky", "permanent": true },
-    { "source": "/concepts/depin", "destination": "/archive/concepts/depin", "permanent": true },
-    { "source": "/resources/blog", "destination": "https://0g.ai/blog", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/compute-network/router/features/web-search", "destination": "/developer-hub/building-on-0g/compute-network/router/features/chat-completions", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/compute-network/router/features/file-inputs", "destination": "/developer-hub/building-on-0g/compute-network/router/features/chat-completions", "permanent": true },
-    { "source": "/developer-hub/building-on-0g/compute-network/router/features/web-fetch", "destination": "/developer-hub/building-on-0g/compute-network/router/features/chat-completions", "permanent": true }
+    {
+      "source": "/node-sale/intro/intro",
+      "destination": "/archive/node-sale/intro",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/faq/faq",
+      "destination": "/archive/node-sale/faq",
+      "permanent": true
+    },
+    {
+      "source": "/0g-storage",
+      "destination": "/concepts/storage",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/inft",
+      "destination": "/concepts/agent-dna",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/inft",
+      "destination": "/developer-hub/building-on-0g/agent-dna/overview",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/inft/inft-overview",
+      "destination": "/developer-hub/building-on-0g/agent-dna/overview",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/inft/integration",
+      "destination": "/developer-hub/building-on-0g/agent-dna/integration",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/inft/erc7857",
+      "destination": "/developer-hub/building-on-0g/agent-dna/erc7857",
+      "permanent": true
+    },
+    {
+      "source": "/build-with-0g/da-integration",
+      "destination": "/archive/developer-hub/building-on-0g/da-integration",
+      "permanent": true
+    },
+    {
+      "source": "/build-with-0g/faucet",
+      "destination": "/developer-hub/testnet/testnet-overview",
+      "permanent": true
+    },
+    {
+      "source": "/build-with-0g/storage-sdk",
+      "destination": "/developer-hub/building-on-0g/storage/sdk",
+      "permanent": true
+    },
+    {
+      "source": "/build-with-0g/contracts",
+      "destination": "/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts",
+      "permanent": true
+    },
+    {
+      "source": "/build-with-0g/contracts-on-0g/deploy-contracts",
+      "destination": "/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts",
+      "permanent": true
+    },
+    {
+      "source": "/build-with-0g/compute-network",
+      "destination": "/developer-hub/building-on-0g/compute-network/overview",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/contracts-on-0g/precompiles/overview",
+      "destination": "/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-overview",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/0g-da/da-client-nodes",
+      "destination": "/archive/developer-hub/building-on-0g/da-deep-dive",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/cli",
+      "destination": "/developer-hub/building-on-0g/compute-network/overview",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/sdk",
+      "destination": "/developer-hub/building-on-0g/compute-network/overview",
+      "permanent": true
+    },
+    {
+      "source": "/0g-chain",
+      "destination": "/concepts/chain",
+      "permanent": true
+    },
+    {
+      "source": "/intro",
+      "destination": "/introduction/understanding-0g",
+      "permanent": true
+    },
+    {
+      "source": "/run-a-node/testnet-information",
+      "destination": "/developer-hub/testnet/testnet-overview",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/ai-alignment",
+      "destination": "/archive/concepts/ai-alignment",
+      "permanent": true
+    },
+    {
+      "source": "/run-a-node/da-node",
+      "destination": "/archive/run-a-node/da-node",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/da",
+      "destination": "/archive/concepts/da",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/avs/babylon-avs-on-0g-da",
+      "destination": "/archive/developer-hub/building-on-0g/avs/babylon-avs-on-0g-da",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/avs/eigenlayer-avs-on-0g-da",
+      "destination": "/archive/developer-hub/building-on-0g/avs/eigenlayer-avs-on-0g-da",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/fine-tuning",
+      "destination": "/archive/developer-hub/building-on-0g/compute-network/fine-tuning",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/fine-tuning-provider",
+      "destination": "/archive/developer-hub/building-on-0g/compute-network/fine-tuning-provider",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-dasigners",
+      "destination": "/archive/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-dasigners",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/da-deep-dive",
+      "destination": "/archive/developer-hub/building-on-0g/da-deep-dive",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/da-integration",
+      "destination": "/archive/developer-hub/building-on-0g/da-integration",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/rollup-as-a-service/caldera-on-0g-da",
+      "destination": "/archive/developer-hub/building-on-0g/rollup-as-a-service/caldera-on-0g-da",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/rollups-and-appchains/arbitrum-nitro-on-0g-da",
+      "destination": "/archive/developer-hub/building-on-0g/rollups-and-appchains/arbitrum-nitro-on-0g-da",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da",
+      "destination": "/archive/developer-hub/building-on-0g/rollups-and-appchains/op-stack-on-0g-da",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/details/compliance-and-regulatory",
+      "destination": "/archive/node-sale/details/compliance-and-regulatory",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/details/incentives-and-rewards",
+      "destination": "/archive/node-sale/details/incentives-and-rewards",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/details/kyc-verification",
+      "destination": "/archive/node-sale/details/kyc-verification",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/details/purchasing-nodes",
+      "destination": "/archive/node-sale/details/purchasing-nodes",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/disclaimer",
+      "destination": "/archive/node-sale/disclaimer",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/faq",
+      "destination": "/archive/node-sale/faq",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/intro",
+      "destination": "/archive/node-sale/intro",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/intro/eligibility",
+      "destination": "/archive/node-sale/intro/eligibility",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/intro/node-holder-benefits",
+      "destination": "/archive/node-sale/intro/node-holder-benefits",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/intro/sale-structure",
+      "destination": "/archive/node-sale/intro/sale-structure",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale/node-sale-index",
+      "destination": "/archive/node-sale/node-sale-index",
+      "permanent": true
+    },
+    {
+      "source": "/node-sale",
+      "destination": "/archive/node-sale/node-sale-index",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/indexing/goldsky",
+      "destination": "/archive/developer-hub/building-on-0g/indexing/goldsky",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/depin",
+      "destination": "/archive/concepts/depin",
+      "permanent": true
+    },
+    {
+      "source": "/resources/blog",
+      "destination": "https://0g.ai/blog",
+      "permanent": true
+    },
+    {
+      "source": "/products/ecosystem",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/web-search",
+      "destination": "https://docs.0g.ai/api/chat-completions",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/file-inputs",
+      "destination": "https://docs.0g.ai/api/chat-completions",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/web-fetch",
+      "destination": "https://docs.0g.ai/api/chat-completions",
+      "permanent": true
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/quickstart",
+      "destination": "https://docs.0g.ai/quickstart",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/overview",
+      "destination": "https://docs.0g.ai/api/overview",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/principles",
+      "destination": "https://docs.0g.ai/api/how-it-works",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/authentication",
+      "destination": "https://docs.0g.ai/api/authentication",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/models",
+      "destination": "https://docs.0g.ai/api/models",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/chat-completions",
+      "destination": "https://docs.0g.ai/api/chat-completions",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/image-generation",
+      "destination": "https://docs.0g.ai/api/image-generation",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/audio",
+      "destination": "https://docs.0g.ai/api/audio",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/image-inputs",
+      "destination": "https://docs.0g.ai/api/image-inputs",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/features/verifiable-execution",
+      "destination": "https://docs.0g.ai/api/verifiable-execution",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/privacy",
+      "destination": "https://docs.0g.ai/api/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/routing",
+      "destination": "https://docs.0g.ai/api/routing",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/account/deposits",
+      "destination": "https://docs.0g.ai/api/billing",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/rate-limits",
+      "destination": "https://docs.0g.ai/api/rate-limits",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/errors",
+      "destination": "https://docs.0g.ai/api/errors",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/faq",
+      "destination": "https://docs.0g.ai/api/faq",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/clients/claude-code",
+      "destination": "https://docs.0g.ai/tools/claude-code",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/clients/0gpc-cli",
+      "destination": "https://docs.0g.ai/tools/0gpc-cli",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/clients/agent-skill",
+      "destination": "https://docs.0g.ai/tools/agent-skill",
+      "permanent": false
+    },
+    {
+      "source": "/products/0g-app",
+      "destination": "https://docs.0g.ai/products/0g-app",
+      "permanent": false
+    },
+    {
+      "source": "/products/0gm",
+      "destination": "https://docs.0g.ai/products/0gm",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/compute-network/router/clients",
+      "destination": "https://docs.0g.ai/api/overview",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/agentic-id",
+      "destination": "/concepts/agent-dna",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agentic-id/overview",
+      "destination": "/developer-hub/building-on-0g/agent-dna/overview",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agentic-id/integration",
+      "destination": "/developer-hub/building-on-0g/agent-dna/integration",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agentic-id/erc7857",
+      "destination": "/developer-hub/building-on-0g/agent-dna/erc7857",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agentic-id/erc8004",
+      "destination": "/developer-hub/building-on-0g/agent-dna/erc8004",
+      "permanent": false
+    }
   ]
 }

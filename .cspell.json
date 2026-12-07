@@ -596,7 +596,12 @@
     "zhipu",
     "wormhole",
     "mimo",
-    "multimodal"
+    "multimodal",
+    "agentdna",
+    "agenticid",
+    "openclaw",
+    "Datas",
+    "ghastai"
   ],
   "ignorePaths": [
     "node_modules/**",

@@ -346,7 +346,7 @@ Try alternative endpoints:
 
 - **Learn Precompiles**: [Precompiles Overview](./precompiles/precompiles-overview)
 - **Storage Integration**: [0G Storage SDK](/developer-hub/building-on-0g/storage/sdk)
-- **AI Inference**: [0G Private API](/developer-hub/building-on-0g/compute-network/router/overview)
+- **AI Inference**: [0G Private API](https://docs.0g.ai/api/overview)
 
 ---
 

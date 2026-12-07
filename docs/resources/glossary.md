@@ -15,13 +15,19 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 **0G App**: A no-code AI app builder at [app.0g.ai](https://app.0g.ai), with private chat, a no-code app builder (Zero Studio) and a prompt enhancer.
 
-**0G Private API** (also **0G PC**): One API for 100+ models, at [pc.0g.ai](https://pc.0g.ai). OpenAI- and Anthropic-compatible, with a trust mode per key or per request. Called the Router in the developer docs. See [0G Compute Router](/developer-hub/building-on-0g/compute-network/router/overview).
+**0G Private API** (also **0G PC**): One API for 100+ models, at [pc.0g.ai](https://pc.0g.ai). OpenAI- and Anthropic-compatible, with a trust mode per key or per request. Called the Router in the developer docs. See [0G Compute Router](https://docs.0g.ai/api/overview).
 
 **0GM**: 0G's own model family, including 0GM-1.0-35B-A3B.
 
 ## A
 
 **a0G**: The token received for staking 0G through [Ascend](https://ascend.finance).
+
+**Agent DNA** (**0G Agent DNA**): ERC-7857 plus the sealed sandbox, with an automatic ERC-8004 listing. An AI agent with an on-chain identity that runs inside a TEE and signs its responses. Formerly documented as "Agentic ID" and, before that, "INFT"; both are deprecated as product names. See [Agent DNA](/concepts/agent-dna).
+
+**Agentic ID**: The ERC-7857 token inside Agent DNA: the agent's on-chain record of creation, owner and history. No longer used as the product name. See [The Agentic ID token](/developer-hub/building-on-0g/agent-dna/erc7857).
+
+**AgentSeal**: An Agent DNA agent's TEE-bound identity key pair. The agent can use it to sign responses and on-chain updates but cannot view it.
 
 **AI Agent**: An autonomous software program that can perceive its environment, make decisions, and take actions to achieve specific goals.
 
@@ -45,9 +51,9 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 **ERC-721**: The standard interface for non-fungible tokens (NFTs) on Ethereum and EVM-compatible chains.
 
-**ERC-7857**: An extension of ERC-721 that adds support for encrypted metadata, enabling secure transfer of AI agents as NFTs.
+**ERC-7857**: An extension of ERC-721 that adds support for encrypted metadata, enabling secure transfer of AI agents as NFTs. The Agentic ID token in Agent DNA is an ERC-7857 token. See [The Agentic ID token](/developer-hub/building-on-0g/agent-dna/erc7857).
 
-**ERC-8004**: The "Trustless Agents" standard defining on-chain registries (Identity, Reputation, Validation) that make AI agents discoverable, interoperable, and trusted across the ecosystem. 0G officially supports ERC-8004. See [ERC-8004 Trustless Agents](/developer-hub/building-on-0g/agentic-id/erc8004).
+**ERC-8004**: The "Trustless Agents" standard defining on-chain registries (Identity, Reputation, Validation) that make AI agents discoverable, interoperable, and trusted across the ecosystem. 0G officially supports ERC-8004. Every Agent DNA agent is listed automatically. See [ERC-8004 listing and reputation](/developer-hub/building-on-0g/agent-dna/erc8004).
 
 **Erasure Coding**: A data protection method that breaks data into fragments and encodes it with redundant pieces to ensure recovery even if some parts are lost.
 
@@ -57,11 +63,11 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 ## I
 
+**iData**: An Agent DNA agent's "personality": model, memory, config and skills, stored encrypted. `IntelligentData` is the contract struct name.
+
 **iAI**: A token created by locking a0G. Staking iAI earns daily credits that can be spent on the 0G Private API and in the 0G App. Issued by Upsteak. See [iai.finance](https://iai.finance).
 
 **Inference**: The process of using a trained AI model to make predictions or decisions based on new input data.
-
-**Agentic ID** (formerly **INFT**, "Intelligent Non-Fungible Token"): NFTs that can encapsulate AI agents with their intelligence and capabilities intact. Compatible with [ERC-8004](/developer-hub/building-on-0g/agentic-id/erc8004) for cross-ecosystem discoverability. See [Agentic IDs](/concepts/agentic-id).
 
 ## M
 
@@ -69,9 +75,11 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 ## O
 
+**Operator** (Agent DNA): A wallet the agent's owner appoints to host and pay for the agent's sandbox. The owner keeps the token, settings and credentials.
+
 **Onchain mode**: The payment mode in the 0G App that pays with 0G tokens. It is a payment option, not a trust mode.
 
-**Oracle**: In the context of Agentic IDs (formerly INFTs), a service that verifies the integrity of metadata transfers using either TEE or ZKP technology.
+**Oracle**: In an Agent DNA transfer, the TEE service that re-encrypts the agent's data key for the new owner and signs a proof that it did.
 
 ## P
 
@@ -84,6 +92,10 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 **Quorum**: A minimum number of nodes required to reach consensus on a decision in a distributed system.
 
 ## S
+
+**Sealed Sandbox**: A single Agent DNA agent's TEE-protected container instance, where the agent lives and runs.
+
+**ServeProof** / **X-Agent-Proof**: The proof an Agent DNA agent attaches to a signed response. ServeProof is its on-chain form and X-Agent-Proof is the HTTP response header. See [Security and proofs](/developer-hub/building-on-0g/agent-dna/security-and-proofs).
 
 **Sharding**: A scaling technique that divides a network into smaller parts (shards) to process transactions in parallel.
 
@@ -99,7 +111,7 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 **Testnet**: A test network that mimics the main network but uses test tokens, allowing developers to experiment without real value at risk.
 
-**Trust mode**: The setting that controls which providers a Private API request can be routed to: Private (TeeML only), Verified (TeeML and TeeTLS) or Standard (all providers). See [Trust modes](/developer-hub/building-on-0g/compute-network/router/routing#trust-modes).
+**Trust mode**: The setting that controls which providers a Private API request can be routed to: Private (TeeML only), Verified (TeeML and TeeTLS) or Standard (all providers). See [Trust modes](https://docs.0g.ai/api/routing#trust-modes).
 
 ## V
 

@@ -156,7 +156,7 @@ A system service fee is charged as a proportion of the DA fees paid by the user,
 
 ## Run a Node
 
-See [here](/run-a-node/da-node) for instructions to become DA signer and run your own node.
+See [here](/archive/run-a-node/da-node) for instructions to become DA signer and run your own node.
 
 ---
 

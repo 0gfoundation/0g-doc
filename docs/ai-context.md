@@ -53,9 +53,12 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 
 **Third-Party RPCs (Recommended for Production)**:
 - QuickNode: https://www.quicknode.com/chains/0g
-- ThirdWeb: https://thirdweb.com/0g-aristotle
-- Ankr: https://www.ankr.com/rpc/0g/
+- Ankr (API key required): https://www.ankr.com/rpc/0g/
 - dRPC: https://drpc.org/chainlist/0g-mainnet-rpc
+
+**Community RPCs (not operated by 0G)**:
+- PublicNode: https://0g-rpc.publicnode.com
+- dRPC: https://0g.drpc.org
 
 ## Smart Contract Addresses
 
@@ -110,7 +113,6 @@ All EVM tokens use 18 decimals; the Solana mint uses 9. The bridged 0G token sha
 | **0G App** | Private chat, a no-code app builder (Zero Studio) and a prompt enhancer | https://app.0g.ai · Docs https://docs.0g.ai/products/0g-app |
 | **0GM** | 0G's own model family | Docs https://docs.0g.ai/products/0gm |
 | **iAI** | Token issued by Upsteak; staked iAI unlocks daily compute credits for the Private API and the App | https://iai.finance · Docs https://docs.0g.ai/products/iai |
-| **Ecosystem** | 0G Hub, Ascend (a0G), Comfy, Apollo Accelerator | https://hub.0g.ai · Docs https://docs.0g.ai/products/ecosystem |
 
 **Retired, do not present as live**: the AI Alignment Node sale (closed January 2025), the fine-tuning service (discontinued November 2026), and 0G DA as a builder product. Their pages are under https://docs.0g.ai/archive.
 
@@ -389,7 +391,7 @@ response = client.chat.completions.create(
 )
 ```
 
-**Router also supports**: image generation via `POST /v1/images/generations` (OpenAI-compatible, sync) or `POST /v1/async/images/generations` + `GET /v1/async/jobs/{jobId}?provider_address=...` (recommended for production) — both paths must pass `"response_format": "b64_json"` today; URL responses will be added later. Also `/v1/audio/transcriptions`, provider routing via `X-0G-Provider-*` request headers (`X-0G-Provider-Sort: latency`/`price`, `X-0G-Provider-Address: 0x…` to pin, or `X-0G-Provider-Max-Price-Usd-Prompt`/`-Completion`/`-Image` to cap per-request price — header-only, malformed values return `400`), `GET /v1/models` (no auth), `GET /v1/account/balance`, `GET /v1/account/usage/{stats,history}`. The Router also serves the **Anthropic Messages API** (`POST /v1/messages`): set `ANTHROPIC_BASE_URL=https://router-api.0g.ai` to point Anthropic SDKs or Claude Code at it; models listing `"anthropic"` in `supported_formats` on `GET /v1/models` support this format. To configure coding tools (Claude Code, OpenCode V1, Pi, Hermes Agent) without editing config by hand, use the `0gpc` CLI ([npm: `@0gfoundation/0gpc`](https://www.npmjs.com/package/@0gfoundation/0gpc)): `npx @0gfoundation/0gpc@latest` (Node.js 22+, macOS/Linux) — see [0gpc CLI](/developer-hub/building-on-0g/compute-network/router/clients/0gpc-cli).
+**Router also supports**: image generation via `POST /v1/images/generations` (OpenAI-compatible, sync) or `POST /v1/async/images/generations` + `GET /v1/async/jobs/{jobId}?provider_address=...` (recommended for production) — both paths must pass `"response_format": "b64_json"` today; URL responses will be added later. Also `/v1/audio/transcriptions`, provider routing via `X-0G-Provider-*` request headers (`X-0G-Provider-Sort: latency`/`price`, `X-0G-Provider-Address: 0x…` to pin, or `X-0G-Provider-Max-Price-Usd-Prompt`/`-Completion`/`-Image` to cap per-request price — header-only, malformed values return `400`), `GET /v1/models` (no auth), `GET /v1/account/balance`, `GET /v1/account/usage/{stats,history}`. The Router also serves the **Anthropic Messages API** (`POST /v1/messages`): set `ANTHROPIC_BASE_URL=https://router-api.0g.ai` to point Anthropic SDKs or Claude Code at it; models listing `"anthropic"` in `supported_formats` on `GET /v1/models` support this format. To configure coding tools (Claude Code, OpenCode V1, Pi, Hermes Agent) without editing config by hand, use the `0gpc` CLI ([npm: `@0gfoundation/0gpc`](https://www.npmjs.com/package/@0gfoundation/0gpc)): `npx @0gfoundation/0gpc@latest` (Node.js 22+, macOS/Linux) — see [0gpc CLI](https://docs.0g.ai/tools/0gpc-cli).
 
 **Quick Start — Direct (SDK)**:
 
@@ -435,87 +437,50 @@ client = OpenAI(
   - Account: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/account-management](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/account-management)
 - Provider Setup: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference-provider](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference-provider)
 
-### Agentic ID (formerly INFT)
-**Documentation**: [https://docs.0g.ai/concepts/agentic-id](https://docs.0g.ai/concepts/agentic-id)
+### Agent DNA (formerly Agentic ID / INFT)
+**Documentation**: [https://docs.0g.ai/concepts/agent-dna](https://docs.0g.ai/concepts/agent-dna)
 
-Agentic ID is the rebrand of what was previously called INFT (Intelligent NFT). ERC-7857 is the underlying NFT standard for tokenizing AI agents. It extends ERC-721 with encrypted metadata, secure re-encryption on transfer via TEE/ZKP oracles, cloning, and usage authorization. The reference implementation uses upgradeable beacon proxies and OpenZeppelin AccessControl. 0G also officially supports **ERC-8004** (Trustless Agents) for public on-chain agent identity and discoverability, and Agentic ID is ERC-8004 compatible (see the ERC-8004 section below).
+**0G Agent DNA** is ERC-7857 plus the sealed sandbox, with an automatic ERC-8004 listing: an AI agent with an on-chain identity that runs inside a TEE (Intel TDX) and signs its responses. "Agentic ID" now names only the ERC-7857 token inside it. The system is TEE-based. Live on 0G mainnet and Galileo testnet; CLI and SDK 0.5.3 as of 2026-12-05.
 
-**GitHub Repository**: https://github.com/0gfoundation/0g-agent-nft
+**Package (CLI + SDK)**: `@0gfoundation/0g-agentdna` (command `0g-agentdna`, Node.js 22 or later). The old `@0gfoundation/0g-agenticid-sdk` is a compatibility package.
 
-**Core Interface (IERC7857)**:
-```solidity
-interface IERC7857 is IERC721, IERC7857Metadata {
-    // Transfer token with encrypted metadata re-encryption
-    function iTransferFrom(
-        address _from,
-        address _to,
-        uint256 _tokenId,
-        TransferValidityProof[] calldata _proofs
-    ) external;
+**Protocol repository**: https://github.com/0gfoundation/0g-agentic-id
 
-    // Delegate access-proof signing to an assistant address
-    function delegateAccess(address _assistant) external;
+**Endpoints**:
+| | Mainnet (16661) | Testnet (16602) |
+|---|---|---|
+| Attestor | https://agentdna.0g.ai | https://agentdna-testnet.0g.ai |
+| Sandbox endpoint | https://art.0g.ai | https://art-testnet.0g.ai |
 
-    // Get the verifier contract (TEE or ZKP oracle)
-    function verifier() external view returns (IERC7857DataVerifier);
-}
+The attestor's `GET /config` returns the contract addresses, RPC and chain for its network, so one URL pins the environment.
+
+**AgenticID contract**: mainnet `0x92f66386092883f738032c472424255362a2cc6d`, testnet `0x34493302287308f565cf3409daadedf4c8895648`. Other addresses: see the overview page or `contracts/DEPLOYMENT.md` in the repo.
+
+**SDK bootstrap**:
+```ts
+import { AgentDNA } from '@0gfoundation/0g-agentdna';
+const ag = await AgentDNA.fromAttestor('https://agentdna.0g.ai', { account });
 ```
 
-**Key Data Structures**:
-```solidity
-struct IntelligentData {
-    string dataDescription;
-    bytes32 dataHash;
-}
+**Frameworks**: `openclaw`, `hermes`, `prime-agent`. **Inference providers**: 0G Compute, OpenAI, Anthropic.
 
-struct TransferValidityProof {
-    AccessProof accessProof;      // Signed by receiver
-    OwnershipProof ownershipProof; // Signed by TEE/ZKP oracle
-}
+**Terms**: `agentId` (token ID), `sealId` (bytes32 handle), iData (encrypted model, memory, config), AgentSeal (TEE-bound key), Sealed Sandbox (the agent's TEE container), ServeProof (on-chain) / X-Agent-Proof (HTTP header).
 
-struct OwnershipProof {
-    OracleType oracleType; // TEE or ZKP
-    bytes32 dataHash;
-    bytes sealedKey;       // Encryption key sealed for receiver
-    bytes targetPubkey;
-    bytes nonce;
-    bytes proof;
-}
-
-enum OracleType { TEE, ZKP }
-```
-
-**Extensions**:
-- **Cloneable** (`IERC7857Cloneable`): `iCloneFrom()` — creates a new token with the same encrypted metadata
-- **Authorize** (`IERC7857Authorize`): `authorizeUsage()` / `revokeAuthorization()` — grant usage rights without ownership transfer (max 100 users per token, cleared on transfer)
-- **Data Storage** (`ERC7857IDataStorageUpgradeable`): On-chain storage for arrays of `IntelligentData` per token
-
-**Architecture**:
-- **AgentNFT**: Main contract — minting, creator tracking, mint fees. Roles: `ADMIN_ROLE`, `OPERATOR_ROLE`, `MINTER_ROLE`
-- **Verifier**: Orchestrates TEE/ZKP proof verification with replay protection (nonce-based, 7-day expiry)
-- **TeeVerifier**: ECDSA signature verification against a registered TEE oracle address
-- **AgentMarket**: Marketplace with order/offer model, EIP-712 signatures, platform + partner fee distribution, and native/ERC20 payment support
-
-**Transfer Flow**:
-1. Receiver signs `AccessProof` (proving they want the data)
-2. TEE/ZKP oracle decrypts metadata, re-encrypts with receiver's public key, produces `OwnershipProof` with `sealedKey`
-3. `iTransferFrom()` calls `verifier.verifyTransferValidity()` to validate both proofs
-4. Token ownership transfers and `PublishedSealedKey` event emits for receiver to decrypt
-
-**Use Cases**: AI Trading Bots, Personal Assistants, Game Characters, Content Creation AI, Research Tools
+**Migration**: on mainnet, agents on pre-0.5 images must be reset before 2027-01-04 09:00 UTC.
 
 **Documentation Links**:
-- Agentic ID Overview: [https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/overview](https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/overview)
-- ERC-7857 Standard: [https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/erc7857](https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/erc7857)
-- Integration Guide: [https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/integration](https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/integration)
+- Overview and quickstart: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/overview](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/overview)
+- Integration guide: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/integration](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/integration)
+- CLI: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/cli](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/cli)
+- Agentic ID token (ERC-7857): [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc7857](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc7857)
+- ERC-8004 listing and reputation: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc8004](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc8004)
+- Security and proofs: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/security-and-proofs](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/security-and-proofs)
 
-**ERC-8004 Support**: 0G officially supports **ERC-8004** (Trustless Agents), the standard for on-chain agent identity, discoverability, and reputation. 0G's ERC-8004 registry deployment is listed in the official standard repo ([erc-8004/erc-8004-contracts](https://github.com/erc-8004/erc-8004-contracts)). Agentic ID is ERC-8004 compatible — an Agentic ID can carry a corresponding ERC-8004 registration. Registered agents are discoverable at [8004scan.io](https://8004scan.io).
+**ERC-8004 registries on 0G** (from the official standard repo, [erc-8004/erc-8004-contracts](https://github.com/erc-8004/erc-8004-contracts)):
 
 **Registry Addresses**:
 - 0G Mainnet (chain ID 16661): IdentityRegistry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`, ReputationRegistry `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63` (explorer: chainscan.0g.ai)
 - 0G Galileo Testnet (chain ID 16602): IdentityRegistry `0x8004A818BFB912233c491871b3d84c89A494BD9e`, ReputationRegistry `0x8004B663056A597Dffe9eCcC1965A193B7388713` (explorer: chainscan-galileo.0g.ai)
-
-**ERC-8004 Guide**: [https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/erc8004](https://docs.0g.ai/developer-hub/building-on-0g/agentic-id/erc8004)
 
 ## Developer Tools
 

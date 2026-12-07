@@ -1,1012 +1,592 @@
 ---
 id: index
-title: 0G Documentation
-description: "Developer documentation for 0G, the Frontier Super-Intelligence Lab: the 0G Private API (100+ models, with Standard, Verified and Private trust modes), the 0G App, iAI, 0GM models, and the chain and storage infrastructure underneath."
+title: 0G Network Documentation
+description: "Developer and operator documentation for the 0G network: 0G Chain, 0G Storage, 0G Compute, Agent DNA and node guides."
 hide_title: true
 hide_table_of_contents: true
-className: landing-page-custom
 ---
 
 import Link from '@docusaurus/Link';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-<div className="hide-title-wrapper">
-<div className="landing-hero">
-  <div className="hero-content">
-    <h1 className="hero-title">The Frontier <span className="text-purple">Super-Intelligence Lab</span></h1>
-    <p className="hero-subtitle">Private, verifiable AI. 100+ models through one API.</p>
-    <div className="hero-buttons">
-      <Link className="button button--primary button--lg hero-primary-btn" href="https://pc.0g.ai">
-        Get an API Key
-      </Link>
-      <Link className="button button--outline button--primary button--lg hero-secondary-btn" to="/introduction/understanding-0g">
-        Explore the Stack
-      </Link>
+<div className="dh">
+
+<div className="dh-hero">
+  <div className="dh-hero-copy">
+    <p className="dh-eyebrow">0G Foundation</p>
+    <h1 className="dh-title">0G Network Documentation</h1>
+    <p className="dh-lead">Build on 0G Chain, Storage and Compute.</p>
+    <p className="dh-sub">Network details, SDK guides, contract references and node operator guides for the 0G network.</p>
+    <div className="dh-actions">
+      <Link className="dh-btn dh-btn-primary" to="/developer-hub/getting-started">Start building</Link>
+      <Link className="dh-btn dh-btn-secondary" to="/run-a-node/overview">Run a node <span aria-hidden="true">→</span></Link>
     </div>
   </div>
+
+  <div className="dh-code">
+    <div className="dh-code-bar">
+      <span className="dh-code-title">Connect to the network</span>
+      <span className="dh-code-endpoint">EVM-compatible</span>
+    </div>
+
+<Tabs groupId="dh-network">
+<TabItem value="mainnet" label="Mainnet" default>
+
+```text
+Network name     0G Mainnet
+Chain ID         16661
+Token symbol     0G
+RPC URL          https://evmrpc.0g.ai
+Block explorer   https://chainscan.0g.ai
+```
+
+</TabItem>
+<TabItem value="testnet" label="Testnet">
+
+```text
+Network name     0G Galileo Testnet
+Chain ID         16602
+Token symbol     0G
+RPC URL          https://evmrpc-testnet.0g.ai
+Block explorer   https://chainscan-galileo.0g.ai
+Faucet           https://faucet.0g.ai
+```
+
+</TabItem>
+</Tabs>
+
+  </div>
 </div>
 
-<div className="landing-section developer-section">
-  <h2 className="section-title">Products</h2>
-  <p className="section-subtitle">Private, verifiable AI you can use today.</p>
-  <div className="resource-grid">
-
-    <Link to="/developer-hub/building-on-0g/compute-network/router/overview" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>0G Private API</h3>
-        </div>
-        <p>One API for 100+ models: Claude, GPT and open weights. Pay in USD or with 0G tokens.</p>
-        <div className="card-footer">
-          <span className="card-link">Read the Docs →</span>
-        </div>
-      </div>
+<div className="dh-section">
+  <h2 className="dh-h2">Start here</h2>
+  <div className="dh-steps">
+    <Link className="dh-step" to="/developer-hub/testnet/testnet-overview">
+      <span className="dh-step-num">1</span>
+      <span className="dh-step-body">
+        <span className="dh-step-title">Connect to testnet</span>
+        <span className="dh-step-text">Add the Galileo testnet to your wallet and get test tokens from the faucet.</span>
+      </span>
     </Link>
-
-    <Link to="/developer-hub/building-on-0g/compute-network/router/privacy" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>Privacy and Trust Modes</h3>
-        </div>
-        <p>Standard, Verified, Private. End-to-end encrypted inference on router-api.0g.ai.</p>
-        <div className="card-footer">
-          <span className="card-link">How Privacy Works →</span>
-        </div>
-      </div>
+    <Link className="dh-step" to="/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts">
+      <span className="dh-step-num">2</span>
+      <span className="dh-step-body">
+        <span className="dh-step-title">Deploy a contract</span>
+        <span className="dh-step-text">0G Chain is EVM-compatible. Use the tools you already know.</span>
+      </span>
     </Link>
-
-    <Link to="/products/0gm" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>0GM Models</h3>
-        </div>
-        <p>0G's own model family: 0GM-1.0-35B-A3B and the SIA variant that scores its own output. Both TEE-attested.</p>
-        <div className="card-footer">
-          <span className="card-link">Read the Docs →</span>
-        </div>
-      </div>
-    </Link>
-
-    <Link to="/products/0g-app" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>0G App</h3>
-        </div>
-        <p>Private chat, a no-code app builder and a prompt enhancer, in your browser.</p>
-        <div className="card-footer">
-          <span className="card-link">Read the Docs →</span>
-        </div>
-      </div>
-    </Link>
-
-    <Link to="/products/iai" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>iAI</h3>
-        </div>
-        <p>Lock a0G to mint iAI, then stake iAI for daily compute credits on the Private API and the 0G App. Issued by Upsteak.</p>
-        <div className="card-footer">
-          <span className="card-link">Read the Docs →</span>
-        </div>
-      </div>
-    </Link>
-
-    <Link to="/developer-hub/building-on-0g/compute-network/router/clients/claude-code" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>Clients and Dev Tools</h3>
-        </div>
-        <p>Point Claude Code, the 0gpc CLI or an agent skill at the Private API with configuration only.</p>
-        <div className="card-footer">
-          <span className="card-link">Set Up a Client →</span>
-        </div>
-      </div>
+    <Link className="dh-step" to="/developer-hub/building-on-0g/storage/sdk">
+      <span className="dh-step-num">3</span>
+      <span className="dh-step-body">
+        <span className="dh-step-title">Store data</span>
+        <span className="dh-step-text">Upload and retrieve files with the Go and TypeScript SDKs.</span>
+      </span>
     </Link>
   </div>
 </div>
 
-<div className="landing-section developer-section">
-  <h2 className="section-title">Build on the Stack</h2>
-  <p className="section-subtitle">The chain, storage and node infrastructure underneath.</p>
-  <div className="resource-grid">
+<div className="dh-section">
+  <h2 className="dh-h2">Browse the docs</h2>
+  <div className="dh-products">
 
-    <Link to="/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>0G Chain</h3>
-        </div>
-        <p>Deploy Solidity contracts to the EVM chain with the tools you already use.</p>
-        <div className="card-footer">
-          <span className="card-link">Deploy Contracts →</span>
-        </div>
-      </div>
-    </Link>
+    <div className="dh-group">
+      <h3 className="dh-h3">Build</h3>
+      <Link className="dh-product" to="/developer-hub/building-on-0g/storage/sdk">
+        <span className="dh-product-name">0G Storage</span>
+        <span className="dh-product-text">Store and retrieve large datasets with the Go and TypeScript SDKs.</span>
+      </Link>
+      <Link className="dh-product" to="/developer-hub/building-on-0g/compute-network/overview">
+        <span className="dh-product-name">0G Compute</span>
+        <span className="dh-product-text">Integrate with providers directly, or become one.</span>
+      </Link>
+      <Link className="dh-product" to="/developer-hub/building-on-0g/agent-dna/overview">
+        <span className="dh-product-name">Agent DNA</span>
+        <span className="dh-product-text">Agents with an on-chain identity that sign their responses.</span>
+      </Link>
+    </div>
 
-    <Link to="/developer-hub/testnet/testnet-overview" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>Galileo Testnet</h3>
-        </div>
-        <p>Connect to the Galileo testnet, get test tokens and start building.</p>
-        <div className="card-footer">
-          <span className="card-link">Connect to Testnet →</span>
-        </div>
-      </div>
-    </Link>
+    <div className="dh-group">
+      <h3 className="dh-h3">0G Chain</h3>
+      <Link className="dh-product" to="/developer-hub/mainnet/mainnet-overview">
+        <span className="dh-product-name">Mainnet</span>
+        <span className="dh-product-text">Network details, RPC endpoints and contract addresses.</span>
+      </Link>
+      <Link className="dh-product" to="/developer-hub/testnet/testnet-overview">
+        <span className="dh-product-name">Testnet</span>
+        <span className="dh-product-text">Galileo network details and the faucet.</span>
+      </Link>
+      <Link className="dh-product" to="/developer-hub/building-on-0g/contracts-on-0g/precompiles/precompiles-overview">
+        <span className="dh-product-name">Precompiles</span>
+        <span className="dh-product-text">Built-in contracts available on 0G Chain.</span>
+      </Link>
+      <Link className="dh-product" to="/developer-hub/building-on-0g/contracts-on-0g/token-addresses">
+        <span className="dh-product-name">Token addresses</span>
+        <span className="dh-product-text">Official token contract addresses.</span>
+      </Link>
+    </div>
 
-    <Link to="/developer-hub/building-on-0g/storage/sdk" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>Storage SDKs</h3>
-        </div>
-        <p>Store and retrieve large datasets with the Go and TypeScript client libraries.</p>
-        <div className="card-footer">
-          <span className="card-link">View Docs →</span>
-        </div>
-      </div>
-    </Link>
+    <div className="dh-group">
+      <h3 className="dh-h3">Run a node</h3>
+      <Link className="dh-product" to="/run-a-node/validator-node">
+        <span className="dh-product-name">Validator node</span>
+        <span className="dh-product-text">Set up and operate a validator.</span>
+      </Link>
+      <Link className="dh-product" to="/run-a-node/storage-node">
+        <span className="dh-product-name">Storage node</span>
+        <span className="dh-product-text">Provide storage to the network.</span>
+      </Link>
+      <Link className="dh-product" to="/run-a-node/archival-node">
+        <span className="dh-product-name">Archival node</span>
+        <span className="dh-product-text">Keep full chain history.</span>
+      </Link>
+    </div>
 
-    <Link to="/run-a-node/overview" className="resource-card">
-      <div className="card-glow"></div>
-      <div className="card-content">
-        <div className="card-header">
-          <h3>Run a Node</h3>
-        </div>
-        <p>Operate a validator, storage or archival node and help secure the network.</p>
-        <div className="card-footer">
-          <span className="card-link">Node Guides →</span>
-        </div>
-      </div>
-    </Link>
+    <div className="dh-group">
+      <h3 className="dh-h3">Reference</h3>
+      <Link className="dh-product" to="/ai-context">
+        <span className="dh-product-name">AI coding context</span>
+        <span className="dh-product-text">Endpoints, SDKs and configs in one page for AI assistants.</span>
+      </Link>
+      <Link className="dh-product" to="/resources/whitepaper">
+        <span className="dh-product-name">Whitepaper</span>
+        <span className="dh-product-text">The technical design of the network.</span>
+      </Link>
+      <Link className="dh-product" to="/resources/security">
+        <span className="dh-product-name">Security</span>
+        <span className="dh-product-text">The security model and audit reports.</span>
+      </Link>
+      <Link className="dh-product" to="/resources/glossary">
+        <span className="dh-product-name">Glossary</span>
+        <span className="dh-product-text">Terms used across the docs.</span>
+      </Link>
+    </div>
+
   </div>
 </div>
 
-<div className="landing-cta">
-  <div className="cta-glow"></div>
-  <h2>Start Building</h2>
-  <p>Get an API key at pc.0g.ai, then send your first request with the Router quickstart.</p>
-  <div className="cta-buttons">
-    <Link className="button button--primary button--lg cta-primary-btn" to="/developer-hub/building-on-0g/compute-network/router/quickstart">
-      Router Quickstart
-    </Link>
-    <Link className="button button--outline button--primary button--lg cta-secondary-btn" to="/developer-hub/getting-started">
-      Build on 0G
-    </Link>
+<div className="dh-help">
+  <div>
+    <h2 className="dh-help-title">Looking for the AI products?</h2>
+    <p className="dh-help-text">Docs for the 0G Private API, the 0G App and 0GM models are on the 0G Labs docs site.</p>
+  </div>
+  <div className="dh-help-links">
+    <Link className="dh-btn dh-btn-secondary" href="https://docs.0g.ai">0G Labs docs</Link>
+    <Link className="dh-btn dh-btn-secondary" href="https://discord.gg/0glabs">Join Discord</Link>
   </div>
 </div>
-</div>
 
+</div>
 
 <style>{`
-  /* Hide sidebar toggle on mobile for landing page */
+  /* ---------- Docs home (scoped to .dh and the index page) ---------- */
+  .dh {
+    --dh-text: #0f0f14;
+    --dh-muted: #5c5c6b;
+    --dh-faint: #8a8a99;
+    --dh-border: #e7e7ee;
+    --dh-surface: #ffffff;
+    --dh-subtle: #f7f7fa;
+    --dh-accent: #9200e1;
+    --dh-accent-soft: rgba(146, 0, 225, 0.08);
+    --dh-shadow: 0 1px 2px rgba(15, 15, 20, 0.04), 0 8px 24px rgba(15, 15, 20, 0.06);
+    color: var(--dh-text);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.5rem 0 1rem;
+  }
+  [data-theme='dark'] .dh {
+    --dh-text: #f4f4f7;
+    --dh-muted: #a3a3b2;
+    --dh-faint: #7c7c8c;
+    --dh-border: rgba(255, 255, 255, 0.1);
+    --dh-surface: rgba(255, 255, 255, 0.03);
+    --dh-subtle: rgba(255, 255, 255, 0.04);
+    --dh-accent: #cb8aff;
+    --dh-accent-soft: rgba(203, 138, 255, 0.12);
+    --dh-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Page chrome: use the full width and drop the mobile sidebar toggle */
+  html.docs-doc-id-index main .container {
+    max-width: 1200px;
+  }
+  html.docs-doc-id-index .theme-doc-markdown {
+    max-width: 100%;
+  }
   @media screen and (max-width: 996px) {
-    .navbar__toggle {
+    html.docs-doc-id-index .navbar__toggle {
       display: none !important;
-      visibility: hidden !important;
     }
   }
 
-  /* Global font family for landing page */
-  .landing-page-custom,
-  .landing-page-custom * {
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  /* Global button styling for consistency */
-  .landing-page-custom .button {
-    border-radius: 12px;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  /* Hide sidebar on landing page */
-  .new-landing {
-    --doc-sidebar-width: 0 !important;
-  }
-  
-  /* Hide page title */
-  .landing-page-custom h1:first-child,
-  .landing-page-custom .theme-doc-markdown > h1:first-child,
-  .landing-page-custom header h1,
-  article > h1:first-child,
-  main h1:first-child:not(.hero-title),
-  .hide-title-wrapper ~ h1,
-  h1:has(+ .hide-title-wrapper),
-  .markdown > h1:first-child {
-    display: none !important;
-  }
-  
-  /* More aggressive title hiding */
-  .landing-page-custom .markdown > *:first-child:is(h1) {
-    display: none !important;
-  }
-  
-  /* Hero Section */
-  .landing-hero {
-    text-align: center;
-    padding: 6rem 2rem 4rem;
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    margin-top: -2rem;
-    margin-bottom: 3rem;
-    width: 100vw;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(180deg, 
-      rgba(146, 0, 225, 0.08) 0%, 
-      rgba(183, 95, 255, 0.05) 50%, 
-      transparent 100%);
-  }
-  
-  .landing-hero::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(ellipse at 20% 50%, rgba(146, 0, 225, 0.25) 0%, transparent 40%),
-                radial-gradient(ellipse at 80% 50%, rgba(227, 193, 255, 0.2) 0%, transparent 40%);
-    animation: float 20s ease-in-out infinite;
-  }
-  
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(30px, -30px) rotate(120deg); }
-    66% { transform: translate(-20px, 20px) rotate(240deg); }
-  }
-  
-  .hero-content {
-    position: relative;
-    z-index: 1;
-  }
-  
-  .hero-title {
-    font-size: 4rem;
-    font-weight: 400; /* Book weight */
-    margin-bottom: 1.5rem;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  
-  /* Light mode hero title */
-  [data-theme='light'] .hero-title {
-    color: #1A1A1F;
-  }
-  
-  /* Dark mode hero title */
-  [data-theme='dark'] .hero-title {
-    color: #F5F5F7;
-  }
-  
-  .gradient-text {
-    background: linear-gradient(135deg, #9200E1 0%, #B75FFF 50%, #CB8AFF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-purple{
-    color: #B75FFF;
-  }
-  
-  .hero-subtitle {
-    font-size: 1.25rem;
-    color: var(--ifm-color-secondary-darkest);
-    max-width: 800px;
-    margin: 0 auto 2.5rem;
-    line-height: 1.6;
-    opacity: 0.9;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  .hero-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  
-  .hero-primary-btn,
-  .hero-secondary-btn,
-  .cta-primary-btn,
-  .cta-secondary-btn {
-    line-height: 1.2;
-    display: inline-flex;
-    align-items: center;
-  }
-  
-  .hero-primary-btn p,
-  .hero-secondary-btn p,
-  .cta-primary-btn p,
-  .cta-secondary-btn p,
-  .button p {
-    margin: 0 !important;
-  }
-  
-  /* Primary Button - Black with rounded corners */
-  .hero-primary-btn {
-    background: #1A1A1F;
-    border: none;
-    font-weight: 400; /* Book weight */
-    padding: 0.875rem 2rem;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    color: #FFFFFF !important;
-    box-shadow: 0 4px 14px rgba(26, 26, 31, 0.25);
-  }
-  
-  .hero-primary-btn:hover {
-    background: #2A2A2F;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(26, 26, 31, 0.35);
-    text-decoration: none;
-    color: #FFFFFF !important;
-  }
-  
-  /* Secondary Button Base - Soft purple/gray with rounded corners */
-  .hero-secondary-btn {
-    font-weight: 400; /* Book weight */
-    padding: 0.875rem 2rem;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
-  }
-  
-  .hero-secondary-btn:hover {
-    transform: translateY(-2px);
+  .dh a,
+  .dh a:hover {
     text-decoration: none;
   }
-  
-  /* Light mode secondary button - Gray */
-  [data-theme='light'] .hero-secondary-btn {
-    background: #F5F5F7;
-    color: #5A5A6E !important;
-    border-color: #E8E8F0;
-  }
-  
-  [data-theme='light'] .hero-secondary-btn:hover {
-    background: #EAEAEC;
-    color: #3A3A4A !important;
-    border-color: #D0D0D5;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Dark mode secondary button - Soft purple */
-  [data-theme='dark'] .hero-secondary-btn {
-    background: rgba(183, 95, 255, 0.12);
-    color: #E3C1FF !important;
-    border-color: rgba(183, 95, 255, 0.3);
-  }
-  
-  [data-theme='dark'] .hero-secondary-btn:hover {
-    background: rgba(183, 95, 255, 0.2);
-    color: #FFFFFF !important;
-    border-color: rgba(183, 95, 255, 0.5);
-    box-shadow: 0 4px 14px rgba(183, 95, 255, 0.25);
-  }
-  
-  /* Container adjustments */
-  .landing-page-custom .theme-doc-markdown {
-    max-width: 100%;
-  }
-  
-  .landing-page-custom .container {
-    max-width: 100%;
-    padding: 0;
-  }
-  
-  .landing-page-custom article {
-    padding: 0;
-  }
-  
-  /* Developer Section */
-  .landing-section {
-    margin: 2rem auto 4rem;
-    max-width: 1200px;
-    padding: 0 2rem;
-  }
-  
-  .section-title {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    font-weight: 400; /* Book weight */
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  .section-subtitle {
-    text-align: center;
-    color: var(--ifm-color-secondary-darkest);
-    margin-bottom: 3rem;
-    font-size: 1.1rem;
-    opacity: 0.9;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  .resource-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 1.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .resource-card {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), 
-                box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    will-change: transform;
-    transform: translateZ(0); /* Force GPU acceleration */
-    backface-visibility: hidden; /* Prevent flickering */
-  }
-  
-  .card-glow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(183, 95, 255, 0.15) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-    will-change: opacity;
-  }
-  
-  .resource-card:hover .card-glow {
-    opacity: 1;
-  }
-  
-  .resource-card:hover {
-    transform: translate3d(0, -4px, 0); /* Use 3D transform for GPU */
-    text-decoration: none;
-  }
-  
-  .resource-card * {
-    text-decoration: none !important;
-  }
-  
-  .card-content {
-    position: relative;
-    padding: 2rem;
-    z-index: 1;
-  }
-  
-  .card-header {
-    margin-bottom: 1rem;
-  }
-  
-  .card-header h3 {
+  .dh p {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 400; /* Book weight */
-    color: var(--ifm-heading-color);
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
   }
-  
-  .resource-card p {
-    color: var(--ifm-color-secondary-darkest);
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-    opacity: 0.9;
-    min-height: 3.2em;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
+
+  /* ---------- Hero ---------- */
+  .dh-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 3rem;
+    align-items: center;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--dh-border);
   }
-  
-  .card-footer {
-    margin-top: auto;
-  }
-  
-  .card-link {
-    color: #B75FFF;
+  .dh-eyebrow {
+    font-size: 0.8rem;
     font-weight: 600;
-    font-size: 0.875rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.75px;
+    color: var(--dh-accent);
+    margin-bottom: 0.75rem !important;
+  }
+  .dh-title {
+    font-size: 2.75rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--dh-text);
+    margin: 0 0 1rem;
+  }
+  .dh-lead {
+    font-size: 1.3rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--dh-text);
+    margin-bottom: 0.6rem !important;
+  }
+  .dh-sub {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--dh-muted);
+    max-width: 30rem;
+  }
+  .dh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .dh-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    transition: gap 0.3s ease;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
+    gap: 0.4rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 8px;
+    font-size: 0.925rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  
-  .resource-card:hover .card-link {
-    gap: 0.5rem;
+  .dh-btn svg {
+    opacity: 0.7;
   }
-  
-  /* Social Proof Section */
-  .social-proof-section {
-    padding: 6rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+  .dh-btn-primary {
+    background: #9200e1;
+    color: #ffffff !important;
   }
-  
-  .social-proof-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, 
-      transparent 0%, 
-      rgba(183, 95, 255, 0.3) 50%, 
-      transparent 100%);
+  .dh-btn-primary:hover {
+    background: #7a00c1;
   }
-  
-  .stats-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4rem;
-    max-width: 800px;
-    margin: 0 auto;
+  .dh-btn-secondary {
+    background: var(--dh-surface);
+    border-color: var(--dh-border);
+    color: var(--dh-text) !important;
   }
-  
-  .stat-item {
-    flex: 1;
-    text-align: center;
+  .dh-btn-secondary:hover {
+    border-color: var(--dh-accent);
+    color: var(--dh-accent) !important;
   }
-  
-  .stat-number {
-    font-size: 3.5rem;
-    font-weight: 400; /* Book weight */
-    background: linear-gradient(135deg, #9200E1 0%, #B75FFF 50%, #CB8AFF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  /* Fade in animation for stats */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  /* Initial state - hidden */
-  .stat-item {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-  }
-  
-  /* Visible state - animated in */
-  .stat-item.animate {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  /* Stagger the animations */
-  .stat-item:nth-child(1) {
-    transition-delay: 0.2s;
-  }
-  
-  .stat-item:nth-child(3) {
-    transition-delay: 0.4s;
-  }
-  
-  .stat-item:nth-child(5) {
-    transition-delay: 0.6s;
-  }
-  
-  .stat-label {
-    font-size: 1.125rem;
-    color: var(--ifm-color-secondary-darkest);
-    opacity: 0.8;
-    font-weight: 400; /* Book weight */
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  .stat-divider {
-    width: 1px;
-    height: 60px;
-    background: linear-gradient(180deg, 
-      transparent 0%, 
-      rgba(183, 95, 255, 0.3) 50%, 
-      transparent 100%);
-  }
-  
-  /* Light mode adjustments */
-  [data-theme='light'] .stat-label {
-    color: #5A5A6E;
-  }
-  
-  /* Dark mode adjustments */
-  [data-theme='dark'] .stat-label {
-    color: #C0B8D0;
-  }
-  
-  /* Responsive stats */
-  @media (max-width: 768px) {
-    .stats-container {
-      flex-direction: column;
-      gap: 2rem;
-    }
-    
-    .stat-divider {
-      width: 60px;
-      height: 1px;
-    }
-    
-    .stat-number {
-      font-size: 2.5rem;
-    }
-  }
-  
-  /* CTA Section */
-  .landing-cta {
-    text-align: center;
-    padding: 4rem 3rem;
-    margin: 6rem auto 2rem;
-    max-width: 1200px;
-    position: relative;
-    border-radius: 16px;
-    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), 
-                box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .cta-glow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(183, 95, 255, 0.15) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-    border-radius: 16px;
-  }
-  
-  .landing-cta:hover .cta-glow {
-    opacity: 1;
-  }
-  
-  .landing-cta:hover {
-    transform: translate3d(0, -4px, 0);
-  }
-  
-  .landing-cta h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    position: relative;
-    z-index: 2;
-    color: var(--ifm-heading-color);
-    font-weight: 400; /* Book weight */
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  .landing-cta > p {
-    font-size: 1.25rem;
-    margin-bottom: 2rem;
-    position: relative;
-    z-index: 2;
-    font-family: 'Regola Pro', system-ui, -apple-system, sans-serif;
-  }
-  
-  /* CTA text colors for purple background */
-  [data-theme='light'] .landing-cta > p,
-  [data-theme='dark'] .landing-cta > p {
-    color: #4A4A5A;
-    opacity: 0.95;
-  }
-  
-  /* CTA heading colors for purple background */
-  [data-theme='light'] .landing-cta h2,
-  [data-theme='dark'] .landing-cta h2 {
-    color: #2A2A3A;
-  }
-  
-  /* Ensure button text is not affected */
-  .landing-cta .button p {
-    color: inherit !important;
-    opacity: 1 !important;
-  }
-  
-  .cta-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    position: relative;
-    z-index: 2;
-  }
-  
-  /* CTA Primary Button - Black with rounded corners */
-  .cta-primary-btn {
-    background: #1A1A1F;
-    border: none;
-    font-weight: 400; /* Book weight */
-    padding: 0.875rem 2.5rem;
-    border-radius: 12px;
-    color: #FFFFFF !important;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 14px rgba(26, 26, 31, 0.25);
-  }
-  
-  .cta-primary-btn:hover {
-    background: #2A2A2F;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(26, 26, 31, 0.35);
-    text-decoration: none;
-    color: #FFFFFF !important;
-  }
-  
-  /* CTA Secondary Button Base - Matching hero secondary */
-  .cta-secondary-btn {
-    font-weight: 400; /* Book weight */
-    padding: 0.875rem 2.5rem;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
-  }
-  
-  .cta-secondary-btn:hover {
-    transform: translateY(-2px);
-    text-decoration: none;
-  }
-  
-  /* CTA Secondary Button - Light Mode (Gray) */
-  [data-theme='light'] .cta-secondary-btn {
-    background: #F5F5F7;
-    color: #5A5A6E !important;
-    border-color: #E8E8F0;
-  }
-  
-  [data-theme='light'] .cta-secondary-btn:hover {
-    background: #EAEAEC;
-    color: #3A3A4A !important;
-    border-color: #D0D0D5;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* CTA Secondary Button - Dark Mode (Soft purple) */
-  [data-theme='dark'] .cta-secondary-btn {
-    background: rgba(183, 95, 255, 0.12);
-    color: #E3C1FF !important;
-    border-color: rgba(183, 95, 255, 0.3);
-  }
-  
-  [data-theme='dark'] .cta-secondary-btn:hover {
-    background: rgba(183, 95, 255, 0.2);
-    color: #FFFFFF !important;
-    border-color: rgba(183, 95, 255, 0.5);
-    box-shadow: 0 4px 14px rgba(183, 95, 255, 0.25);
-  }
-  
-  /* Override any inherited styles - Force button colors */
-  .landing-page-custom .button {
-    --ifm-link-color: currentColor !important;
-    --ifm-link-hover-color: currentColor !important;
-  }
-  
-  /* Force primary button colors (black) */
-  .hero-primary-btn,
-  .hero-primary-btn:visited,
-  .hero-primary-btn:active,
-  .hero-primary-btn:focus,
-  .cta-primary-btn,
-  .cta-primary-btn:visited,
-  .cta-primary-btn:active,
-  .cta-primary-btn:focus {
-    color: #FFFFFF !important;
-    background:rgb(46, 46, 47) !important;
-  }
-  
-  .hero-primary-btn:hover,
-  .cta-primary-btn:hover {
-    color: #FFFFFF !important;
-    background: #2A2A2F !important;
-  }
-  
-  /* Force secondary button colors */
-  [data-theme='light'] .hero-secondary-btn,
-  [data-theme='light'] .hero-secondary-btn:visited,
-  [data-theme='light'] .hero-secondary-btn:active,
-  [data-theme='light'] .hero-secondary-btn:focus,
-  [data-theme='light'] .cta-secondary-btn,
-  [data-theme='light'] .cta-secondary-btn:visited,
-  [data-theme='light'] .cta-secondary-btn:active,
-  [data-theme='light'] .cta-secondary-btn:focus {
-    color: #5A5A6E !important;
-  }
-  
-  [data-theme='light'] .hero-secondary-btn:hover,
-  [data-theme='light'] .cta-secondary-btn:hover {
-    color: #3A3A4A !important;
-  }
-  
-  [data-theme='dark'] .hero-secondary-btn,
-  [data-theme='dark'] .hero-secondary-btn:visited,
-  [data-theme='dark'] .hero-secondary-btn:active,
-  [data-theme='dark'] .hero-secondary-btn:focus,
-  [data-theme='dark'] .cta-secondary-btn,
-  [data-theme='dark'] .cta-secondary-btn:visited,
-  [data-theme='dark'] .cta-secondary-btn:active,
-  [data-theme='dark'] .cta-secondary-btn:focus {
-    color: #E3C1FF !important;
-  }
-  
-  [data-theme='dark'] .hero-secondary-btn:hover,
-  [data-theme='dark'] .cta-secondary-btn:hover {
-    color: #FFFFFF !important;
-  }
-  
-  /* Light mode card styles - optimized without glassmorphism */
-  [data-theme='light'] .resource-card {
-    background: #FFFFFF;
-    border: 1px solid #E8E8F0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  }
-  
-  [data-theme='light'] .resource-card:hover {
-    border-color: #B75FFF;
-    box-shadow: 0 8px 24px rgba(146, 0, 225, 0.12);
-  }
-  
-  [data-theme='light'] .card-glow {
-    display: none; /* Disable glow in light mode for performance */
-  }
-  
-  /* Dark mode - optimized without backdrop-filter */
-  [data-theme='dark'] .resource-card {
-    background: rgba(30, 30, 35, 0.6);
-    border: 1px solid rgba(183, 95, 255, 0.15);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-                box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-                background-color 0.15s ease,
-                border-color 0.15s ease;
-  }
-  
-  [data-theme='dark'] .resource-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, 
-      rgba(183, 95, 255, 0.08) 0%, 
-      transparent 60%);
-    opacity: 0;
-    transition: opacity 0.15s ease;
-    pointer-events: none;
-  }
-  
-  [data-theme='dark'] .resource-card:hover {
-    background: rgba(40, 40, 45, 0.7);
-    border-color: rgba(183, 95, 255, 0.4);
-    box-shadow: 0 8px 24px rgba(146, 0, 225, 0.2);
-  }
-  
-  [data-theme='dark'] .resource-card:hover::before {
-    opacity: 1;
-  }
-  
-  /* Light mode CTA styling with solid purple background */
-  [data-theme='light'] .landing-cta {
-    background: #DDC2FB;
-    border: 1px solid rgba(183, 95, 255, 0.3);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  }
-  
 
-  
-  [data-theme='light'] .landing-cta .cta-glow {
-    display: none; /* Disable glow in light mode for consistency */
+  /* ---------- Code panel ---------- */
+  .dh-code {
+    border: 1px solid var(--dh-border);
+    border-radius: 12px;
+    background: var(--dh-surface);
+    box-shadow: var(--dh-shadow);
+    overflow: hidden;
+    min-width: 0;
   }
-  
-  /* Dark mode CTA styling with solid purple background */
-  [data-theme='dark'] .landing-cta {
-    background: #DDC2FB;
-    border: 1px solid rgba(183, 95, 255, 0.3);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  .dh-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--dh-border);
+    background: var(--dh-subtle);
   }
-  
-  /* Hover effects for both themes with purple background */
-  [data-theme='light'] .landing-cta:hover,
-  [data-theme='dark'] .landing-cta:hover {
-    background: #D4B8F8; /* Slightly darker purple on hover */
-    border-color: rgba(183, 95, 255, 0.5);
-    box-shadow: 0 8px 24px rgba(146, 0, 225, 0.15);
+  .dh-code-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dh-text);
   }
-  
-  /* Responsive design */
+  .dh-code-endpoint {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--dh-faint);
+  }
+  .dh-code .tabs-container {
+    margin: 0;
+  }
+  .dh-code .tabs {
+    padding: 0 0.5rem;
+    border-bottom: 1px solid var(--dh-border);
+    margin: 0;
+  }
+  .dh-code .tabs__item {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--dh-muted);
+    border-radius: 0;
+    border-bottom-width: 2px;
+  }
+  .dh-code .tabs__item:hover {
+    background: transparent;
+    color: var(--dh-text);
+  }
+  .dh-code .tabs__item--active {
+    color: var(--dh-accent);
+    border-bottom-color: var(--dh-accent);
+  }
+  .dh-code .margin-top--md {
+    margin-top: 0 !important;
+  }
+  .dh-code .theme-code-block {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: 0;
+  }
+  .dh-code pre {
+    border-radius: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    min-height: 15.5rem;
+  }
+
+  /* ---------- Sections ---------- */
+  .dh-section {
+    padding: 3rem 0 0;
+  }
+  .dh-h2 {
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--dh-text);
+    margin: 0 0 1.25rem;
+  }
+  .dh-h3 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--dh-faint);
+    margin: 0 0 0.6rem;
+  }
+
+  /* ---------- Start here ---------- */
+  .dh-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .dh-step {
+    display: flex;
+    gap: 0.9rem;
+    padding: 1.15rem 1.2rem;
+    border: 1px solid var(--dh-border);
+    border-radius: 12px;
+    background: var(--dh-surface);
+    color: var(--dh-text) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .dh-step:hover {
+    border-color: var(--dh-accent);
+    box-shadow: var(--dh-shadow);
+  }
+  .dh-step-num {
+    flex: 0 0 auto;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: var(--dh-accent);
+    background: var(--dh-accent-soft);
+  }
+  .dh-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .dh-step-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+  }
+  .dh-step-text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--dh-muted);
+  }
+
+  /* ---------- Popular guides ---------- */
+  .dh-guides {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 2.5rem;
+  }
+  .dh-guide-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .dh-guide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--dh-border);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--dh-text) !important;
+    transition: color 0.15s ease;
+  }
+  .dh-guide::after {
+    content: '→';
+    color: var(--dh-faint);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .dh-guide:hover {
+    color: var(--dh-accent) !important;
+  }
+  .dh-guide:hover::after {
+    color: var(--dh-accent);
+    transform: translateX(3px);
+  }
+
+  /* ---------- Browse by product ---------- */
+  .dh-products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .dh-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .dh-group .dh-h3 {
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--dh-border);
+    margin-bottom: 0.4rem;
+  }
+  .dh-product {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.6rem 0.65rem;
+    margin: 0 -0.65rem;
+    border-radius: 8px;
+    color: var(--dh-text) !important;
+    transition: background-color 0.15s ease;
+  }
+  .dh-product:hover {
+    background: var(--dh-subtle);
+  }
+  .dh-product-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.15s ease;
+  }
+  .dh-product:hover .dh-product-name {
+    color: var(--dh-accent);
+  }
+  .dh-product-text {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--dh-muted);
+  }
+
+  /* ---------- Help ---------- */
+  .dh-help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 3.5rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--dh-border);
+    border-radius: 12px;
+    background: var(--dh-subtle);
+  }
+  .dh-help-title {
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin: 0 0 0.25rem;
+    color: var(--dh-text);
+  }
+  .dh-help-text {
+    font-size: 0.9rem;
+    color: var(--dh-muted);
+  }
+  .dh-help-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .dh-products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 996px) {
-    .landing-hero {
-      padding: 4rem 1.5rem;
-      margin: -1.5rem -1.5rem 3rem -1.5rem;
+    .dh {
+      padding-top: 1.5rem;
     }
-    
-    .hero-title {
-      font-size: 3rem;
+    .dh-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      padding-bottom: 2.5rem;
     }
-    
-    .resource-grid {
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    .dh-title {
+      font-size: 2.2rem;
+    }
+    .dh-steps,
+    .dh-guides {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dh-guides {
+      gap: 1.75rem;
     }
   }
-  
-  @media (max-width: 768px) {
-    .hero-title {
-      font-size: 2.5rem;
+  @media (max-width: 600px) {
+    .dh-products {
+      grid-template-columns: minmax(0, 1fr);
     }
-    
-    .hero-subtitle {
+    .dh-title {
+      font-size: 1.9rem;
+    }
+    .dh-lead {
       font-size: 1.1rem;
-      padding: 0 1rem;
     }
-    
-    .section-title {
-      font-size: 2rem;
-      font-weight: 400; /* Book weight */
-    }
-    
-    .resource-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      padding: 0 1rem;
-    }
-    
-    .card-content {
-      padding: 1.5rem;
-    }
-    
-    .landing-cta {
-      margin: 4rem 1rem 2rem;
-      padding: 3rem 1.5rem;
-      border-radius: 16px;
-    }
-    
-    .hero-buttons {
-      flex-direction: column;
-      align-items: stretch;
-      width: 100%;
-      max-width: 280px;
-      margin: 0 auto;
-    }
-    
-    .hero-buttons .button {
-      width: 100%;
-      text-align: center;
-      justify-content: center;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
+    .dh-code-endpoint {
+      display: none;
     }
   }
-  
-  /* Monospace for technical elements */
-  .resource-card code {
-    font-family: 'Geist Mono', 'Consolas', monospace;
-  }
-`}</style> 
+`}</style>

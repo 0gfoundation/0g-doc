@@ -16,7 +16,7 @@ Run inference by connecting to individual 0G Compute providers via the `@0gfound
 :::tip Not sure which path to use?
 0G Compute offers **two ways** to run inference:
 
-- **[Router](./router/overview)** *(recommended for most applications)* — a single OpenAI-compatible API endpoint with one unified balance, automatic provider failover, and an API key. Use this if you're building a server-side app, agent, or prototype.
+- **[Router](https://docs.0g.ai/api/overview)** *(recommended for most applications)* — a single OpenAI-compatible API endpoint with one unified balance, automatic provider failover, and an API key. Use this if you're building a server-side app, agent, or prototype.
 - **Direct** *(this page)* — connect to individual providers, manage per-provider sub-accounts, and sign requests with your wallet. Use this for browser dApps with wallet signing or when you need direct on-chain control.
 
 Side-by-side comparison: [Router vs Direct](./router/comparison).
@@ -79,7 +79,7 @@ Each service declares one of two TEE verification modes:
 Two hosted entry points — both run the same Direct flow against the same per-provider sub-accounts:
 
 - **[https://compute-marketplace.0g.ai/inference](https://compute-marketplace.0g.ai/inference)** — the original Marketplace UI
-- **[https://pc.0g.ai](https://pc.0g.ai)** with the top-right toggle set to **Advanced** — the same flow embedded in the new pc.0g.ai UI (the default "Router" mode on pc.0g.ai is a different, newer system — see the [Router docs](./router/overview))
+- **[https://pc.0g.ai](https://pc.0g.ai)** with the top-right toggle set to **Advanced** — the same flow embedded in the new pc.0g.ai UI (the default "Router" mode on pc.0g.ai is a different, newer system — see the [Router docs](https://docs.0g.ai/api/overview))
 
 ### Option 2: Run Locally
 
@@ -916,7 +916,7 @@ if (chatID) {
 
 This behavior is visible in the Web UI (provider sub-account balances), CLI (`get-account`), and SDK (`getAccount()`).
 
-**This applies only to the Direct flow.** The [Router](./router/overview) uses a different billing path with a single unified balance — there are no per-provider sub-accounts and no delayed batch settlement visible to callers.
+**This applies only to the Direct flow.** The [Router](https://docs.0g.ai/api/overview) uses a different billing path with a single unified balance — there are no per-provider sub-accounts and no delayed batch settlement visible to callers.
 :::
 
 ## Rate Limits

@@ -29,9 +29,9 @@ Using AI today usually means sending your data to a provider and trusting what c
 
 | Product | What it is | Where |
 |---|---|---|
-| **0G Private API** | One API for 100+ models: Claude, GPT, open-weight models and 0G's own. OpenAI-compatible, with a trust mode per key or per request. | [pc.0g.ai](https://pc.0g.ai) · [Docs](/developer-hub/building-on-0g/compute-network/router/overview) |
+| **0G Private API** | One API for 100+ models: Claude, GPT, open-weight models and 0G's own. OpenAI-compatible, with a trust mode per key or per request. | [pc.0g.ai](https://pc.0g.ai) · [Docs](https://docs.0g.ai/api/overview) |
 | **0G App** | Private chat, a no-code app builder (Zero Studio) and a prompt enhancer. | [app.0g.ai](https://app.0g.ai) |
-| **0GM** | 0G's own model family, including 0GM-1.0-35B-A3B. | [Models](/developer-hub/building-on-0g/compute-network/router/models) |
+| **0GM** | 0G's own model family, including 0GM-1.0-35B-A3B. | [Models](https://docs.0g.ai/api/models) |
 | **iAI** | A token that earns daily credits for the Private API and the 0G App when staked. Issued by Upsteak. | [iai.finance](https://iai.finance) |
 
 ## How private inference works
@@ -42,7 +42,7 @@ Every request to the Private API is routed by a **trust mode**:
 - **Verified**: an attested gateway proves which provider answered and that the reply was not modified.
 - **Standard**: the full model catalog, including third-party providers, with no attestation.
 
-The details are in [Trust modes](/developer-hub/building-on-0g/compute-network/router/routing#trust-modes) and [Data Privacy](/developer-hub/building-on-0g/compute-network/router/privacy).
+The details are in [Trust modes](https://docs.0g.ai/api/routing#trust-modes) and [Data Privacy](https://docs.0g.ai/api/privacy).
 
 ## The infrastructure underneath
 
@@ -82,7 +82,7 @@ Instead of sitting on one company's servers, files are stored by many independen
 
 ## Where to go next
 
-**To call models** → [Router quickstart](/developer-hub/building-on-0g/compute-network/router/quickstart)
+**To call models** → [Router quickstart](https://docs.0g.ai/quickstart)
 **To learn the concepts** → [Concepts](/concepts/chain)
 **To build on the chain or storage** → [Build on 0G](/developer-hub/getting-started)
 **To operate infrastructure** → [Run a Node](/run-a-node/overview)

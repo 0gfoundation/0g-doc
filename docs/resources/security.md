@@ -19,7 +19,7 @@ Private inference on 0G rests on hardware isolation, not on trusting an operator
 - **End-to-end encryption.** For models that run in Private mode, the prompt is encrypted on the client and opened only inside the enclave. This is served on the main endpoint, `router-api.0g.ai`.
 - **Zero data retention.** The Router never writes prompts or completions to storage. Only billing metadata is kept.
 
-Only part of the model catalog is TEE-attested. The catalog shows which models are, and a Private trust mode guarantees that a request reaches only those. Details: [Data Privacy](/developer-hub/building-on-0g/compute-network/router/privacy) and [Verifiable Execution](/developer-hub/building-on-0g/compute-network/router/features/verifiable-execution).
+Only part of the model catalog is TEE-attested. The catalog shows which models are, and a Private trust mode guarantees that a request reaches only those. Details: [Data Privacy](https://docs.0g.ai/api/privacy) and [Verifiable Execution](https://docs.0g.ai/api/verifiable-execution).
 
 ## Audits
 
