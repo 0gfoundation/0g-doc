@@ -211,6 +211,8 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Dark purple is the brand look, so it is the default for every visitor.
+    colorMode: { defaultMode: 'dark', respectPrefersColorScheme: false },
     metadata: [
       { name: 'twitter:site', content: '@0G_labs' },
       { name: 'twitter:creator', content: '@0G_labs' },
@@ -219,7 +221,7 @@ const config: Config = {
       { property: 'og:site_name', content: '0G Documentation' },
     ],
     navbar: {
-      title: 'Documentation',
+      title: 'Foundation',
       logo: {
         alt: '0G Logo',
         src: 'img/0G-Logo-Light.svg',

@@ -879,3 +879,75 @@ svg[class*='iconExternalLink'] {
   padding-top: 0.75rem;
   border-top: 1px solid var(--ifm-color-emphasis-200);
 }
+
+/* ------------------------------------------------------------------
+   0G Foundation theme. Colours follow the 0G Foundation website:
+   deep purple surfaces, violet accents, a salmon call-to-action.
+   Dark is the default mode (see colorMode in docusaurus.config.ts).
+   ------------------------------------------------------------------ */
+html:root {
+  --ifm-color-primary: #53389d;
+  --ifm-color-primary-dark: #4b328d;
+  --ifm-color-primary-darker: #472f85;
+  --ifm-color-primary-darkest: #3a276e;
+  --ifm-color-primary-light: #5d40ae;
+  --ifm-color-primary-lighter: #6446b6;
+  --ifm-color-primary-lightest: #7c61c6;
+  --brand-title: #53389d;
+}
+
+html[data-theme='dark'] {
+  --ifm-color-primary: #a480fd;
+  --ifm-color-primary-dark: #865cf6;
+  --ifm-color-primary-darker: #7a4df5;
+  --ifm-color-primary-darkest: #5a26f1;
+  --ifm-color-primary-light: #b99dfe;
+  --ifm-color-primary-lighter: #c6b0ff;
+  --ifm-color-primary-lightest: #e0d4ff;
+  --ifm-background-color: #0f091b;
+  --ifm-background-surface-color: #0d0919;
+  --ifm-navbar-background-color: #0d0919;
+  --ifm-footer-background-color: #0d0919;
+  --ifm-card-background-color: #170d26;
+  --ifm-font-color-base: #ddd3f7;
+  --ifm-heading-color: #ffffff;
+  --ifm-toc-border-color: #2c1d57;
+  --ifm-table-border-color: #2c1d57;
+  --ifm-table-stripe-background: rgba(134, 92, 246, 0.06);
+  --ifm-hr-background-color: #2c1d57;
+  --ifm-menu-color: #c6b0ff;
+  --ifm-menu-color-background-hover: rgba(134, 92, 246, 0.12);
+  --ifm-menu-color-background-active: rgba(134, 92, 246, 0.16);
+  --ifm-code-background: #1e1535;
+  --ifm-color-emphasis-200: #2c1d57;
+  --ifm-color-emphasis-300: #3a2a6b;
+  --brand-title: #865cf6;
+}
+
+.navbar__title {
+  color: var(--brand-title);
+}
+
+[data-theme='dark'] .navbar {
+  border-bottom: 1px solid #2c1d57;
+}
+
+.footer {
+  background-color: #0d0919;
+}
+
+.footer__bottom {
+  border-top-color: #2c1d57;
+}
+
+.header-cta-link,
+.header-cta-link:hover {
+  background: #eca1a1;
+  color: #1e1535 !important;
+  border-radius: 0;
+  box-shadow: -4px 4px 0 #a1408d;
+}
+
+.header-cta-link:hover {
+  background: #f3b4b0;
+}

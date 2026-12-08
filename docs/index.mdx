@@ -181,14 +181,14 @@ Faucet           https://faucet.0g.ai
 <style>{`
   /* ---------- Docs home (scoped to .dh and the index page) ---------- */
   .dh {
-    --dh-text: #0f0f14;
-    --dh-muted: #5c5c6b;
-    --dh-faint: #8a8a99;
-    --dh-border: #e7e7ee;
+    --dh-text: #14101f;
+    --dh-muted: #4d4763;
+    --dh-faint: #7c7e89;
+    --dh-border: #dcdfe4;
     --dh-surface: #ffffff;
-    --dh-subtle: #f7f7fa;
-    --dh-accent: #9200e1;
-    --dh-accent-soft: rgba(146, 0, 225, 0.08);
+    --dh-subtle: #f6f3fd;
+    --dh-accent: #53389d;
+    --dh-accent-soft: rgba(83, 56, 157, 0.08);
     --dh-shadow: 0 1px 2px rgba(15, 15, 20, 0.04), 0 8px 24px rgba(15, 15, 20, 0.06);
     color: var(--dh-text);
     max-width: 1120px;
@@ -196,14 +196,14 @@ Faucet           https://faucet.0g.ai
     padding: 2.5rem 0 1rem;
   }
   [data-theme='dark'] .dh {
-    --dh-text: #f4f4f7;
-    --dh-muted: #a3a3b2;
-    --dh-faint: #7c7c8c;
-    --dh-border: rgba(255, 255, 255, 0.1);
-    --dh-surface: rgba(255, 255, 255, 0.03);
-    --dh-subtle: rgba(255, 255, 255, 0.04);
-    --dh-accent: #cb8aff;
-    --dh-accent-soft: rgba(203, 138, 255, 0.12);
+    --dh-text: #ffffff;
+    --dh-muted: #c6b0ff;
+    --dh-faint: #8f80b8;
+    --dh-border: #2c1d57;
+    --dh-surface: #170d26;
+    --dh-subtle: #1e1535;
+    --dh-accent: #a480fd;
+    --dh-accent-soft: rgba(134, 92, 246, 0.16);
     --dh-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
   }
 
@@ -288,11 +288,19 @@ Faucet           https://faucet.0g.ai
     opacity: 0.7;
   }
   .dh-btn-primary {
-    background: #9200e1;
-    color: #ffffff !important;
+    background: #eca1a1;
+    color: #1e1535 !important;
+    border-radius: 0;
+    box-shadow: -5px 5px 0 #a1408d;
   }
   .dh-btn-primary:hover {
-    background: #7a00c1;
+    background: #f3b4b0;
+  }
+  [data-theme='dark'] .dh-title {
+    background: linear-gradient(90deg, #a480fd 0%, #f9aaa9 60%, #fac59b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .dh-btn-secondary {
     background: var(--dh-surface);
