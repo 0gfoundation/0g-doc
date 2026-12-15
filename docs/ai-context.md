@@ -335,7 +335,7 @@ Private, verifiable AI inference. Most developers use it through the **0G Privat
 **Key Facts**:
 - One API for 100+ models: Claude, GPT, open-weight models and 0G's own 0GM family. The live catalog is `GET https://router-api.0g.ai/v1/models` (no auth). Never hardcode the model list or prices; read them from this endpoint.
 - OpenAI-compatible (`/v1/chat/completions`). Anthropic Messages API (`/v1/messages`) for models whose `supported_formats` includes `anthropic`.
-- Pay per request, no subscriptions. Pay in USD by card (USD Mode, Stripe; no crypto wallet needed; $1 welcome credit on email binding) or with 0G tokens on-chain.
+- Pay per request, no subscriptions. Pay in USD by card (USD Mode, Stripe; no crypto wallet needed; a new account receives a welcome credit on first sign-in, and the dashboard shows the amount) or with 0G tokens on-chain.
 - Zero data retention: prompts and completions are never stored. Only billing metadata is kept.
 - Rate limits: paid tier 500 requests/min with no daily cap; free tier (credit-only accounts) 10 requests/min and 50 requests/day.
 - Service types in the catalog: chatbot, text-to-image, image-editing, video-generation, text-to-speech, speech-to-text, embedding.
