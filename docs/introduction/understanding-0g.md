@@ -91,6 +91,6 @@ Instead of sitting on one company's servers, files are stored by many independen
 
 - [Discord](https://discord.gg/0gLabs): get help and talk to builders
 - [X (Twitter)](https://x.com/0g_Labs): updates and announcements
-- [GitHub](https://github.com/0gfoundation/0g-doc): contribute to these docs
+- [GitHub](https://github.com/0gfoundation/0g-foundation-doc): contribute to these docs
 
 <LottieAnimation />

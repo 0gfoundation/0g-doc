@@ -15,4 +15,4 @@ Most of the officially endorsed 0G Docker implementations can be found under the
 
 Below is a list of community-maintained Docker images for 0G nodes. Please note that these images are not officially endorsed by 0G, and users should proceed with caution.
 
-No community images are listed at the moment. To propose one, open a pull request against the [documentation repository](https://github.com/0gfoundation/0g-doc).
+No community images are listed at the moment. To propose one, open a pull request against the [documentation repository](https://github.com/0gfoundation/0g-foundation-doc).

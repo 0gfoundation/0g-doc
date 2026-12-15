@@ -57,4 +57,4 @@ Open pull requests from a feature branch into `main`, one change per PR. CI buil
 
 - [Discord](https://discord.gg/0glabs)
 - [X](https://x.com/0g_Labs)
-- [GitHub issues](https://github.com/0gfoundation/0g-doc/issues) for documentation bugs and requests
+- [GitHub issues](https://github.com/0gfoundation/0g-foundation-doc/issues) for documentation bugs and requests
