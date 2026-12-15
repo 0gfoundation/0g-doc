@@ -9,7 +9,7 @@ on:
 
 jobs:
   submit:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – 0g-doc'
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – 0g-foundation-doc'
     runs-on: ubuntu-latest
     steps:
       - name: Submit sitemap URLs to IndexNow
