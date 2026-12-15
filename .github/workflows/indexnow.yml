@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Submit sitemap URLs to IndexNow
         env:
-          HOST: docs.0g.ai
+          HOST: docs.0gm.ai
           KEY: 87b4b8d2b1e19fbcd03a203c990ee6f3
         run: |
           set -euo pipefail

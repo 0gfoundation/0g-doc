@@ -119,7 +119,7 @@ jobs:
         if [ "$LLMS_LINKS" -lt 25 ]; then echo "::error::llms.txt has only $LLMS_LINKS links"; LLMS_FAIL=1; fi
         if [ "$LLMS_SOURCES" -ne $((LLMS_LINKS - 4)) ]; then echo "::error::llms-full.txt has $LLMS_SOURCES Source lines for $((LLMS_LINKS - 4)) pages"; LLMS_FAIL=1; fi
         while read -r url; do
-          path="${url#https://docs.0g.ai}"
+          path="${url#https://docs.0gm.ai}"
           code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000${path}")
           if [ "$code" != "200" ]; then echo "::error::llms.txt link $url -> $code"; LLMS_FAIL=1; fi
         done < <(grep -o 'https://docs\.0g\.ai[^) ,]*' build/llms.txt | grep -v '^https://docs\.0g\.ai$' | sort -u)
