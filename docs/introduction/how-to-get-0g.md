@@ -52,7 +52,7 @@ The most straightforward way to acquire $0G is through centralized exchanges. Af
 
 ## Buy on Fomo
 
-Buy the [official bridged $0G](#official-token-contracts) directly on [Fomo](https://fomo.family/coin?address=0x4b948d64de1f71fcd12fb586f4c776421a35b3ee&chainId=56&r=vargs_g&source=share_link).
+Buy the [official bridged $0G](#official-token-contracts) directly on [Fomo](https://fomo.family/coin?address=0x4b948d64de1f71fcd12fb586f4c776421a35b3ee&chainId=56).
 
 ## Bridge to 0G Chain
 

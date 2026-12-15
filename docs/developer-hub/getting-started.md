@@ -12,11 +12,11 @@ sidebar_position: 1
 Your AI application needs:
 
 - **Massive storage** for training data (TBs of datasets)
-- **GPU compute** for model inference ($10K+/month on centralized providers)
+- **Private, verifiable inference** for your models
 - **Decentralization** without sacrificing performance
 
-:::success Modular Infrastructure
-0G provides all of this in one integrated ecosystem - or use just the parts you need.
+:::success One stack
+0G provides all of this in one stack, or you can use only the parts you need.
 :::
 
 ## 0G Services
@@ -31,10 +31,10 @@ EVM-compatible blockchain optimized for AI
 
 ### 0G Compute
 
-Decentralized GPU marketplace for AI workloads
+Private, verifiable AI inference
 
 - [Overview & Architecture](/developer-hub/building-on-0g/compute-network/overview)
-- [Router API (recommended)](https://docs.0g.ai/api/overview)
+- [0G Private API (recommended)](https://docs.0g.ai/api/overview)
 - [Direct (SDK + per-provider accounts)](/developer-hub/building-on-0g/compute-network/direct)
 - [Become a Provider](/developer-hub/building-on-0g/compute-network/inference-provider)
 
