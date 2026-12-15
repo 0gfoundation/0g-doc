@@ -5,4 +5,4 @@ Allow: /
 Disallow: /search
 Allow: /search-index.json
 
-Sitemap: https://docs.0gm.ai/sitemap.xml
+Sitemap: https://docs.0gfoundation.ai/sitemap.xml

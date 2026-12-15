@@ -29,7 +29,7 @@ body:
     attributes:
       label: Page URL
       description: Which page needs improvement?
-      placeholder: https://docs.0gm.ai/...
+      placeholder: https://docs.0gfoundation.ai/...
     validations:
       required: true
 

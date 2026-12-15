@@ -7,7 +7,7 @@ description: "Comprehensive 0G infrastructure context for AI coding assistants, 
 
 # AI Coding Context
 
-This page provides comprehensive context about 0G infrastructure to help AI coding assistants help developers build on 0G. All information is extracted from the official documentation at https://docs.0gm.ai.
+This page provides comprehensive context about 0G infrastructure to help AI coding assistants help developers build on 0G. All information is extracted from the official documentation at https://docs.0gfoundation.ai.
 
 ## Network Configurations
 
@@ -27,7 +27,7 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 | **Storage Indexer** | https://indexer-storage-testnet-turbo.0g.ai (API base URL; root `/` may return 404) |
 | **Storage Start Block** | 1 |
 
-**Documentation**: [https://docs.0gm.ai/developer-hub/testnet/testnet-overview](https://docs.0gm.ai/developer-hub/testnet/testnet-overview)
+**Documentation**: [https://docs.0gfoundation.ai/developer-hub/testnet/testnet-overview](https://docs.0gfoundation.ai/developer-hub/testnet/testnet-overview)
 
 **Third-Party RPCs (Recommended for Production)**:
 - QuickNode: https://www.quicknode.com/chains/0g
@@ -49,7 +49,7 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 | **Block Explorer** | https://chainscan.0g.ai |
 | **Storage Start Block** | 2387557 |
 
-**Documentation**: [https://docs.0gm.ai/developer-hub/mainnet/mainnet-overview](https://docs.0gm.ai/developer-hub/mainnet/mainnet-overview)
+**Documentation**: [https://docs.0gfoundation.ai/developer-hub/mainnet/mainnet-overview](https://docs.0gfoundation.ai/developer-hub/mainnet/mainnet-overview)
 
 **Third-Party RPCs (Recommended for Production)**:
 - QuickNode: https://www.quicknode.com/chains/0g
@@ -88,7 +88,7 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 
 ### $0G Token Contracts
 
-$0G is the **native gas token** on 0G Mainnet (no contract address). Official token contract representations (full page: https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses):
+$0G is the **native gas token** on 0G Mainnet (no contract address). Official token contract representations (full page: https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses):
 
 | Network (chain ID) | Token | Address |
 |--------------------|-------|---------|
@@ -109,17 +109,17 @@ All EVM tokens use 18 decimals; the Solana mint uses 9. The bridged 0G token sha
 
 | Product | What it is | Where |
 |---------|-----------|-------|
-| **0G Private API** (0G PC, the Router) | One API for 100+ models with Standard, Verified and Private trust modes | https://pc.0g.ai · API `https://router-api.0g.ai/v1` · Docs https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/overview |
+| **0G Private API** (0G PC, the Router) | One API for 100+ models with Standard, Verified and Private trust modes | https://pc.0g.ai · API `https://router-api.0g.ai/v1` · Docs https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/overview |
 | **0G App** | Private chat, a no-code app builder (Zero Studio) and a prompt enhancer | https://app.0g.ai · Docs https://docs.0g.ai/products/0g-app |
 | **0GM** | 0G's own model family | Docs https://docs.0g.ai/products/0gm |
-| **iAI** | Token issued by Upsteak; staked iAI unlocks daily compute credits for the Private API and the App | https://iai.finance · Docs https://docs.0gm.ai/products/iai |
+| **iAI** | Token issued by Upsteak; staked iAI unlocks daily compute credits for the Private API and the App | https://iai.finance · Docs https://docs.0gfoundation.ai/products/iai |
 
-**Retired, do not present as live**: the AI Alignment Node sale (closed January 2025), the fine-tuning service (discontinued November 2026), and 0G DA as a builder product. Their pages are under https://docs.0gm.ai/archive.
+**Retired, do not present as live**: the AI Alignment Node sale (closed January 2025), the fine-tuning service (discontinued November 2026), and 0G DA as a builder product. Their pages are under https://docs.0gfoundation.ai/archive.
 
 ## 0G Services Overview
 
 ### 0G Chain
-**Documentation**: [https://docs.0gm.ai/concepts/chain](https://docs.0gm.ai/concepts/chain)
+**Documentation**: [https://docs.0gfoundation.ai/concepts/chain](https://docs.0gfoundation.ai/concepts/chain)
 
 EVM chain secured by validators and staking, with full EVM compatibility.
 
@@ -190,10 +190,10 @@ function burn(address minter, uint256 amount) external;   // only callable by th
 ```
 
 **Documentation Links**:
-- Deploy Contracts: [https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts](https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
-- Precompiles: [https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/precompiles/overview](https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/precompiles/overview)
-- Staking: [https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/staking-interfaces](https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/staking-interfaces)
-- Validator Contracts: [https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/validator-contract-functions](https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/validator-contract-functions)
+- Deploy Contracts: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts](https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
+- Precompiles: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/precompiles/overview](https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/precompiles/overview)
+- Staking: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/staking-interfaces](https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/staking-interfaces)
+- Validator Contracts: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/validator-contract-functions](https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/validator-contract-functions)
 
 ### 0G Storage
 **Documentation**: [https://docs.0g.ai/products/storage](https://docs.0g.ai/products/storage)
@@ -328,7 +328,7 @@ health endpoint and can return `404`; use an API route such as
 - TypeScript SDK: https://github.com/0gfoundation/0g-storage-ts-sdk
 
 ### 0G Compute
-**Documentation**: [https://docs.0gm.ai/concepts/compute](https://docs.0gm.ai/concepts/compute)
+**Documentation**: [https://docs.0gfoundation.ai/concepts/compute](https://docs.0gfoundation.ai/concepts/compute)
 
 Private, verifiable AI inference. Most developers use it through the **0G Private API** (also called 0G PC or the Router).
 
@@ -419,23 +419,23 @@ client = OpenAI(
 )
 ```
 
-**Fine-tuning** was discontinued in November 2026. Do not generate fine-tuning code. To recover funds left in a fine-tuning sub-account, see https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/account-management
+**Fine-tuning** was discontinued in November 2026. Do not generate fine-tuning code. To recover funds left in a fine-tuning sub-account, see https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/account-management
 
 **Documentation Links**:
-- Overview: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/overview](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/overview)
+- Overview: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/overview](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/overview)
 - Router (recommended):
-  - Overview: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/overview](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/overview)
-  - Quickstart: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/quickstart](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/quickstart)
-  - Models: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/models](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/models)
-  - Chat Completions: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/features/chat-completions](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/features/chat-completions)
-  - Claude Code (Anthropic API): [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/clients/claude-code](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/clients/claude-code)
-  - Provider Routing: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/routing](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/routing)
-  - Deposits & Billing: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/account/deposits](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/account/deposits)
-  - Router vs Direct: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/comparison](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/router/comparison)
+  - Overview: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/overview](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/overview)
+  - Quickstart: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/quickstart](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/quickstart)
+  - Models: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/models](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/models)
+  - Chat Completions: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/features/chat-completions](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/features/chat-completions)
+  - Claude Code (Anthropic API): [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/clients/claude-code](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/clients/claude-code)
+  - Provider Routing: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/routing](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/routing)
+  - Deposits & Billing: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/account/deposits](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/account/deposits)
+  - Router vs Direct: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/comparison](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/router/comparison)
 - Direct (SDK):
-  - Inference: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/inference](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/inference)
-  - Account: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/account-management](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/account-management)
-- Provider Setup: [https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/inference-provider](https://docs.0gm.ai/developer-hub/building-on-0g/compute-network/inference-provider)
+  - Inference: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/inference](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/inference)
+  - Account: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/account-management](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/account-management)
+- Provider Setup: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/inference-provider](https://docs.0gfoundation.ai/developer-hub/building-on-0g/compute-network/inference-provider)
 
 ### Agent DNA (formerly Agentic ID / INFT)
 **Documentation**: [https://docs.0g.ai/products/agent-dna](https://docs.0g.ai/products/agent-dna)
@@ -518,7 +518,7 @@ forge create --rpc-url https://evmrpc.0g.ai \
   src/MyContract.sol:MyContract
 ```
 
-**Documentation**: [https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts](https://docs.0gm.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
+**Documentation**: [https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts](https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
 
 
 ## Starter Kits & Examples
@@ -712,14 +712,14 @@ await window.ethereum.request({
 ## Community & Support
 
 ### Official Links
-- **Documentation**: https://docs.0gm.ai
+- **Documentation**: https://docs.0gfoundation.ai
 - **Website**: https://0g.ai
 - **GitHub**: https://github.com/0gfoundation
 - **Discord**: https://discord.gg/0gLabs
 - **Twitter/X**: https://x.com/0g_Labs
 
 ### Getting Help
-- Documentation: [https://docs.0gm.ai/developer-hub/getting-started](https://docs.0gm.ai/developer-hub/getting-started)
+- Documentation: [https://docs.0gfoundation.ai/developer-hub/getting-started](https://docs.0gfoundation.ai/developer-hub/getting-started)
 - Discord Developer Channel: https://discord.gg/0gLabs
 - GitHub Issues: Create issues in respective repositories
 
@@ -729,21 +729,21 @@ await window.ethereum.request({
 
 **Positioning**: 0G is the frontier superintelligence lab solving AI privacy, safety, verifiability, and sovereignty.
 
-**Documentation**: [https://docs.0gm.ai/introduction/vision-mission](https://docs.0gm.ai/introduction/vision-mission)
+**Documentation**: [https://docs.0gfoundation.ai/introduction/vision-mission](https://docs.0gfoundation.ai/introduction/vision-mission)
 
 ---
 
 ## Additional Resources
 
 ### Security
-**Documentation**: [https://docs.0gm.ai/resources/security](https://docs.0gm.ai/resources/security)
+**Documentation**: [https://docs.0gfoundation.ai/resources/security](https://docs.0gfoundation.ai/resources/security)
 
 ### Contributing
-**Documentation**: [https://docs.0gm.ai/resources/how-to-contribute](https://docs.0gm.ai/resources/how-to-contribute)
+**Documentation**: [https://docs.0gfoundation.ai/resources/how-to-contribute](https://docs.0gfoundation.ai/resources/how-to-contribute)
 
 ### Glossary
-**Documentation**: [https://docs.0gm.ai/resources/glossary](https://docs.0gm.ai/resources/glossary)
+**Documentation**: [https://docs.0gfoundation.ai/resources/glossary](https://docs.0gfoundation.ai/resources/glossary)
 
 ---
 
-*Last verified: 2026-11-28 (see the ai-context-review workflow for automated drift checks). This context page gives AI coding assistants comprehensive information about 0G infrastructure. All information is sourced from official documentation at https://docs.0gm.ai.*
+*Last verified: 2026-11-28 (see the ai-context-review workflow for automated drift checks). This context page gives AI coding assistants comprehensive information about 0G infrastructure. All information is sourced from official documentation at https://docs.0gfoundation.ai.*
