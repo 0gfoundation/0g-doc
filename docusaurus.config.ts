@@ -224,8 +224,8 @@ const config: Config = {
       title: 'Foundation',
       logo: {
         alt: '0G Logo',
-        src: 'img/0G-Logo-Light.svg',
-        srcDark: 'img/0G-Logo-Dark.svg',
+        src: 'img/0G-Foundation-Logo-Light.svg',
+        srcDark: 'img/0G-Foundation-Logo-Dark.svg',
       },
       items: [
         // Second-row tabs. Each one opens its own sidebar (see sidebars.ts).
