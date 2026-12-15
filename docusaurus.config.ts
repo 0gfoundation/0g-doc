@@ -211,8 +211,8 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Dark purple is the brand look, so it is the default for every visitor.
-    colorMode: { defaultMode: 'dark', respectPrefersColorScheme: false },
+    // Light is the default for every visitor; dark stays available from the header switch.
+    colorMode: { defaultMode: 'light', respectPrefersColorScheme: false },
     metadata: [
       { name: 'twitter:site', content: '@0G_labs' },
       { name: 'twitter:creator', content: '@0G_labs' },
