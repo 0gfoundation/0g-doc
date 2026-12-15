@@ -885,7 +885,7 @@ svg[class*='iconExternalLink'] {
    deep purple surfaces, violet accents, a salmon call-to-action.
    Dark is the default mode (see colorMode in docusaurus.config.ts).
    ------------------------------------------------------------------ */
-html:root {
+html[data-theme='light'] {
   --ifm-color-primary: #53389d;
   --ifm-color-primary-dark: #4b328d;
   --ifm-color-primary-darker: #472f85;
