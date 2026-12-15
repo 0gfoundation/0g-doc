@@ -196,7 +196,7 @@ function burn(address minter, uint256 amount) external;   // only callable by th
 - Validator Contracts: [https://docs.0g.ai/developer-hub/building-on-0g/contracts-on-0g/validator-contract-functions](https://docs.0g.ai/developer-hub/building-on-0g/contracts-on-0g/validator-contract-functions)
 
 ### 0G Storage
-**Documentation**: [https://docs.0g.ai/concepts/storage](https://docs.0g.ai/concepts/storage)
+**Documentation**: [https://docs.0g.ai/products/storage](https://docs.0g.ai/products/storage)
 
 Decentralized storage offering 95% lower costs than AWS with instant retrieval.
 
@@ -318,8 +318,8 @@ health endpoint and can return `404`; use an API route such as
 `/file/info/{cid}` when checking indexer availability.
 
 **Documentation Links**:
-- SDK Guide: [https://docs.0g.ai/developer-hub/building-on-0g/storage/sdk](https://docs.0g.ai/developer-hub/building-on-0g/storage/sdk)
-- CLI Guide: [https://docs.0g.ai/developer-hub/building-on-0g/storage/storage-cli](https://docs.0g.ai/developer-hub/building-on-0g/storage/storage-cli)
+- SDK Guide: [https://docs.0g.ai/products/storage/sdk](https://docs.0g.ai/products/storage/sdk)
+- CLI Guide: [https://docs.0g.ai/products/storage/cli](https://docs.0g.ai/products/storage/cli)
 
 **GitHub Repositories**:
 - Storage Node: https://github.com/0gfoundation/0g-storage-node
@@ -438,7 +438,7 @@ client = OpenAI(
 - Provider Setup: [https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference-provider](https://docs.0g.ai/developer-hub/building-on-0g/compute-network/inference-provider)
 
 ### Agent DNA (formerly Agentic ID / INFT)
-**Documentation**: [https://docs.0g.ai/concepts/agent-dna](https://docs.0g.ai/concepts/agent-dna)
+**Documentation**: [https://docs.0g.ai/products/agent-dna](https://docs.0g.ai/products/agent-dna)
 
 **0G Agent DNA** is ERC-7857 plus the sealed sandbox, with an automatic ERC-8004 listing: an AI agent with an on-chain identity that runs inside a TEE (Intel TDX) and signs its responses. "Agentic ID" now names only the ERC-7857 token inside it. The system is TEE-based. Live on 0G mainnet and Galileo testnet; CLI and SDK 0.5.3 as of 2026-12-05.
 
@@ -469,12 +469,12 @@ const ag = await AgentDNA.fromAttestor('https://agentdna.0g.ai', { account });
 **Migration**: on mainnet, agents on pre-0.5 images must be reset before 2027-01-04 09:00 UTC.
 
 **Documentation Links**:
-- Overview and quickstart: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/overview](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/overview)
-- Integration guide: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/integration](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/integration)
-- CLI: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/cli](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/cli)
-- Agentic ID token (ERC-7857): [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc7857](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc7857)
-- ERC-8004 listing and reputation: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc8004](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/erc8004)
-- Security and proofs: [https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/security-and-proofs](https://docs.0g.ai/developer-hub/building-on-0g/agent-dna/security-and-proofs)
+- Overview and quickstart: [https://docs.0g.ai/products/agent-dna/overview](https://docs.0g.ai/products/agent-dna/overview)
+- Integration guide: [https://docs.0g.ai/products/agent-dna/integration](https://docs.0g.ai/products/agent-dna/integration)
+- CLI: [https://docs.0g.ai/products/agent-dna/cli](https://docs.0g.ai/products/agent-dna/cli)
+- Agentic ID token (ERC-7857): [https://docs.0g.ai/products/agent-dna/erc7857](https://docs.0g.ai/products/agent-dna/erc7857)
+- ERC-8004 listing and reputation: [https://docs.0g.ai/products/agent-dna/erc8004](https://docs.0g.ai/products/agent-dna/erc8004)
+- Security and proofs: [https://docs.0g.ai/products/agent-dna/security-and-proofs](https://docs.0g.ai/products/agent-dna/security-and-proofs)
 
 **ERC-8004 registries on 0G** (from the official standard repo, [erc-8004/erc-8004-contracts](https://github.com/erc-8004/erc-8004-contracts)):
 
@@ -727,7 +727,7 @@ await window.ethereum.request({
 
 **Mission**: Make AI a public good
 
-**Positioning**: 0G is the frontier super-intelligence lab solving AI privacy, safety, verifiability, and sovereignty.
+**Positioning**: 0G is the frontier superintelligence lab solving AI privacy, safety, verifiability, and sovereignty.
 
 **Documentation**: [https://docs.0g.ai/introduction/vision-mission](https://docs.0g.ai/introduction/vision-mission)
 

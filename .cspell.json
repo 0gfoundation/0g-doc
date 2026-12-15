@@ -601,7 +601,8 @@
     "agenticid",
     "openclaw",
     "Datas",
-    "ghastai"
+    "ghastai",
+    "superintelligence"
   ],
   "ignorePaths": [
     "node_modules/**",

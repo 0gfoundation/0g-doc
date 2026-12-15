@@ -170,32 +170,32 @@
     },
     {
       "source": "/0g-storage",
-      "destination": "/concepts/storage",
+      "destination": "https://docs.0g.ai/products/storage",
       "permanent": true
     },
     {
       "source": "/concepts/inft",
-      "destination": "/concepts/agent-dna",
+      "destination": "https://docs.0g.ai/products/agent-dna",
       "permanent": true
     },
     {
       "source": "/developer-hub/building-on-0g/inft",
-      "destination": "/developer-hub/building-on-0g/agent-dna/overview",
+      "destination": "https://docs.0g.ai/products/agent-dna/overview",
       "permanent": true
     },
     {
       "source": "/developer-hub/building-on-0g/inft/inft-overview",
-      "destination": "/developer-hub/building-on-0g/agent-dna/overview",
+      "destination": "https://docs.0g.ai/products/agent-dna/overview",
       "permanent": true
     },
     {
       "source": "/developer-hub/building-on-0g/inft/integration",
-      "destination": "/developer-hub/building-on-0g/agent-dna/integration",
+      "destination": "https://docs.0g.ai/products/agent-dna/integration",
       "permanent": true
     },
     {
       "source": "/developer-hub/building-on-0g/inft/erc7857",
-      "destination": "/developer-hub/building-on-0g/agent-dna/erc7857",
+      "destination": "https://docs.0g.ai/products/agent-dna/erc7857",
       "permanent": true
     },
     {
@@ -210,7 +210,7 @@
     },
     {
       "source": "/build-with-0g/storage-sdk",
-      "destination": "/developer-hub/building-on-0g/storage/sdk",
+      "destination": "https://docs.0g.ai/products/storage/sdk",
       "permanent": true
     },
     {
@@ -535,27 +535,77 @@
     },
     {
       "source": "/concepts/agentic-id",
-      "destination": "/concepts/agent-dna",
+      "destination": "https://docs.0g.ai/products/agent-dna",
       "permanent": false
     },
     {
       "source": "/developer-hub/building-on-0g/agentic-id/overview",
-      "destination": "/developer-hub/building-on-0g/agent-dna/overview",
+      "destination": "https://docs.0g.ai/products/agent-dna/overview",
       "permanent": false
     },
     {
       "source": "/developer-hub/building-on-0g/agentic-id/integration",
-      "destination": "/developer-hub/building-on-0g/agent-dna/integration",
+      "destination": "https://docs.0g.ai/products/agent-dna/integration",
       "permanent": false
     },
     {
       "source": "/developer-hub/building-on-0g/agentic-id/erc7857",
-      "destination": "/developer-hub/building-on-0g/agent-dna/erc7857",
+      "destination": "https://docs.0g.ai/products/agent-dna/erc7857",
       "permanent": false
     },
     {
       "source": "/developer-hub/building-on-0g/agentic-id/erc8004",
-      "destination": "/developer-hub/building-on-0g/agent-dna/erc8004",
+      "destination": "https://docs.0g.ai/products/agent-dna/erc8004",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/agent-dna",
+      "destination": "https://docs.0g.ai/products/agent-dna",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/storage",
+      "destination": "https://docs.0g.ai/products/storage",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/storage/sdk",
+      "destination": "https://docs.0g.ai/products/storage/sdk",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/storage/storage-cli",
+      "destination": "https://docs.0g.ai/products/storage/cli",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agent-dna/overview",
+      "destination": "https://docs.0g.ai/products/agent-dna/overview",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agent-dna/integration",
+      "destination": "https://docs.0g.ai/products/agent-dna/integration",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agent-dna/cli",
+      "destination": "https://docs.0g.ai/products/agent-dna/cli",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agent-dna/erc7857",
+      "destination": "https://docs.0g.ai/products/agent-dna/erc7857",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agent-dna/erc8004",
+      "destination": "https://docs.0g.ai/products/agent-dna/erc8004",
+      "permanent": false
+    },
+    {
+      "source": "/developer-hub/building-on-0g/agent-dna/security-and-proofs",
+      "destination": "https://docs.0g.ai/products/agent-dna/security-and-proofs",
       "permanent": false
     }
   ]

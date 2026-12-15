@@ -17,15 +17,14 @@ const section = (label: string, items: any[]) => ({
 });
 
 const sidebars: SidebarsConfig = {
-  // Tab 1: storage, compute and Agent DNA.
+  // Tab 1: concepts and compute.
   build: [
     section('Get Started', [
       { type: 'doc', id: 'introduction/understanding-0g', label: 'What is 0G' },
       'developer-hub/building-on-0g/introduction',
       'developer-hub/getting-started',
     ]),
-    section('Concepts', ['concepts/chain', 'concepts/storage', 'concepts/compute', 'concepts/agent-dna']),
-    section('0G Storage', ['developer-hub/building-on-0g/storage/sdk', 'developer-hub/building-on-0g/storage/storage-cli']),
+    section('Concepts', ['concepts/chain', 'concepts/compute']),
     section('0G Compute', [
       'developer-hub/building-on-0g/compute-network/overview',
       { type: 'doc', id: 'developer-hub/building-on-0g/compute-network/router/comparison', label: 'Private API vs Direct' },
@@ -43,13 +42,10 @@ const sidebars: SidebarsConfig = {
       },
       { type: 'doc', id: 'developer-hub/building-on-0g/compute-network/inference-provider', label: 'For Providers' },
     ]),
-    section('Agent DNA', [
-      'developer-hub/building-on-0g/agent-dna/overview',
-      'developer-hub/building-on-0g/agent-dna/integration',
-      'developer-hub/building-on-0g/agent-dna/cli',
-      'developer-hub/building-on-0g/agent-dna/erc7857',
-      'developer-hub/building-on-0g/agent-dna/erc8004',
-      'developer-hub/building-on-0g/agent-dna/security-and-proofs',
+    // 0G Storage and Agent DNA moved to the 0G Labs docs.
+    section('On the 0G Labs docs', [
+      { type: 'link', label: '0G Storage', href: 'https://docs.0g.ai/products/storage' },
+      { type: 'link', label: 'Agent DNA', href: 'https://docs.0g.ai/products/agent-dna' },
     ]),
   ],
 

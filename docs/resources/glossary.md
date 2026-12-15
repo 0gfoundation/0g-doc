@@ -11,7 +11,7 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 ## 0-9
 
-**0G**: The frontier super-intelligence lab solving AI privacy, safety, verifiability, and sovereignty. Also the name of its network and of the native 0G token.
+**0G**: The frontier superintelligence lab solving AI privacy, safety, verifiability, and sovereignty. Also the name of its network and of the native 0G token.
 
 **0G App**: A no-code AI app builder at [app.0g.ai](https://app.0g.ai), with private chat, a no-code app builder (Zero Studio) and a prompt enhancer.
 
@@ -23,9 +23,9 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 **a0G**: The token received for staking 0G through [Ascend](https://ascend.finance).
 
-**Agent DNA** (**0G Agent DNA**): ERC-7857 plus the sealed sandbox, with an automatic ERC-8004 listing. An AI agent with an on-chain identity that runs inside a TEE and signs its responses. Formerly documented as "Agentic ID" and, before that, "INFT"; both are deprecated as product names. See [Agent DNA](/concepts/agent-dna).
+**Agent DNA** (**0G Agent DNA**): ERC-7857 plus the sealed sandbox, with an automatic ERC-8004 listing. An AI agent with an on-chain identity that runs inside a TEE and signs its responses. Formerly documented as "Agentic ID" and, before that, "INFT"; both are deprecated as product names. See [Agent DNA](https://docs.0g.ai/products/agent-dna).
 
-**Agentic ID**: The ERC-7857 token inside Agent DNA: the agent's on-chain record of creation, owner and history. No longer used as the product name. See [The Agentic ID token](/developer-hub/building-on-0g/agent-dna/erc7857).
+**Agentic ID**: The ERC-7857 token inside Agent DNA: the agent's on-chain record of creation, owner and history. No longer used as the product name. See [The Agentic ID token](https://docs.0g.ai/products/agent-dna/erc7857).
 
 **AgentSeal**: An Agent DNA agent's TEE-bound identity key pair. The agent can use it to sign responses and on-chain updates but cannot view it.
 
@@ -51,9 +51,9 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 **ERC-721**: The standard interface for non-fungible tokens (NFTs) on Ethereum and EVM-compatible chains.
 
-**ERC-7857**: An extension of ERC-721 that adds support for encrypted metadata, enabling secure transfer of AI agents as NFTs. The Agentic ID token in Agent DNA is an ERC-7857 token. See [The Agentic ID token](/developer-hub/building-on-0g/agent-dna/erc7857).
+**ERC-7857**: An extension of ERC-721 that adds support for encrypted metadata, enabling secure transfer of AI agents as NFTs. The Agentic ID token in Agent DNA is an ERC-7857 token. See [The Agentic ID token](https://docs.0g.ai/products/agent-dna/erc7857).
 
-**ERC-8004**: The "Trustless Agents" standard defining on-chain registries (Identity, Reputation, Validation) that make AI agents discoverable, interoperable, and trusted across the ecosystem. 0G officially supports ERC-8004. Every Agent DNA agent is listed automatically. See [ERC-8004 listing and reputation](/developer-hub/building-on-0g/agent-dna/erc8004).
+**ERC-8004**: The "Trustless Agents" standard defining on-chain registries (Identity, Reputation, Validation) that make AI agents discoverable, interoperable, and trusted across the ecosystem. 0G officially supports ERC-8004. Every Agent DNA agent is listed automatically. See [ERC-8004 listing and reputation](https://docs.0g.ai/products/agent-dna/erc8004).
 
 **Erasure Coding**: A data protection method that breaks data into fragments and encodes it with redundant pieces to ensure recovery even if some parts are lost.
 
@@ -95,7 +95,7 @@ A comprehensive list of technical terms used throughout the 0G documentation.
 
 **Sealed Sandbox**: A single Agent DNA agent's TEE-protected container instance, where the agent lives and runs.
 
-**ServeProof** / **X-Agent-Proof**: The proof an Agent DNA agent attaches to a signed response. ServeProof is its on-chain form and X-Agent-Proof is the HTTP response header. See [Security and proofs](/developer-hub/building-on-0g/agent-dna/security-and-proofs).
+**ServeProof** / **X-Agent-Proof**: The proof an Agent DNA agent attaches to a signed response. ServeProof is its on-chain form and X-Agent-Proof is the HTTP response header. See [Security and proofs](https://docs.0g.ai/products/agent-dna/security-and-proofs).
 
 **Sharding**: A scaling technique that divides a network into smaller parts (shards) to process transactions in parallel.
 

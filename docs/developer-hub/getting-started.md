@@ -42,9 +42,9 @@ Decentralized GPU marketplace for AI workloads
 
 High-performance storage for massive datasets
 
-- [SDK Integration](/developer-hub/building-on-0g/storage/sdk)
-- [CLI Commands](/developer-hub/building-on-0g/storage/storage-cli)
-- [Architecture Details](/concepts/storage)
+- [SDK Integration](https://docs.0g.ai/products/storage/sdk)
+- [CLI Commands](https://docs.0g.ai/products/storage/cli)
+- [Architecture Details](https://docs.0g.ai/products/storage)
 
 ## Community Projects
 

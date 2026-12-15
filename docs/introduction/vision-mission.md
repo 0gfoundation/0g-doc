@@ -11,7 +11,7 @@ sidebar_position: 3
 
 At 0G, our mission is **to make AI a public good**.
 
-AI should be something people can use without giving up their data and without taking the provider's word for what happened. As the frontier super-intelligence lab, 0G works on four problems that stand in the way: privacy, safety, verifiability, and sovereignty.
+AI should be something people can use without giving up their data and without taking the provider's word for what happened. As the frontier superintelligence lab, 0G works on four problems that stand in the way: privacy, safety, verifiability, and sovereignty.
 
 ## Our vision
 

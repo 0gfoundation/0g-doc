@@ -1,7 +1,7 @@
 ---
 id: understanding-0g
 title: Understanding 0G
-description: "What 0G is today: the frontier super-intelligence lab behind the 0G Private API, the 0G App, the 0GM models and iAI, built on private compute, encrypted storage and an EVM chain."
+description: "What 0G is today: the frontier superintelligence lab behind the 0G Private API, the 0G App, the 0GM models and iAI, built on private compute, encrypted storage and an EVM chain."
 sidebar_position: 1
 ---
 
@@ -11,7 +11,7 @@ import LottieAnimation from '@site/src/components/lottieAnimation';
 
 ## What is 0G?
 
-0G is the frontier super-intelligence lab solving AI privacy, safety, verifiability, and sovereignty. It gives you private, verifiable AI: prompts that stay sealed, and proof of which model answered.
+0G is the frontier superintelligence lab solving AI privacy, safety, verifiability, and sovereignty. It gives you private, verifiable AI: prompts that stay sealed, and proof of which model answered.
 
 You can use 0G in three ways: call models through one API, build an app in your browser without writing code, or build directly on the chain and storage network underneath.
 
@@ -49,7 +49,7 @@ The details are in [Trust modes](https://docs.0g.ai/api/routing#trust-modes) and
 | Component | What it does | Start here |
 |---|---|---|
 | **0G Chain** | An EVM chain secured by validators and staking. Deploy Solidity contracts with the tools you already use. | [Chain](/concepts/chain) |
-| **0G Storage** | High-throughput storage for AI datasets, model weights and application data, with Go and TypeScript SDKs. | [Storage](/concepts/storage) |
+| **0G Storage** | High-throughput storage for AI datasets, model weights and application data, with Go and TypeScript SDKs. | [Storage](https://docs.0g.ai/products/storage) |
 | **0G Compute** | The provider network behind the Private API, also reachable directly by SDK. | [Compute](/concepts/compute) |
 
 Each one works on its own. You can use 0G Storage or the Private API without deploying anything to 0G Chain.

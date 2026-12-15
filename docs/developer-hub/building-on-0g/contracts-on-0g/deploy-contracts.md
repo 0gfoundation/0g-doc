@@ -345,7 +345,7 @@ Try alternative endpoints:
 ## What's Next?
 
 - **Learn Precompiles**: [Precompiles Overview](./precompiles/precompiles-overview)
-- **Storage Integration**: [0G Storage SDK](/developer-hub/building-on-0g/storage/sdk)
+- **Storage Integration**: [0G Storage SDK](https://docs.0g.ai/products/storage/sdk)
 - **AI Inference**: [0G Private API](https://docs.0g.ai/api/overview)
 
 ---
