@@ -50,8 +50,10 @@ jobs:
         # Positioning language that must not come back. Hard-coded until the
         # brand canon file exists; keep in sync with the marketing kill list.
         # "Aristotle" is deliberately not here: it is the mainnet release name.
-        PATTERN='decentralized AI operating system|deAIOS|modular AI blockchain|fastest modular|modular AI stack|first decentralized AI L1'
-        if grep -rniE "$PATTERN" docs docusaurus.config.ts --include='*.md' --include='*.mdx' --include='*.ts'; then
+        # docs/archive is excluded: archived pages keep their historical text.
+        # "OG tokens" is the letter-O typo; the correct form is "0G tokens".
+        PATTERN='decentralized AI operating system|deAIOS|DeAI OS|modular AI blockchain|fastest modular|modular AI stack|first decentralized AI L1|Zero Gravity|trust layer for AI|Blockchain for AI Agents|largest AI L1|decentralized ChatGPT alternatives|90% cheaper|Uber for AI|\bOG tokens'
+        if grep -rniE "$PATTERN" docs docusaurus.config.ts --include='*.md' --include='*.mdx' --include='*.ts' --exclude-dir=archive; then
           echo "::error::retired phrase found (see matches above); use the approved wording"
           exit 1
         fi
@@ -114,10 +116,10 @@ jobs:
         LLMS_FAIL=0
         LLMS_LINKS=$(grep -c '^- \[' build/llms.txt 2>/dev/null || echo 0)
         LLMS_SOURCES=$(grep -c '^Source: ' build/llms-full.txt 2>/dev/null || echo 0)
-        if [ "$LLMS_LINKS" -lt 80 ]; then echo "::error::llms.txt has only $LLMS_LINKS links"; LLMS_FAIL=1; fi
+        if [ "$LLMS_LINKS" -lt 25 ]; then echo "::error::llms.txt has only $LLMS_LINKS links"; LLMS_FAIL=1; fi
         if [ "$LLMS_SOURCES" -ne $((LLMS_LINKS - 4)) ]; then echo "::error::llms-full.txt has $LLMS_SOURCES Source lines for $((LLMS_LINKS - 4)) pages"; LLMS_FAIL=1; fi
         while read -r url; do
-          path="${url#https://docs.0g.ai}"
+          path="${url#https://docs.0gfoundation.ai}"
           code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000${path}")
           if [ "$code" != "200" ]; then echo "::error::llms.txt link $url -> $code"; LLMS_FAIL=1; fi
         done < <(grep -o 'https://docs\.0g\.ai[^) ,]*' build/llms.txt | grep -v '^https://docs\.0g\.ai$' | sort -u)

@@ -1,6 +1,6 @@
 # 0G Documentation
 
-Source for [docs.0g.ai](https://docs.0g.ai), the documentation for 0G: chain, storage, data availability, compute, and the developer hub. Built with [Docusaurus 3](https://docusaurus.io) and deployed on Vercel.
+Source for [docs.0gfoundation.ai](https://docs.0gfoundation.ai), the documentation for 0G: chain, storage, data availability, compute, and the developer hub. Built with [Docusaurus 3](https://docusaurus.io) and deployed on Vercel.
 
 ## Quick start
 
@@ -49,7 +49,7 @@ Open pull requests from a feature branch into `main`, one change per PR. CI buil
 
 | Branch | Environment |
 |--------|-------------|
-| `main` | Production, [docs.0g.ai](https://docs.0g.ai) |
+| `main` | Production, [docs.0gfoundation.ai](https://docs.0gfoundation.ai) |
 | `staging` | [staging.docs.0g.ai](https://staging.docs.0g.ai), a preview environment kept `noindex`; not a release source |
 | any PR | Ephemeral Vercel preview URL |
 

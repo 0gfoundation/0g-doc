@@ -9,12 +9,12 @@ on:
 
 jobs:
   submit:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – 0g-doc'
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production – 0g-foundation-doc'
     runs-on: ubuntu-latest
     steps:
       - name: Submit sitemap URLs to IndexNow
         env:
-          HOST: docs.0g.ai
+          HOST: docs.0gfoundation.ai
           KEY: 87b4b8d2b1e19fbcd03a203c990ee6f3
         run: |
           set -euo pipefail

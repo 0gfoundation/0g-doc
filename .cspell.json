@@ -2,6 +2,10 @@
   "version": "0.2",
   "language": "en",
   "words": [
+    "cooldown",
+    "Holesky",
+    "unstake",
+    "Upsteak",
     "opencode",
     "xdragon",
     "ZGPC",
@@ -592,7 +596,13 @@
     "zhipu",
     "wormhole",
     "mimo",
-    "multimodal"
+    "multimodal",
+    "agentdna",
+    "agenticid",
+    "openclaw",
+    "Datas",
+    "ghastai",
+    "superintelligence"
   ],
   "ignorePaths": [
     "node_modules/**",

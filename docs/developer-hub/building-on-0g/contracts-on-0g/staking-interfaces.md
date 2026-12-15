@@ -12,6 +12,10 @@ Welcome to the 0G Chain Staking Interfaces documentation. This guide provides co
 If you want to set up and initialize a validator, see the [Validator Initialization Guide](#validator-initialization) below.
 :::
 
+:::tip **Just want to delegate?**
+You do not need to call these contracts yourself. [Ascend](https://ascend.finance) stakes 0G for you and returns a0G, a liquid staking receipt.
+:::
+
 ## Quick Navigation
 
 - **[Validator Initialization Guide](#validator-initialization)** - Complete step-by-step setup for becoming a validator
@@ -354,7 +358,7 @@ The easiest way to initialize your validator using the web interface:
    - **withdrawalFeeInGwei**: Withdrawal fee in Gwei (e.g.,1 Gneuron ~ 1 Gwei)
    - **pubkey**: The public key from Step 1
    - **signature**: The signature from Step 1
-5. Set the `payable amount` to **500** OG tokens
+5. Set the `payable amount` to **500** 0G tokens
 6. Connect your wallet and execute the transaction
 
 :::tip **Tip**
@@ -377,12 +381,12 @@ For users comfortable with wallet interactions:
    - `withdrawalFeeInGwei`: Withdrawal fee in Gwei (~1 Gneuron equivalent)
    - `pubkey`: Your validator's public key
    - `signature`: Your validator's signature
-5. Set transaction value to **500 OG tokens** (500000000000000000000 wei)
+5. Set transaction value to **500 0G tokens** (500000000000000000000 wei)
 6. Confirm the transaction in your wallet
 
 :::warning **Important**
 Ensure your wallet has sufficient funds:
-- 500 OG tokens for initialization
+- 500 0G tokens for initialization
 - Additional gas fees for the transaction
 :::
 
@@ -448,7 +452,7 @@ async function initializeValidator() {
       1000000,    // 1 Gwei withdrawal fee
       "0x...",    // Your pubkey
       "0x...",    // Your signature
-      { value: ethers.parseEther("500") }  // 500 OG tokens
+      { value: ethers.parseEther("500") }  // 500 0G tokens
     );
 
     console.log("Transaction hash:", tx.hash);
@@ -475,7 +479,6 @@ Make sure to set `PRIVATE_KEY` in your `.env` file before running the script.
 After successful initialization, you can verify your validator status:
 
 - Check the transaction on **0G Chain Scan**: https://chainscan.0g.ai
-- Verify your validator status on **0G Explorer**: https://explorer.0g.ai/mainnet/validators
 
 :::info **Activation Time**
 Your validator may initially appear as **inactive** on the explorer. This is normal. Validators typically take **30-60 minutes** to activate on the network after successful initialization.
@@ -488,7 +491,7 @@ You can check the transaction status and logs to confirm the initialization was 
 <details>
 <summary><b>Error: "Insufficient funds"</b></summary>
 
-Ensure you have at least 500 OG tokens plus gas fees in your wallet.
+Ensure you have at least 500 0G tokens plus gas fees in your wallet.
 
 ```bash
 # Check balance

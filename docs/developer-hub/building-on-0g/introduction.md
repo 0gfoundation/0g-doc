@@ -2,7 +2,7 @@
 id: introduction
 title: Building on 0G
 sidebar_position: 1
-description: "Get started building on 0G. Add storage, compute, and DA services to any EVM, non-EVM, or Web2 application without migration."
+description: "Get started building on 0G. Add storage and compute services to any EVM, non-EVM, or Web2 application without migration."
 ---
 
 # Building on 0G
@@ -26,10 +26,9 @@ Before building:
 Based on your needs, dive into:
 
 - **Dapp Migration?** → [Deploy on 0G Chain](/developer-hub/building-on-0g/contracts-on-0g/deploy-contracts)
-- **Need Storage?** → [Storage SDK Guide](/developer-hub/building-on-0g/storage/sdk)
-- **Need Compute?** → [Compute Router](/developer-hub/building-on-0g/compute-network/router/overview)
-- **Building a Rollup?** → [DA Integration](/developer-hub/building-on-0g/da-integration)
-- **Creating Agentic IDs?** → [Agentic ID Overview](/developer-hub/building-on-0g/agentic-id/overview)
+- **Need Storage?** → [Storage SDK Guide](https://docs.0g.ai/products/storage/sdk)
+- **Need Compute?** → [Compute Router](https://docs.0g.ai/api/overview)
+- **Creating an agent?** → [Agent DNA quickstart](https://docs.0g.ai/products/agent-dna/overview)
 
 
 ---

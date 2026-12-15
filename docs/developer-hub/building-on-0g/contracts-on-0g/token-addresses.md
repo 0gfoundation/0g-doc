@@ -48,6 +48,17 @@ The earlier bridged representation is a LayerZero OFT named `0G`. It deliberatel
 On BNB Chain, the LayerZero `0G` is moving to W0G. If you hold it in your own wallet, swap it 1:1 for W0G at [hub.0g.ai](https://hub.0g.ai/swap). The [migration guide](https://0g.ai/blog/0g-bnb-chain-migration) has the steps and an FAQ.
 :::
 
+## a0G and iAI on 0G Mainnet
+
+Two tokens on 0G Mainnet are built on staked 0G. They are issued by Ascend and Upsteak respectively, and are listed here so you can check the official addresses.
+
+| Network | Chain ID | Token | Address | Decimals |
+|---------|----------|-------|---------|----------|
+| 0G Mainnet | 16661 | a0G (Ascend Staked 0G) | [`0x4B3c2f55fa67679b382c979A082Df1B32079B4cB`](https://chainscan.0g.ai/address/0x4B3c2f55fa67679b382c979A082Df1B32079B4cB) | 18 |
+| 0G Mainnet | 16661 | iAI (Infinite AI) | [`0xc77FBd3824cc68e612b26114D176879aDdc29463`](https://chainscan.0g.ai/address/0xc77FBd3824cc68e612b26114D176879aDdc29463) | 18 |
+
+a0G is [Ascend](https://ascend.finance)'s liquid staking receipt for 0G. iAI is issued by Upsteak and is minted by locking a0G. See [iAI](/products/iai) for how the two relate.
+
 ## Related links
 
 - [WrappedOGBase precompile](./precompiles/precompiles-wrappedogbase): how W0G is minted and burned on 0G Mainnet

@@ -18,12 +18,12 @@ const config: Config = {
   tagline: 'The Next Generation Web3 Infrastructure',
   favicon: 'img/favicon.svg',
 
-  url: 'https://docs.0g.ai',
+  url: 'https://docs.0gfoundation.ai',
   baseUrl: '/',
 
   // Build-time values exposed to the client. The Turnstile site key is public
   // (it ships in the page) and must match a widget whose hostnames include
-  // docs.0g.ai. Set TURNSTILE_SITE_KEY in Vercel; the fallback is Cloudflare's
+  // docs.0gfoundation.ai. Set TURNSTILE_SITE_KEY in Vercel; the fallback is Cloudflare's
   // always-pass test key for local development only.
   customFields: {
     turnstileSiteKey: process.env.TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA',
@@ -89,7 +89,7 @@ const config: Config = {
           lastmod: 'date' as const,
           changefreq: null,
           priority: null,
-          ignorePatterns: ['/search', '/search/**'],
+          ignorePatterns: ['/search', '/search/**', '/archive', '/archive/**'],
         },
       } satisfies Preset.Options,
     ],
@@ -127,12 +127,12 @@ const config: Config = {
         title: '0G Documentation',
         description: SITE_ONE_LINER,
         rootContent: [
-          'This is the index of the technical documentation for 0G at https://docs.0g.ai, following the llmstxt.org standard. Sections mirror the site navigation. Every link points at the markdown version of a page; append .md to any docs URL to get that page as markdown, and use https://docs.0g.ai/llms-full.txt for the whole corpus in one file.',
+          'This is the index of the technical documentation for 0G at https://docs.0gfoundation.ai, following the llmstxt.org standard. Sections mirror the site navigation. Every link points at the markdown version of a page; append .md to any docs URL to get that page as markdown, and use https://docs.0gfoundation.ai/llms-full.txt for the whole corpus in one file.',
           '',
           'Not here: what 0G is as a project and company is at https://0g.ai/llms.txt; the builder-focused overview, tools and funding are at https://build.0g.ai/llms.txt; how to buy, bridge or withdraw the 0G token is at https://get.0g.ai/llms.txt.',
         ].join('\n'),
         optionalLinks: [
-          { title: 'Full documentation corpus', url: 'https://docs.0g.ai/llms-full.txt', description: 'Every page in one markdown file with a Source line per page.' },
+          { title: 'Full documentation corpus', url: 'https://docs.0gfoundation.ai/llms-full.txt', description: 'Every page in one markdown file with a Source line per page.' },
           { title: '0G project and company', url: 'https://0g.ai/llms.txt', description: 'What 0G is, who builds it, products, press and key links.' },
           { title: '0G Builder Hub', url: 'https://build.0g.ai/llms.txt', description: 'Builder-focused overview of the stack, tools, tutorials and funding.' },
           { title: 'Get 0G', url: 'https://get.0g.ai/llms.txt', description: 'How and where to buy, bridge or withdraw the 0G token.' },
@@ -143,11 +143,12 @@ const config: Config = {
           generateMarkdownFiles: true,
           addMdExtension: true,
           docsDir: 'docs',
-          ignoreFiles: ['src/**'],
+          // archive/**: retired offerings stay out of llms-full.txt and the .md twins.
+          ignoreFiles: ['src/**', 'archive/**'],
           title: '0G Documentation',
           description: SITE_ONE_LINER,
           fullRootContent:
-            'This file contains the full text of every page on https://docs.0g.ai in one document, following the llmstxt.org standard. Each page starts with a heading and a Source line with its markdown URL. For a sectioned index of pages use https://docs.0g.ai/llms.txt; append .md to any docs URL for that single page as markdown.',
+            'This file contains the full text of every page on https://docs.0gfoundation.ai in one document, following the llmstxt.org standard. Each page starts with a heading and a Source line with its markdown URL. For a sectioned index of pages use https://docs.0gfoundation.ai/llms.txt; append .md to any docs URL for that single page as markdown.',
           llmsFullTxtFilename: 'llms-full.txt',
           excludeImports: true,
           removeDuplicateHeadings: true,
@@ -182,17 +183,15 @@ const config: Config = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: '0G Labs',
-        alternateName: 'Zero Gravity',
         url: 'https://0g.ai',
-        logo: 'https://docs.0g.ai/img/0G-Logo-Light.svg',
+        logo: 'https://docs.0gfoundation.ai/img/0G-Logo-Light.svg',
         sameAs: [
           'https://x.com/0g_labs',
           'https://github.com/0gfoundation',
           'https://discord.gg/0glabs',
           'https://t.me/zgcommunity',
         ],
-        description:
-          '0G is the trust layer for AI. It combines private compute, encrypted storage, and an AI-native EVM L1 chain in one stack where AI work, from inference to agent actions, is verified and audited. The native token ticker is 0G.',
+        description: `${SITE_ONE_LINER} The native token ticker is 0G.`,
       }),
     },
     {
@@ -202,7 +201,7 @@ const config: Config = {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: '0G Documentation',
-        url: 'https://docs.0g.ai',
+        url: 'https://docs.0gfoundation.ai',
         publisher: {
           '@type': 'Organization',
           name: '0G Labs',
@@ -212,31 +211,31 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Dark purple is the brand look, so it is the default for every visitor.
+    colorMode: { defaultMode: 'dark', respectPrefersColorScheme: false },
     metadata: [
       { name: 'twitter:site', content: '@0G_labs' },
       { name: 'twitter:creator', content: '@0G_labs' },
-      { property: 'og:image', content: 'https://docs.0g.ai/img/og-image.png' },
+      { property: 'og:image', content: 'https://docs.0gfoundation.ai/img/og-image.png' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: '0G Documentation' },
     ],
     navbar: {
-      title: 'Documentation',
+      title: 'Foundation',
       logo: {
         alt: '0G Logo',
         src: 'img/0G-Logo-Light.svg',
         srcDark: 'img/0G-Logo-Dark.svg',
       },
       items: [
+        // Second-row tabs. Each one opens its own sidebar (see sidebars.ts).
+        { type: 'docSidebar', sidebarId: 'build', label: 'Build', position: 'left', className: 'nav-tab' },
+        { type: 'docSidebar', sidebarId: 'chain', label: '0G Chain', position: 'left', className: 'nav-tab' },
+        { type: 'docSidebar', sidebarId: 'nodes', label: 'Run a Node', position: 'left', className: 'nav-tab' },
+        { type: 'docSidebar', sidebarId: 'resources', label: 'Resources', position: 'left', className: 'nav-tab' },
         {
           type: 'search',
           position: 'right',
-        },
-        {
-          href: 'https://build.0g.ai',
-          position: 'right',
-          className: 'header-hubs-link',
-          'aria-label': 'Builder Hub',
-          html: '<span class="header-hubs-link-text"><i class="fas fa-globe"></i> Builder Hub</span>',
         },
         {
           href: 'https://github.com/0gfoundation',
@@ -250,6 +249,12 @@ const config: Config = {
           className: 'header-twitter-link',
           'aria-label': 'Twitter profile',
         },
+        {
+          href: 'https://build.0g.ai',
+          label: 'Builder Hub',
+          position: 'right',
+          className: 'header-cta-link',
+        },
       ],
     },
     footer: {
@@ -258,19 +263,17 @@ const config: Config = {
         {
           title: 'Docs',
           items: [
-            { label: 'Introduction', to: '/' },
-            { label: 'Developer Hub', to: '/developer-hub/getting-started' },
+            { label: 'Build on 0G', to: '/developer-hub/building-on-0g/introduction' },
+            { label: '0G Chain', to: '/developer-hub/mainnet/mainnet-overview' },
             { label: 'Run a Node', to: '/run-a-node/overview' },
           ],
         },
         {
-          title: 'Products',
+          title: 'Network',
           items: [
-            { label: '0G Website', href: 'https://0g.ai' },
-            { label: 'ChainScan (Mainnet Explorer)', href: 'https://chainscan.0g.ai' },
-            { label: 'StorageScan (Storage Explorer)', href: 'https://storagescan.0g.ai' },
+            { label: 'ChainScan', href: 'https://chainscan.0g.ai' },
+            { label: 'StorageScan', href: 'https://storagescan.0g.ai' },
             { label: 'Builder Hub', href: 'https://build.0g.ai' },
-            { label: 'Ecosystem Explorer', href: 'https://explorer.0g.ai' },
           ],
         },
         {
@@ -279,14 +282,15 @@ const config: Config = {
             { label: 'Discord', href: 'https://discord.gg/0glabs' },
             { label: 'Telegram', href: 'https://t.me/zgcommunity' },
             { label: 'X (Twitter)', href: 'https://x.com/0g_labs' },
+            { label: 'GitHub', href: 'https://github.com/0gfoundation' },
           ],
         },
         {
           title: 'More',
           items: [
-            { label: 'Blog', href: 'https://0g.ai/blog' },
-            { label: 'GitHub', href: 'https://github.com/0gfoundation' },
             { label: '0G Foundation', href: 'https://0gfoundation.ai' },
+            { label: '0G Labs', href: 'https://0g.ai' },
+            { label: 'Blog', href: 'https://0g.ai/blog' },
           ],
         },
       ],

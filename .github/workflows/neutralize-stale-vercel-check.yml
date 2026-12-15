@@ -25,4 +25,4 @@ jobs:
           gh api "repos/${{ github.repository }}/statuses/${{ github.event.sha }}" \
             -f context='Vercel – 0g-doc-new' \
             -f state='success' \
-            -f description='Ignored: stale Vercel project (see the Vercel – 0g-doc check instead)'
+            -f description='Ignored: stale Vercel project (see the Vercel – 0g-foundation-doc check instead)'
