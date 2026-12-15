@@ -35,4 +35,4 @@ Whether you call the API, build in the 0G App, deploy contracts or run a node, t
 
 - [Discord](https://discord.gg/0gLabs)
 - [X (Twitter)](https://x.com/0g_Labs)
-- [GitHub](https://github.com/0gfoundation/0g-doc)
+- [GitHub](https://github.com/0gfoundation/0g-foundation-doc)
