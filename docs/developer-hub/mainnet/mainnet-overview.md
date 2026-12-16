@@ -32,6 +32,7 @@ Build and run production workloads on the 0G Mainnet.
 - [QuickNode](https://www.quicknode.com/chains/0g)
 - [Ankr](https://www.ankr.com/rpc/0g/) (API key required)
 - [dRPC](https://drpc.org/chainlist/0g-mainnet-rpc)
+- [SwiftNodes](https://swiftnodes.io/0g-rpc)
 
 #### Community RPCs
 

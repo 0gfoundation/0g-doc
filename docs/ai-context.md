@@ -55,6 +55,7 @@ This page provides comprehensive context about 0G infrastructure to help AI codi
 - QuickNode: https://www.quicknode.com/chains/0g
 - Ankr (API key required): https://www.ankr.com/rpc/0g/
 - dRPC: https://drpc.org/chainlist/0g-mainnet-rpc
+- SwiftNodes: https://swiftnodes.io/0g-rpc
 
 **Community RPCs (not operated by 0G)**:
 - PublicNode: https://0g-rpc.publicnode.com
